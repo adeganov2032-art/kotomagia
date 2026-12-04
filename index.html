@@ -45,14 +45,14 @@ canvas{display:block}
   display:none;align-items:center;justify-content:center;padding:16px}
 #connErr.show{display:flex}
 .connBox{background:linear-gradient(180deg,#22101f,#0d0a12);border:2px solid #ff4d5e;
-  border-radius:18px;padding:24px 26px;max-width:440px;text-align:center;
+  border-radius:18px;padding:24px 26px;max-width:460px;text-align:center;
   box-shadow:0 0 60px -10px rgba(255,77,94,.6);animation:pop .25s}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
 .connBox .ic{font-size:46px;filter:drop-shadow(0 0 14px rgba(255,77,94,.7))}
 .connBox h2{font-family:'Russo One';color:#ff8fa0;font-size:18px;margin:8px 0;letter-spacing:1px}
-.connBox p{color:#b79aa8;font-size:13px;line-height:1.5;margin-bottom:12px}
+.connBox p{color:#b79aa8;font-size:13px;line-height:1.55;margin-bottom:12px}
 .connBox .code{background:#0a111c;border:1px solid #3a2233;border-radius:8px;padding:8px;
-  font-family:ui-monospace,monospace;font-size:11px;color:#ff8fa0;word-break:break-all;margin-bottom:14px;max-height:110px;overflow:auto}
+  font-family:ui-monospace,monospace;font-size:11px;color:#ff8fa0;word-break:break-all;margin-bottom:14px;max-height:120px;overflow:auto}
 .cbtn{font-family:'Russo One';font-size:12px;letter-spacing:2px;color:#2a1200;
   background:linear-gradient(180deg,#ffd97a,#ff9f4a);border:2px solid #ffedb8;border-radius:10px;
   padding:10px 18px;cursor:pointer;margin:3px;transition:.15s}
@@ -123,10 +123,8 @@ body.offline #feedEl{top:144px}
   box-shadow:0 0 44px -8px rgba(255,200,87,.8);opacity:0;pointer-events:none;transition:.35s;max-width:92vw;text-align:center;line-height:1.4}
 #toastEl.show{opacity:1;transform:translate(-50%,0)}
 
-/* ЭКРАНЫ: контент никогда не уезжает за верхнюю границу */
 .ov{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;
-  justify-content:flex-start;transition:opacity .3s;overflow-y:auto;overflow-x:hidden;
-  scroll-padding-top:110px;
+  justify-content:flex-start;transition:opacity .3s;overflow-y:auto;overflow-x:hidden;scroll-padding-top:110px;
   background:radial-gradient(ellipse at 50% 0%,rgba(20,32,52,.72),rgba(4,7,12,.94))}
 .ov.hidden{opacity:0;pointer-events:none}
 .in{margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 12px;text-align:center;width:100%}
@@ -134,7 +132,7 @@ body.offline #feedEl{top:144px}
 #title{font-size:clamp(34px,7vw,80px);color:#ffc857;transform:rotate(-2deg);line-height:1;
   text-shadow:0 5px 0 #8a4d0f,0 10px 0 rgba(0,0,0,.45),0 0 46px rgba(255,200,87,.4)}
 .authBox{background:rgba(9,15,24,.94);border:1px solid rgba(120,190,255,.2);border-radius:16px;
-  padding:22px 24px;width:min(92vw,364px);display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 60px -24px #000}
+  padding:22px 24px;width:min(92vw,368px);display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 60px -24px #000}
 .authBox h2{font-family:'Russo One';font-size:20px;color:#ffd76a;letter-spacing:2px}
 .fld{display:flex;flex-direction:column;gap:3px;text-align:left}
 .fld label{font-size:10px;color:#8fb4d4;letter-spacing:1px}
@@ -149,6 +147,7 @@ body.offline #feedEl{top:144px}
 .btn.alt{background:linear-gradient(180deg,#43607f,#22374d);color:#dbeeff;border-color:#7fa8cc}
 .btn.mag{background:linear-gradient(180deg,#ff8fc4,#ff5da2);color:#2b0716;border-color:#ffc2de}
 .btn.cy{background:linear-gradient(180deg,#8ff0ff,#2aa9d8);color:#04222c;border-color:#c9f6ff}
+.btn.red{background:linear-gradient(180deg,#ff9aa8,#e0344c);color:#2b0710;border-color:#ffc9d2}
 .btn.sm{font-size:12px;padding:9px 15px;flex:none}
 .btn:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
 .btn.pulse{animation:pl 1.1s ease-in-out infinite}
@@ -161,7 +160,6 @@ body.offline #feedEl{top:144px}
 .dot.try{background:#ffc857;box-shadow:0 0 9px #ffc857;animation:bl .8s infinite}
 @keyframes bl{50%{opacity:.25}}
 
-/* ЛИПКАЯ ШАПКА ЛОББИ: опыт и выход всегда на виду */
 #lobbyHead{position:sticky;top:0;z-index:6;width:100%;display:flex;justify-content:center;
   padding:9px 12px;background:linear-gradient(180deg,rgba(6,10,17,.98) 62%,rgba(6,10,17,.82));
   border-bottom:1px solid rgba(120,190,255,.16);box-shadow:0 10px 26px -18px #000;backdrop-filter:blur(7px)}
@@ -232,8 +230,8 @@ body.offline #feedEl{top:144px}
 .fs{font-size:9px;color:#7e93a8}
 #lockMsg{font-size:11px;color:#ffc857;min-height:14px}
 
-#diagBox{width:min(940px,96vw);background:linear-gradient(120deg,rgba(12,22,34,.9),rgba(18,12,26,.9));
-  border:1px solid rgba(120,190,255,.22);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:8px}
+#diagBox{width:min(940px,96vw);background:linear-gradient(120deg,rgba(12,22,34,.92),rgba(18,12,26,.92));
+  border:1px solid rgba(120,190,255,.24);border-radius:14px;padding:11px 14px;display:flex;flex-direction:column;gap:9px}
 #diagRow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}
 .stat{font-size:10px;font-family:'Russo One';letter-spacing:1px;padding:4px 10px;border-radius:99px;
   border:1px solid #2b4258;background:#0e1a28;color:#7e93a8;display:flex;align-items:center;gap:6px}
@@ -243,8 +241,9 @@ body.offline #feedEl{top:144px}
 .stat.warn{color:#ffc857;border-color:rgba(255,200,87,.35)}
 .stat.warn b{background:#ffc857;box-shadow:0 0 8px #ffc857;animation:bl .8s infinite}
 .stat.bad{color:#ff8fa0;border-color:rgba(255,77,94,.4)}
-#diagMsg{font-size:11px;color:#8fb4d4;line-height:1.5;min-height:14px}
+#diagMsg{font-size:11.5px;color:#a9bfd4;line-height:1.6;min-height:16px;text-align:left}
 #diagMsg b{color:#ffd76a;font-weight:500}
+#diagMsg em{color:#8effc0;font-style:normal}
 
 #appBox{width:min(940px,96vw);background:linear-gradient(120deg,rgba(12,22,34,.92),rgba(26,15,34,.92));
   border:1px solid rgba(77,227,255,.28);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;
@@ -306,8 +305,7 @@ body.offline #feedEl{top:144px}
 @media(max-width:700px){
   .accBar{gap:10px;padding:7px 10px}
   .accBar .nextWrap{border-left:none;padding-left:0;border-top:1px solid rgba(255,200,87,.16);padding-top:6px;width:100%}
-  .accBar .xpMini{width:110px}
-  .accBar .ub{width:96px}
+  .accBar .xpMini{width:110px}.accBar .ub{width:96px}
 }
 @media(max-width:640px){
   .mode{width:44vw;min-width:140px}.fc{width:30vw;min-width:104px}.card{width:148px}
@@ -325,10 +323,14 @@ body.offline #feedEl{top:144px}
 
   <div id="connErr"><div class="connBox">
     <div class="ic">🔌</div>
-    <h2>НЕТ СВЯЗИ С СЕРВЕРОМ</h2>
-    <p id="connErrText">Сервер недоступен.</p>
+    <h2>СЕРВЕР НЕ ОТВЕЧАЕТ</h2>
+    <p id="connErrText">Причина уточняется.</p>
     <div class="code" id="connErrCode"></div>
-    <div><button class="cbtn" id="connRetryBtn">ПОВТОРИТЬ</button><button class="cbtn alt" id="connOfflineBtn">ИГРАТЬ ОФФЛАЙН</button></div>
+    <div>
+      <button class="cbtn" id="connRetryBtn">ПРОВЕРИТЬ СНОВА</button>
+      <button class="cbtn alt" id="connResetBtn">СБРОСИТЬ КЭШ</button>
+      <button class="cbtn alt" id="connOfflineBtn">ИГРАТЬ ОФФЛАЙН</button>
+    </div>
   </div></div>
 
   <div id="hud">
@@ -369,13 +371,17 @@ body.offline #feedEl{top:144px}
       <div class="row"><button id="loginBtn" class="btn alt display">ВОЙТИ</button><button id="regBtn" class="btn display">РЕГИСТРАЦИЯ</button></div>
       <button id="guestBtn" class="btn cy sm display" style="width:100%">⚡ БЫСТРЫЙ ВХОД · ИГРАТЬ СРАЗУ</button>
       <div class="srv"><div class="dot try" id="srvDot"></div><span id="srvStatus">Запускаю игру…</span></div>
-      <div class="row"><button id="authRetry" class="btn alt sm display" style="width:100%">ПРОВЕРИТЬ СЕРВЕР</button></div>
+      <div class="row">
+        <button id="authRetry" class="btn alt sm display">ПРОВЕРИТЬ</button>
+        <button id="authReset" class="btn red sm display">СБРОСИТЬ КЭШ</button>
+      </div>
+      <div class="hint" id="authDiag">Диагностика запускается…</div>
     </div>
     <div class="row">
       <button id="fsBtn2" class="btn cy sm display">⛶ НА ВЕСЬ ЭКРАН</button>
       <button id="installBtn2" class="btn mag sm display">📲 УСТАНОВИТЬ</button>
     </div>
-    <div class="hint" style="max-width:440px">Игра запускается сразу и не ждёт сервер. «Быстрый вход» создаёт локального кота — зачистка и боты работают без интернета, прогресс уйдёт в облако при подключении.</div>
+    <div class="hint" style="max-width:440px">Аккаунты работают напрямую, без сторонних библиотек. Игра не ждёт сервер: «Быстрый вход» пускает в бой мгновенно.</div>
   </div></div>
 
   <div id="lobbyEl" class="ov hidden">
@@ -402,13 +408,17 @@ body.offline #feedEl{top:144px}
     <div class="in">
       <div id="diagBox">
         <div id="diagRow">
-          <span class="stat" id="dgRest"><b></b>АККАУНТЫ</span>
-          <span class="stat" id="dgRt"><b></b>БОИ ОНЛАЙН</span>
-          <span class="stat" id="dgPing"><b></b>ОТКЛИК</span>
-          <span class="stat" id="dgDev"><b></b>УСТРОЙСТВО</span>
-          <button id="dgRetry" class="btn alt sm display">ПРОВЕРИТЬ СВЯЗЬ</button>
+          <span class="stat" id="dgNet"><b></b>ИНТЕРНЕТ</span>
+          <span class="stat" id="dgRest"><b></b>СЕРВЕР</span>
+          <span class="stat" id="dgWs"><b></b>БОИ ОНЛАЙН</span>
+          <span class="stat" id="dgCdn"><b></b>БИБЛИОТЕКА</span>
+          <span class="stat" id="dgBuild"><b></b>СБОРКА</span>
         </div>
         <div id="diagMsg">Проверяю связь…</div>
+        <div class="row">
+          <button id="dgRetry" class="btn alt sm display">ПРОВЕРИТЬ СВЯЗЬ</button>
+          <button id="dgReset" class="btn red sm display">СБРОСИТЬ КЭШ И ОБНОВИТЬ</button>
+        </div>
       </div>
 
       <div class="pre display">ВЫБЕРИ РЕЖИМ</div>
@@ -481,10 +491,10 @@ body.offline #feedEl{top:144px}
         </div>
         <div id="appSteps">
           <div class="step"><div class="n">ШАГ 1 · ФАЙЛЫ</div><div class="t">Нажми <b>ПАКЕТ ДЛЯ APK</b> — скачается ZIP: index.html, manifest, sw.js, иконки.</div></div>
-          <div class="step"><div class="n">ШАГ 2 · ССЫЛКА</div><div class="t">GitHub → новый репозиторий → <b>Upload files</b> → всё из ZIP → Settings → <b>Pages</b> → Branch: main.</div></div>
+          <div class="step"><div class="n">ШАГ 2 · ССЫЛКА</div><div class="t">GitHub → репозиторий → <b>Upload files</b> → всё из ZIP → Settings → <b>Pages</b> → Branch: main.</div></div>
           <div class="step"><div class="n">ШАГ 3 · APK</div><div class="t">Ссылку с Pages вставь на <b>pwabuilder.com</b> → Package → Android → скачай готовый <b>.apk</b>.</div></div>
         </div>
-        <div id="appMsg">HTML-версия остаётся: файл index.html открывается двойным кликом и играется без интернета.</div>
+        <div id="appMsg">Если телефон показывает старую версию — нажми «СБРОСИТЬ КЭШ И ОБНОВИТЬ» в блоке связи выше.</div>
       </div>
     </div>
   </div>
@@ -529,12 +539,14 @@ body.offline #feedEl{top:144px}
 (()=>{'use strict';
 const SOURCE_HTML='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 
-/* ═══ SUPABASE ═══ */
+/* ═══ КОНФИГ ═══ */
+const BUILD='2026-12-05-direct';
 const SB_URL='https://eholoqcvdtzqifgkmzyk.supabase.co';
 const SB_KEY='sb_publishable_5dVvdIKy5I6bzm4AYaSr-w_ocjPxv32';
 const SDK_URLS=[
  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js',
- 'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'
+ 'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js',
+ 'https://esm.sh/@supabase/supabase-js@2/dist/umd/supabase.js'
 ];
 
 /* ═══ УТИЛИТЫ ═══ */
@@ -550,10 +562,8 @@ const vib=m=>{try{navigator.vibrate&&navigator.vibrate(m)}catch(e){}};
 const opposite=t=>t==='blue'?'red':'blue';
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(16)};
 const SID='s'+Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3);
-const withTimeout=(p,ms,msg)=>Promise.race([
- Promise.resolve(p),
- new Promise((_,rej)=>setTimeout(()=>rej(new Error(msg||'Сервер не ответил за '+Math.round(ms/1000)+' с')),ms))
-]);
+const isFile=()=>location.protocol==='file:';
+const isSecure=()=>location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
 
 /* ═══ БОЙЦЫ ═══ */
 const FIGHTERS=[
@@ -570,8 +580,8 @@ const FIGHTERS=[
 ];
 const fighterById=id=>FIGHTERS.find(f=>f.id===id)||FIGHTERS[0];
 
-/* ═══ АККАУНТЫ ═══ */
-const LSA='cm_acc',LSC='cm_cur',LSP='cm_pending';
+/* ═══ ЛОКАЛЬНЫЕ АККАУНТЫ ═══ */
+const LSA='cm_acc',LSC='cm_cur',LSP='cm_pending',LSB='cm_build';
 const loadAcc=()=>{try{return JSON.parse(localStorage.getItem(LSA)||'{}')}catch(e){return{}}};
 const saveAcc=a=>{try{localStorage.setItem(LSA,JSON.stringify(a))}catch(e){}};
 const xpFor=l=>Math.floor(30*Math.pow(l,1.35));
@@ -583,114 +593,191 @@ function fProg(id){const f=account.f[id]||(account.f[id]={xp:0,level:1});return{
 function persist(){if(!account)return;const a=loadAcc();a[account.name]={pw:account.pw,xp:account.xp,level:account.level,f:account.f};saveAcc(a);try{localStorage.setItem(LSC,account.name)}catch(e){}}
 function queueSync(){if(!account)return;persist();let p={};try{p=JSON.parse(localStorage.getItem(LSP)||'{}')}catch(e){}
  p[account.name]={xp:account.xp,level:account.level,f:account.f};try{localStorage.setItem(LSP,JSON.stringify(p))}catch(e){}
- if(navigator.onLine&&sbReady)flushSync()}
-async function flushSync(){if(!sb||!sbReady)return;let p={};try{p=JSON.parse(localStorage.getItem(LSP)||'{}')}catch(e){}
- for(const n in p){try{
-   const r=await withTimeout(sb.from('accounts').update({xp:p[n].xp,level:p[n].level,fighters:p[n].f,updated_at:new Date().toISOString()}).eq('name',n),7000);
-   if(!r.error)delete p[n]}catch(e){break}}
- try{localStorage.setItem(LSP,JSON.stringify(p))}catch(e){}}
+ if(navigator.onLine&&NET.rest==='ok')flushSync()}
 function grantXp(n,fid){if(!account)return;account.xp=Math.max(0,account.xp+n);account.level=accLv(account.xp).level;
  const f=account.f[fid]||(account.f[fid]={xp:0,level:1});f.xp=Math.max(0,f.xp+Math.max(0,n));
  while(f.xp>=xpFor(f.level)){f.xp-=xpFor(f.level);f.level++}queueSync()}
 
-/* ═══ СВЯЗЬ ═══ */
-let sb=null,sbReady=false,chan=null,myTeam='blue',roster={};
-const peers={};
-const NET={sdk:'load',rest:'try',rt:'try',ping:0,err:'',probe:null};
-function loadSDK(){
+/* ═══ ПРЯМОЙ REST — БЕЗ БИБЛИОТЕК И CDN ═══ */
+const NET={rest:'try',code:0,ms:0,err:'',ws:'try',cdn:'load',origin:location.protocol};
+function rest(path,opts,ms){
+ opts=opts||{};ms=ms||7000;
+ const ctl=new AbortController();
+ const timer=setTimeout(()=>ctl.abort(),ms);
+ const headers=Object.assign({apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},opts.headers||{});
+ return fetch(SB_URL+'/rest/v1/'+path,{method:opts.method||'GET',body:opts.body,headers,signal:ctl.signal,cache:'no-store'})
+  .finally(()=>clearTimeout(timer));
+}
+function httpReason(code){
+ if(code===401)return 'Ключ отклонён (401). В коде должен быть Publishable key.';
+ if(code===403)return 'Доступ запрещён (403). На таблице включён RLS без политик.';
+ if(code===404)return 'Таблица accounts не найдена (404). Выполни SQL в Supabase.';
+ return 'Сервер ответил HTTP '+code;
+}
+async function restPing(){
+ NET.rest='try';NET.code=0;diagUI();authStatus();
+ const t0=performance.now();
+ try{
+  const r=await rest('accounts?select=name&limit=1');
+  NET.ms=Math.round(performance.now()-t0);NET.code=r.status;
+  if(r.ok){NET.rest='ok';NET.err='';diagUI();authStatus();return true}
+  NET.rest='bad';NET.err=httpReason(r.status);diagUI();authStatus();return false;
+ }catch(e){
+  NET.ms=0;NET.rest='bad';
+  NET.err=(e&&e.name==='AbortError')
+   ?'Нет ответа за 7 секунд. Сеть или оператор не пускает к supabase.co.'
+   :'Соединение не установлено: DNS, блокировка оператора или нет интернета.';
+  diagUI();authStatus();return false;
+ }
+}
+async function apiGet(name){
+ const r=await rest('accounts?name=eq.'+encodeURIComponent(name)+'&select=*');
+ if(!r.ok)throw new Error(httpReason(r.status));
+ const rows=await r.json();return rows&&rows[0]||null;
+}
+async function apiInsert(row){
+ const r=await rest('accounts',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(row)});
+ if(!r.ok)throw new Error(httpReason(r.status));
+}
+async function apiPatch(name,patch){
+ const r=await rest('accounts?name=eq.'+encodeURIComponent(name),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(patch)});
+ if(!r.ok)throw new Error(httpReason(r.status));
+}
+async function flushSync(){
+ if(NET.rest!=='ok')return;
+ let p={};try{p=JSON.parse(localStorage.getItem(LSP)||'{}')}catch(e){}
+ for(const n in p){
+  try{await apiPatch(n,{xp:p[n].xp,level:p[n].level,fighters:p[n].f,updated_at:new Date().toISOString()});delete p[n]}
+  catch(e){break}
+ }
+ try{localStorage.setItem(LSP,JSON.stringify(p))}catch(e){}
+}
+
+/* ═══ ПРОВЕРКА WEBSOCKET НАПРЯМУЮ ═══ */
+function wsProbe(ms){
+ ms=ms||7000;
  return new Promise(resolve=>{
-  if(window.supabase&&window.supabase.createClient){resolve(true);return}
+  if(!navigator.onLine){resolve(false);return}
+  let done=false,ws=null;
+  const url=SB_URL.replace(/^https:/,'wss:')+'/realtime/v1/websocket?apikey='+encodeURIComponent(SB_KEY)+'&vsn=1.0.0';
+  try{ws=new WebSocket(url)}catch(e){resolve(false);return}
+  const t=setTimeout(()=>{if(done)return;done=true;try{ws.close()}catch(e){}resolve(false)},ms);
+  ws.onopen=()=>{if(done)return;done=true;clearTimeout(t);try{ws.close()}catch(e){}resolve(true)};
+  ws.onerror=()=>{if(done)return;done=true;clearTimeout(t);resolve(false)};
+ });
+}
+
+/* ═══ БИБЛИОТЕКА ТОЛЬКО ДЛЯ ОНЛАЙН-БОЁВ ═══ */
+let sb=null,sdkPromise=null;
+function loadSDK(){
+ if(window.supabase&&window.supabase.createClient)return Promise.resolve(true);
+ if(sdkPromise)return sdkPromise;
+ NET.cdn='load';diagUI();
+ sdkPromise=new Promise(resolve=>{
   let i=0,done=false;
   const next=()=>{
    if(done)return;
-   if(i>=SDK_URLS.length){done=true;resolve(false);return}
+   if(i>=SDK_URLS.length){done=true;NET.cdn='bad';diagUI();resolve(false);return}
    const s=document.createElement('script');
    s.src=SDK_URLS[i++];s.async=true;s.crossOrigin='anonymous';
-   const t=setTimeout(()=>{try{s.remove()}catch(e){}next()},6000);
+   const t=setTimeout(()=>{try{s.remove()}catch(e){}next()},5500);
    s.onload=()=>{clearTimeout(t);
-    if(window.supabase&&window.supabase.createClient){done=true;resolve(true)}else next()};
+    if(window.supabase&&window.supabase.createClient){done=true;NET.cdn='ok';diagUI();resolve(true)}else next()};
    s.onerror=()=>{clearTimeout(t);next()};
    document.head.appendChild(s);
   };
   next();
  });
+ return sdkPromise;
 }
-function initSupabase(){
- if(!(window.supabase&&window.supabase.createClient))return false;
- try{sb=window.supabase.createClient(SB_URL,SB_KEY,{realtime:{params:{eventsPerSecond:12}}});return true}
- catch(e){sb=null;return false}
+async function ensureSDK(){
+ const ok=await loadSDK();
+ if(!ok){sb=null;return false}
+ if(!sb){try{sb=window.supabase.createClient(SB_URL,SB_KEY,{realtime:{params:{eventsPerSecond:12}}})}catch(e){sb=null}}
+ return !!sb;
 }
-async function testConn(silent){
- if(!sb){NET.rest='bad';NET.err='Библиотека Supabase не загрузилась';authStatus();diagUI();return false}
- NET.rest='try';authStatus();diagUI();
- const t0=performance.now();
- try{
-  const r=await withTimeout(sb.from('accounts').select('name').limit(1),7000,'Сервер аккаунтов не ответил за 7 с');
-  if(r.error)throw r.error;
-  NET.ping=Math.round(performance.now()-t0);NET.rest='ok';NET.err='';sbReady=true;
-  netUI();authStatus();diagUI();return true;
- }catch(e){
-  NET.rest='bad';sbReady=false;NET.err=e.message||String(e);
-  netUI();authStatus();diagUI();
-  if(!silent)showErr('Сервер аккаунтов недоступен',NET.err);
-  return false;
- }
+
+/* ═══ КЭШ: СБРОС СТАРЫХ СБОРОК ═══ */
+async function purgeCaches(){
+ try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}}catch(e){}
+ try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
 }
-function probeRealtime(){
- if(!sb||!navigator.onLine){NET.rt=navigator.onLine?'bad':'off';diagUI();return}
- if(NET.probe){try{NET.probe.unsubscribe()}catch(e){}NET.probe=null}
- NET.rt='try';diagUI();
- const started=performance.now();let settled=false;
- const ch=sb.channel('cm:probe:'+SID,{config:{broadcast:{self:false}}});
- NET.probe=ch;
- const finish=(ok,msg)=>{
-  if(settled)return;settled=true;
-  NET.rt=ok?'ok':'bad';if(ok)NET.ping=Math.round(performance.now()-started);else NET.err=msg||NET.err;
-  try{ch.unsubscribe()}catch(e){}
-  if(NET.probe===ch)NET.probe=null;
-  netUI();diagUI();
- };
- const timer=setTimeout(()=>finish(false,'Канал боёв не ответил за 9 с. Мобильная сеть может блокировать WebSocket.'),9000);
- ch.subscribe(st=>{
-  if(st==='SUBSCRIBED'){clearTimeout(timer);finish(true)}
-  else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED'){clearTimeout(timer);finish(false,'Канал боёв отклонён ('+st+')')}
+function hardReload(){
+ toast('🔄 СБРАСЫВАЮ КЭШ И ПЕРЕЗАПУСКАЮ…');
+ purgeCaches().then(()=>{
+  if(isFile())location.reload();
+  else location.replace(location.pathname+'?b='+Date.now());
  });
 }
-async function fullCheck(silent){
- NET.sdk='load';authStatus();diagUI();
- const ok=await loadSDK();
- NET.sdk=ok?'ok':'bad';
- if(ok&&initSupabase()){const r=await testConn(silent);if(r){flushSync();probeRealtime()}}
- else{NET.rest='bad';NET.rt='bad';NET.err='Не удалось загрузить Supabase CDN';sbReady=false;
-  netUI();authStatus();diagUI()}
- return sbReady;
+(function buildGuard(){
+ let prev=null;try{prev=localStorage.getItem(LSB)}catch(e){}
+ try{localStorage.setItem(LSB,BUILD)}catch(e){}
+ if(prev&&prev!==BUILD&&!isFile()){
+  purgeCaches().then(()=>location.replace(location.pathname+'?b='+Date.now()));
+ }
+})();
+
+/* ═══ ДИАГНОСТИКА ═══ */
+function chip(el,cls,txt){el.className='stat'+(cls?' '+cls:'');el.innerHTML='<b></b>'+txt}
+function verdict(){
+ if(!navigator.onLine)return 'Интернета нет. <em>Зачистка и бои с ботами работают</em>, прогресс уйдёт на сервер при подключении.';
+ if(NET.rest==='try'||NET.ws==='try')return 'Проверяю связь. Игра уже запущена — можно играть, не дожидаясь результата.';
+ if(NET.rest==='ok'&&NET.ws==='ok')return 'Всё готово: аккаунты и онлайн-бои работают. Друг вводит <b>тот же код комнаты</b> — и вы в одном матче.';
+ if(NET.rest==='ok'&&NET.ws==='bad')return 'Аккаунты работают, но канал боёв (WebSocket) не открылся. Такое бывает у мобильных операторов — <b>переключись на Wi-Fi</b> и нажми «ПРОВЕРИТЬ СВЯЗЬ». Бои с ботами доступны прямо сейчас.';
+ if(NET.rest==='bad'&&NET.code)return 'Сервер ответил, но отказал: <b>'+NET.err+'</b> Это настройка Supabase, а не телефона.';
+ if(NET.rest==='bad')return '<b>'+NET.err+'</b> Если на ПК работает, а здесь нет — оператор режет supabase.co. Помогает Wi-Fi или другой интернет. <em>Игра и боты работают офлайн.</em>';
+ return 'Состояние связи уточняется.';
 }
-$('dgRetry').onclick=()=>{SFX.ui();fullCheck(false)};
-$('authRetry').onclick=()=>{SFX.ui();fullCheck(false)};
+function diagUI(){
+ chip($('dgNet'),navigator.onLine?'ok':'bad',navigator.onLine?'ИНТЕРНЕТ ЕСТЬ':'ИНТЕРНЕТА НЕТ');
+ chip($('dgRest'),NET.rest==='ok'?'ok':NET.rest==='try'?'warn':'bad',
+  'СЕРВЕР: '+(NET.rest==='ok'?('OK '+(NET.ms?NET.ms+'МС':'')):NET.rest==='try'?'ПРОВЕРКА':(NET.code?'HTTP '+NET.code:'НЕТ ОТВЕТА')));
+ chip($('dgWs'),NET.ws==='ok'?'ok':NET.ws==='try'?'warn':'bad',
+  'БОИ ОНЛАЙН: '+(NET.ws==='ok'?'ГОТОВЫ':NET.ws==='try'?'ПРОВЕРКА':'НЕДОСТУПНЫ'));
+ chip($('dgCdn'),NET.cdn==='ok'?'ok':NET.cdn==='load'?'warn':'bad',
+  'БИБЛИОТЕКА: '+(NET.cdn==='ok'?'ЗАГРУЖЕНА':NET.cdn==='load'?'ГРУЗИТСЯ':'НЕ ПРИШЛА'));
+ chip($('dgBuild'),'','СБОРКА '+BUILD+' · '+SID.toUpperCase());
+ $('diagMsg').innerHTML=verdict();
+ $('authDiag').innerHTML=verdict();
+}
 function authStatus(){
  const d=$('srvDot'),t=$('srvStatus');
  if(!navigator.onLine){d.className='dot';t.textContent='Офлайн · игра и боты доступны';return}
- if(NET.sdk==='load'||NET.rest==='try'){d.className='dot try';t.textContent='Проверяю сервер… игра уже готова';return}
- if(NET.rest==='ok'){d.className='dot on';t.textContent='Сервер подключён · онлайн-бои доступны';return}
- d.className='dot';t.textContent='Сервер недоступен · играй офлайн';
+ if(NET.rest==='try'){d.className='dot try';t.textContent='Проверяю сервер… игра уже готова';return}
+ if(NET.rest==='ok'){d.className='dot on';t.textContent='Сервер подключён · '+NET.ms+' мс';return}
+ d.className='dot';t.textContent=NET.code?('Отказ сервера: HTTP '+NET.code):'Сервер не отвечает · играй офлайн';
 }
-function showErr(t,c){$('connErrText').textContent=t;$('connErrCode').textContent=c||'';$('connErr').classList.add('show')}
+async function fullCheck(){
+ NET.ws='try';diagUI();
+ const restOk=await restPing();
+ if(restOk)flushSync();
+ NET.ws=(await wsProbe())?'ok':'bad';
+ diagUI();authStatus();netUI();
+ loadSDK().then(ok=>{if(ok)ensureSDK();diagUI();netUI()});
+ return restOk;
+}
+$('dgRetry').onclick=()=>{SFX.ui();fullCheck()};
+$('authRetry').onclick=()=>{SFX.ui();fullCheck()};
+$('dgReset').onclick=hardReload;
+$('authReset').onclick=hardReload;
+$('connResetBtn').onclick=hardReload;
+function showErr(t,c){$('connErrText').innerHTML=t;$('connErrCode').textContent=c||'';$('connErr').classList.add('show')}
 function hideErr(){$('connErr').classList.remove('show')}
-$('connRetryBtn').onclick=()=>{hideErr();fullCheck(false)};
+$('connRetryBtn').onclick=()=>{hideErr();fullCheck()};
 $('connOfflineBtn').onclick=()=>{hideErr();if(account)enterLobby();else guestLogin()};
 
+/* ═══ ВХОД ═══ */
+function setMsg(t,ok){$('authMsg').textContent=t;$('authMsg').style.color=ok?'#7dff9b':'#ff8fa0'}
+function busy(on,txt){$('loginBtn').disabled=on;$('regBtn').disabled=on;$('guestBtn').disabled=on;if(on)setMsg(txt,true)}
 async function register(l,p){
  const pw=hash(p);
- if(navigator.onLine&&sb){
+ if(navigator.onLine&&NET.rest==='ok'){
   try{
-   const q=await withTimeout(sb.from('accounts').select('name').eq('name',l).maybeSingle(),7000);
-   if(q.error)throw q.error;
-   if(q.data)return{ok:false,msg:'Логин занят'};
-   const ins=await withTimeout(sb.from('accounts').insert({name:l,pw,xp:0,level:1,fighters:{}}),7000);
-   if(ins.error)throw ins.error;
-   sbReady=true;NET.rest='ok';authStatus();
+   const exist=await apiGet(l);
+   if(exist)return{ok:false,msg:'Логин занят'};
+   await apiInsert({name:l,pw,xp:0,level:1,fighters:{}});
    return{ok:true,acc:{name:l,pw,xp:0,level:1,f:{}}};
-  }catch(e){setMsg('Сервер молчит — создаю локальный аккаунт',true)}
+  }catch(e){setMsg('Сервер недоступен — создаю локальный аккаунт',true)}
  }
  const a=loadAcc();
  if(a[l])return{ok:false,msg:'Логин занят локально — придумай другой'};
@@ -698,14 +785,12 @@ async function register(l,p){
 }
 async function login(l,p){
  const pw=hash(p);
- if(navigator.onLine&&sb){
+ if(navigator.onLine&&NET.rest==='ok'){
   try{
-   const q=await withTimeout(sb.from('accounts').select('*').eq('name',l).maybeSingle(),7000);
-   if(q.error)throw q.error;
-   if(q.data){
-    if(q.data.pw!==pw)return{ok:false,msg:'Неверный пароль'};
-    sbReady=true;NET.rest='ok';authStatus();
-    return{ok:true,acc:{name:l,pw:q.data.pw,xp:q.data.xp||0,level:q.data.level||1,f:q.data.fighters||{}}};
+   const row=await apiGet(l);
+   if(row){
+    if(row.pw!==pw)return{ok:false,msg:'Неверный пароль'};
+    return{ok:true,acc:{name:l,pw:row.pw,xp:row.xp||0,level:row.level||1,f:row.fighters||{}}};
    }
   }catch(e){setMsg('Сервер молчит — проверяю локально',true)}
  }
@@ -714,52 +799,41 @@ async function login(l,p){
  if(a[l].pw!==pw)return{ok:false,msg:'Неверный пароль'};
  return{ok:true,local:true,acc:{name:l,pw:a[l].pw,xp:a[l].xp||0,level:a[l].level||1,f:a[l].f||{}}};
 }
-function setMsg(t,ok){$('authMsg').textContent=t;$('authMsg').style.color=ok?'#7dff9b':'#ff8fa0'}
-function busy(on,txt){
- $('loginBtn').disabled=on;$('regBtn').disabled=on;$('guestBtn').disabled=on;
- if(on)setMsg(txt||'Подключаюсь…',true);
-}
 $('regBtn').onclick=async()=>{
  audio();const l=$('inLogin').value.trim(),p=$('inPass').value;
  if(l.length<3)return setMsg('Логин минимум 3 символа');
  if(p.length<3)return setMsg('Пароль минимум 3 символа');
- busy(true,'Регистрация…');
- const r=await register(l,p);busy(false);
- if(r.ok){account=r.acc;persist();queueSync();enterLobby();setMsg(r.local?'Создан локально':'Аккаунт создан!',true)}
- else setMsg(r.msg);
+ busy(true,'Регистрация…');const r=await register(l,p);busy(false);
+ if(r.ok){account=r.acc;persist();queueSync();enterLobby();setMsg(r.local?'Создан локально':'Аккаунт создан!',true)}else setMsg(r.msg);
 };
 $('loginBtn').onclick=async()=>{
  audio();const l=$('inLogin').value.trim(),p=$('inPass').value;
  if(l.length<3)return setMsg('Логин минимум 3 символа');
  if(p.length<3)return setMsg('Пароль минимум 3 символа');
- busy(true,'Вход…');
- const r=await login(l,p);busy(false);
- if(r.ok){account=r.acc;persist();queueSync();enterLobby();setMsg('Добро пожаловать!',true)}
- else setMsg(r.msg);
+ busy(true,'Вход…');const r=await login(l,p);busy(false);
+ if(r.ok){account=r.acc;persist();queueSync();enterLobby();setMsg('Добро пожаловать!',true)}else setMsg(r.msg);
 };
 function guestLogin(){
- audio();
- const a=loadAcc();
- let name=null;
+ audio();const a=loadAcc();let name=null;
  for(let i=0;i<40;i++){const c='kot'+RI(1000,9999);if(!a[c]){name=c;break}}
  if(!name)name='kot'+Date.now().toString(36).slice(-5);
  account={name,pw:hash(SID),xp:0,level:1,f:{}};
- persist();queueSync();enterLobby();
- SFX.found();toast('⚡ КОТ '+name.toUpperCase()+' ГОТОВ · ИГРАЙ');
+ persist();queueSync();enterLobby();SFX.found();toast('⚡ КОТ '+name.toUpperCase()+' ГОТОВ · ИГРАЙ');
 }
 $('guestBtn').onclick=guestLogin;
 $('inPass').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});
 $('logoutBtn').onclick=()=>{queueSync();leaveRoom();closeQueue();account=null;try{localStorage.removeItem(LSC)}catch(e){}setState('auth');authStatus()};
 
 /* ═══ КОМНАТА БОЯ ═══ */
+let chan=null,myTeam='blue',roster={},roomState='idle';
+const peers={};
 const WIN_FOR=m=>m==='duel'?5:10;
-let score={blue:0,red:0},matchOver=false,lastRoom=null,lastRandom=false,roomState='idle';
+let score={blue:0,red:0},matchOver=false,lastRoom=null,lastRandom=false;
 function rosterList(){
  const out=[];
  for(const key in roster){const arr=roster[key];const meta=arr&&arr[0]?arr[0]:{};
-  out.push({sid:meta.sid||key,name:meta.name||'боец',team:meta.team||'blue',color:meta.color||'#ffcf5a'})}
- const uniq=new Map();for(const p of out)uniq.set(p.sid,p);
- return[...uniq.values()];
+  out.push({sid:meta.sid||key,name:meta.name||'боец',team:meta.team||'blue'})}
+ const u=new Map();for(const p of out)u.set(p.sid,p);return[...u.values()];
 }
 function joinRoom(room,m){
  leaveRoom();if(!sb)return;
@@ -768,21 +842,20 @@ function joinRoom(room,m){
  chan.on('presence',{event:'sync'},()=>{roster=chan.presenceState();syncBots()});
  chan.on('broadcast',{event:'m'},ev=>onMsg(ev.payload));
  const guard=setTimeout(()=>{
-  if(roomState==='connect'){roomState='fail';NET.rt='bad';NET.err='Комната не открылась за 10 с';diagUI();
+  if(roomState==='connect'){roomState='fail';NET.ws='bad';diagUI();
    toast('⚠ ОНЛАЙН-КАНАЛ НЕ ОТКРЫЛСЯ · БОЙ С БОТАМИ');roster={};syncBots()}
  },10000);
  chan.subscribe(st=>{
   if(st==='SUBSCRIBED'){
-   clearTimeout(guard);roomState='ok';NET.rt='ok';diagUI();
+   clearTimeout(guard);roomState='ok';NET.ws='ok';diagUI();
    const list=rosterList().filter(p=>p.sid!==SID);
    let b=0,r=0;for(const p of list){if(p.team==='blue')b++;else r++}
    myTeam=b<=r?'blue':'red';
    chan.track({sid:SID,name:account.name,team:myTeam,color:sel.c});
    roster=chan.presenceState();syncBots();
-   if(m==='duel')banner('ДУЭЛЬ · ДО 5 ФРАГОВ');
-   else banner(myTeam==='blue'?'ТЫ В СИНЕЙ КОМАНДЕ':'ТЫ В КРАСНОЙ КОМАНДЕ');
+   banner(m==='duel'?'ДУЭЛЬ · ДО 5 ФРАГОВ':(myTeam==='blue'?'ТЫ В СИНЕЙ КОМАНДЕ':'ТЫ В КРАСНОЙ КОМАНДЕ'));
   }else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED'){
-   clearTimeout(guard);roomState='fail';NET.rt='bad';NET.err='Комната боёв не подключилась ('+st+')';diagUI();
+   clearTimeout(guard);roomState='fail';NET.ws='bad';diagUI();
    toast('⚠ ОНЛАЙН-КАНАЛ НЕ ОТКРЫЛСЯ · БОЙ С БОТАМИ');roster={};syncBots();
   }
  });
@@ -815,15 +888,20 @@ function checkWin(){if(!matchOver&&(score.blue>=WIN_FOR(mode)||score.red>=WIN_FO
 /* ═══ МАТЧМЕЙКИНГ ═══ */
 const Q_LIMIT=20;
 let queue=null,qT=0;
+async function beginQueue(m){
+ if(!navigator.onLine){showErr('Нет интернета.','Матчмейкинг требует сети. Зачистка и бои с ботами работают всегда.');return}
+ toast('🔌 ПОДКЛЮЧАЮ ОНЛАЙН…');
+ const ok=await ensureSDK();
+ if(!ok){toast('⚠ ОНЛАЙН НЕДОСТУПЕН · БОЙ С БОТОМ');startGame(m,null,false);return}
+ startQueue(m);
+}
 function startQueue(m){
- if(!navigator.onLine){showErr('Нет интернета','Матчмейкинг требует сети. Зачистка и боты работают всегда.');return}
- if(!sb){showErr('Онлайн недоступен','Библиотека сервера не загрузилась. Нажми «Проверить связь» в лобби.');return}
  closeQueue();audio();SFX.ui();
  const ch=sb.channel('cm:q:'+m,{config:{presence:{key:SID},broadcast:{self:false}}});
  queue={mode:m,ch,t0:performance.now(),done:false,roster:{},status:'connect'};qT=0;
  $('qTitle').textContent=m==='duel'?'ПОИСК СОПЕРНИКА':'ПОИСК АРЕНЫ 2×2';
  $('qRing').className='qRing';$('qRetry').style.display='none';$('qBot').classList.remove('pulse');
- $('qHint').textContent='Собираю бойцов в открытой комнате. Если никого нет — через '+Q_LIMIT+' секунд начнётся бой с ботом, опыт тоже засчитается.';
+ $('qHint').textContent='Собираю бойцов в открытой комнате. Если никого нет — через '+Q_LIMIT+' секунд начнётся бой с ботом.';
  ch.on('presence',{event:'sync'},()=>{if(!queue||queue.done)return;queue.roster=ch.presenceState();updateQueueUI();tryLaunch()});
  ch.on('broadcast',{event:'q'},ev=>{
   const p=ev.payload;if(!queue||queue.done||!p||p.t!=='go')return;
@@ -831,11 +909,11 @@ function startQueue(m){
   launchQueue(queue.mode,p.room)});
  ch.subscribe(st=>{
   if(!queue)return;
-  if(st==='SUBSCRIBED'){queue.status='search';NET.rt='ok';diagUI();
+  if(st==='SUBSCRIBED'){queue.status='search';NET.ws='ok';diagUI();
    ch.track({sid:SID,name:account.name,ts:Date.now()});
    queue.roster=ch.presenceState();updateQueueUI()}
   else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED'){
-   queue.status='fail';NET.rt='bad';NET.err='Поиск не подключился ('+st+')';diagUI();updateQueueUI()}
+   queue.status='fail';NET.ws='bad';diagUI();updateQueueUI()}
  });
  setState('queue');updateQueueUI();
 }
@@ -844,9 +922,9 @@ function launchQueue(m,room){if(!queue||queue.done)return;queue.done=true;SFX.fo
 function queuePlayers(){
  const out=[];
  for(const key in queue.roster){const arr=queue.roster[key];const meta=arr&&arr[0]?arr[0]:{};
-  out.push({sid:meta.sid||key,name:meta.name||'боец',ts:meta.ts||0})}
- const uniq=new Map();for(const p of out)uniq.set(p.sid,p);
- return[...uniq.values()].sort((a,b)=>a.sid<b.sid?-1:a.sid>b.sid?1:0);
+  out.push({sid:meta.sid||key,name:meta.name||'боец'})}
+ const u=new Map();for(const p of out)u.set(p.sid,p);
+ return[...u.values()].sort((a,b)=>a.sid<b.sid?-1:a.sid>b.sid?1:0);
 }
 function tryLaunch(){
  if(!queue||queue.done||queue.status!=='search')return;
@@ -874,30 +952,28 @@ function updateQueueUI(){
  if(queue.status==='connect')$('qHint').textContent='Открываю канал поиска…';
  else if(queue.status==='fail'){
   $('qRing').className='qRing bad';$('qTitle').textContent='ПОИСК НЕДОСТУПЕН';
-  $('qHint').innerHTML='Онлайн-канал не открылся: '+NET.err+'<br>Мобильная сеть часто режет WebSocket — попробуй Wi-Fi. Бой с ботом начнётся автоматически.';
+  $('qHint').innerHTML='Онлайн-канал не открылся. Мобильная сеть часто режет WebSocket — попробуй Wi-Fi. Бой с ботом начнётся автоматически.';
   $('qRetry').style.display='';$('qBot').classList.add('pulse');
  }else if(waited>8&&list.length<2){
-  $('qHint').innerHTML='Пока никого в очереди. Позови друга — <b>одинаковый код комнаты</b> в лобби соединяет сразу.<br>Или нажми «БОЙ С БОТОМ».';
+  $('qHint').innerHTML='Пока никого в очереди. Позови друга — <b>одинаковый код комнаты</b> в лобби соединяет сразу.';
   $('qBot').classList.add('pulse');
  }else if(list.length>=2&&list.length<need)$('qHint').textContent='Бойцы найдены. Ждём остальных, через 9 секунд стартуем текущим составом.';
 }
 $('qCancel').onclick=()=>{SFX.ui();closeQueue();enterLobby()};
 $('qBot').onclick=()=>{SFX.ui();queueToBots('⚔ ТРЕНИРОВКА · БОЙ С БОТОМ')};
-$('qRetry').onclick=()=>{if(!queue)return;const m=queue.mode;SFX.ui();closeQueue();probeRealtime();startQueue(m)};
-document.querySelectorAll('[data-quick]').forEach(b=>{b.onclick=()=>startQueue(b.dataset.quick)});
+$('qRetry').onclick=()=>{if(!queue)return;const m=queue.mode;SFX.ui();closeQueue();beginQueue(m)};
+document.querySelectorAll('[data-quick]').forEach(b=>{b.onclick=()=>beginQueue(b.dataset.quick)});
 
 /* ═══ ЭКРАН ═══ */
 const cv=$('cv'),ctx=cv.getContext('2d');
 let VW=0,VH=0,DPR=1,portrait=false,VP={w:1,h:1,ox:0,oy:0};
 function readViewport(){
  const vv=window.visualViewport;
- const w=Math.max(1,Math.round(vv?vv.width:window.innerWidth));
- const h=Math.max(1,Math.round(vv?vv.height:window.innerHeight));
- return{w,h,ox:Math.round(vv?vv.offsetLeft:0),oy:Math.round(vv?vv.offsetTop:0)};
+ return{w:Math.max(1,Math.round(vv?vv.width:innerWidth)),h:Math.max(1,Math.round(vv?vv.height:innerHeight)),
+  ox:Math.round(vv?vv.offsetLeft:0),oy:Math.round(vv?vv.offsetTop:0)};
 }
 function resize(){
- const v=readViewport();VP=v;
- portrait=v.h>v.w+30;
+ const v=readViewport();VP=v;portrait=v.h>v.w+30;
  document.body.classList.toggle('rotated',portrait);
  VW=portrait?v.h:v.w;VH=portrait?v.w:v.h;
  const st=$('stage');
@@ -917,34 +993,18 @@ function netUI(){
  const off=!navigator.onLine;
  $('netBar').classList.toggle('show',off);
  document.body.classList.toggle('offline',off);
- const gone=off||!sbReady,rtBad=NET.rt==='bad';
+ const gone=off||NET.ws!=='ok';
  const dc=document.querySelector('[data-mode="duel"]'),tc=document.querySelector('[data-mode="team"]');
- if(dc){dc.classList.toggle('off',gone);
-  $('duelTag').textContent=gone?'НЕТ СЕТИ':rtBad?'ТОЛЬКО БОТЫ':'СЕТЕВОЙ';
-  $('duelTag').className='tag '+(gone?'off':rtBad?'warn':'duel')}
- if(tc){tc.classList.toggle('off',gone);
-  $('teamTag').textContent=gone?'НЕТ СЕТИ':rtBad?'ТОЛЬКО БОТЫ':'СЕТЕВОЙ';
-  $('teamTag').className='tag '+(gone?'off':rtBad?'warn':'live')}
- document.querySelectorAll('[data-quick]').forEach(b=>{b.disabled=gone});
+ if(dc){dc.classList.toggle('off',off);
+  $('duelTag').textContent=off?'НЕТ СЕТИ':gone?'ТОЛЬКО БОТЫ':'СЕТЕВОЙ';
+  $('duelTag').className='tag '+(off?'off':gone?'warn':'duel')}
+ if(tc){tc.classList.toggle('off',off);
+  $('teamTag').textContent=off?'НЕТ СЕТИ':gone?'ТОЛЬКО БОТЫ':'СЕТЕВОЙ';
+  $('teamTag').className='tag '+(off?'off':gone?'warn':'live')}
+ document.querySelectorAll('[data-quick]').forEach(b=>{b.disabled=off});
 }
-function diagUI(){
- const chip=(el,cls,txt)=>{el.className='stat'+(cls?' '+cls:'');el.innerHTML='<b></b>'+txt};
- chip($('dgRest'),NET.rest==='ok'?'ok':NET.rest==='try'?'warn':'bad',
-  'АККАУНТЫ: '+(NET.rest==='ok'?'ЕСТЬ':NET.rest==='try'?'ПРОВЕРКА':'НЕТ'));
- chip($('dgRt'),NET.rt==='ok'?'ok':NET.rt==='try'?'warn':'bad',
-  'БОИ ОНЛАЙН: '+(NET.rt==='ok'?'ГОТОВЫ':NET.rt==='try'?'ПРОВЕРКА':NET.rt==='off'?'ОФЛАЙН':'НЕ ОТВЕЧАЮТ'));
- chip($('dgPing'),NET.ping?'ok':'',NET.ping?('ОТКЛИК '+NET.ping+' МС'):'ОТКЛИК —');
- chip($('dgDev'),'',(isTouch?'ТЕЛЕФОН':'ПК')+' · '+SID.toUpperCase());
- let m;
- if(!navigator.onLine)m='Интернета нет. Зачистка и бои с ботами работают, прогресс уйдёт на сервер при подключении.';
- else if(NET.sdk==='load'||NET.rest==='try'||NET.rt==='try')m='Проверяю связь. Игра уже работает — можно начинать зачистку, не дожидаясь сервера.';
- else if(NET.rest==='ok'&&NET.rt==='ok')m='Всё готово: аккаунты и онлайн-бои работают. Друг вводит <b>тот же код комнаты</b> — и вы в одном матче.';
- else if(NET.rest==='ok'&&NET.rt==='bad')m='Аккаунты работают, но канал боёв не открылся: <b>'+NET.err+'</b>. Часто это мобильная сеть — переключись на Wi-Fi и нажми «ПРОВЕРИТЬ СВЯЗЬ».';
- else m='Сервер аккаунтов недоступен: <b>'+(NET.err||'нет ответа')+'</b>. Играй офлайн — прогресс сохранится локально и уйдёт в облако позже.';
- $('diagMsg').innerHTML=m;
-}
-addEventListener('online',()=>{netUI();authStatus();diagUI();fullCheck(true);flushSync()});
-addEventListener('offline',()=>{netUI();authStatus();diagUI();if(queue){closeQueue();enterLobby()}toast('⚠ ИНТЕРНЕТ ПРОПАЛ · ПРОГРЕСС СОХРАНЯЕТСЯ ЛОКАЛЬНО')});
+addEventListener('online',()=>{netUI();fullCheck()});
+addEventListener('offline',()=>{netUI();diagUI();authStatus();if(queue){closeQueue();enterLobby()}toast('⚠ ИНТЕРНЕТ ПРОПАЛ · ПРОГРЕСС СОХРАНЯЕТСЯ ЛОКАЛЬНО')});
 
 /* ═══ МИР ═══ */
 const W={w:2200,h:1500};
@@ -1028,7 +1088,7 @@ addEventListener('pointermove',e=>{if(e.pointerType==='mouse')return;const p=s2g
 const ptrUp=e=>{for(const s of[sm,sa])if(s.on&&e.pointerId===s.id){s.on=false;s.dx=0;s.dy=0}};
 addEventListener('pointerup',ptrUp);addEventListener('pointercancel',ptrUp);
 
-/* ═══ СОСТОЯНИЕ ИГРЫ ═══ */
+/* ═══ СОСТОЯНИЕ ═══ */
 let state='auth',mode='clear',sel=FIGHTERS[0],cardEls=[],clsFilter='Все',diff='normal';
 let time=0,kills=0,level=1,xp=0,need=0,shake=0,redFlash=0,goldFlash=0,ghost=100,nowS=0;
 let spawnT=1,bossT=30,bossN=0,gears=0,magnetT=0,combo=0,comboT=0,orbA=0,lgtT=2,fishT=1,novaT=2,healT=1,netT=0,respawnT=0,feedT=0,vpT=0;
@@ -1046,8 +1106,8 @@ function resetStats(f){Object.assign(S,{shots:1,cd:f.cd,dmg:f.dmg,spd:f.spd,mag:
  if(f.ab==='crit')S.crit=2;
  if(f.ab==='heal'){S.heal=1;S.regen=.8}
  if(f.ab==='frostheal'){S.heal=1;S.frost=1}}
-function heal(n){if(n<=0||P.dead)return;const before=P.hp;P.hp=Math.min(P.maxHp,P.hp+n);
- if(P.hp-before>.5){addText({x:P.x,y:P.y-28,txt:'+'+Math.round(P.hp-before),col:'#7dff9b',life:.8,vy:-36,s:14});SFX.heal()}}
+function heal(n){if(n<=0||P.dead)return;const b=P.hp;P.hp=Math.min(P.maxHp,P.hp+n);
+ if(P.hp-b>.5){addText({x:P.x,y:P.y-28,txt:'+'+Math.round(P.hp-b),col:'#7dff9b',life:.8,vy:-36,s:14});SFX.heal()}}
 function banner(t){const b=$('bannerEl');b.textContent=t;b.classList.remove('show');void b.offsetWidth;b.classList.add('show')}
 let toastTimer=0;
 function toast(t){const el=$('toastEl');el.textContent=t;el.classList.add('show');
@@ -1095,8 +1155,7 @@ function spawnEnemy(type){const d=ED[type];let x=W.w/2,y=W.h/2;
  const m=(1+time/120)*diffHp();
  const e={type,x,y,r:d.r,hp:d.hp*m,mhp:d.hp*m,sp:d.sp*R(.9,1.15),dmg:d.dmg*(1+time/150)*diffDmg(),
   xp:d.xp,dir:R(TAU),spin:R(TAU),fl:0,kx:0,ky:0,oc:0,slow:0,boss:false,elite:false,dead:false,demo:false};
- if(type==='norm'&&Math.random()<Math.min(.09,.02+time/700)){
-  e.elite=true;e.hp*=3;e.mhp=e.hp;e.r*=1.18;e.dmg*=1.4;e.xp*=4}
+ if(type==='norm'&&Math.random()<Math.min(.09,.02+time/700)){e.elite=true;e.hp*=3;e.mhp=e.hp;e.r*=1.18;e.dmg*=1.4;e.xp*=4}
  enemies.push(e)}
 function spawnBoss(){bossN++;const hp=(620*Math.pow(1.5,bossN-1)+time*4)*diffHp();
  enemies.push({type:'boss',x:clamp(P.x+(Math.random()<.5?-1:1)*600,90,W.w-90),
@@ -1133,7 +1192,7 @@ function hostiles(){const t=[];
   for(const b of bots)if(!b.dead&&b.team!==myTeam)t.push({kind:'bot',ref:b,x:b.x,y:b.y,r:15})}
  return t}
 function allies(){const a=[];
- for(const k in peers){const p=peers[k];if(p.team===myTeam&&p.alive)a.push({kind:'peer',id:p.id,n:p.n,x:p.x,y:p.y})}
+ for(const k in peers){const p=peers[k];if(p.team===myTeam&&p.alive)a.push({kind:'peer',id:p.id,x:p.x,y:p.y})}
  for(const b of bots)if(!b.dead&&b.team===myTeam)a.push({kind:'bot',ref:b,x:b.x,y:b.y});
  return a}
 function nearestHostile(){let best=null,bd=1e9;
@@ -1179,8 +1238,7 @@ function fire(dt){P.ft-=dt;let aim=P.aim,has=false;
 /* ═══ БОТЫ ═══ */
 function syncBots(){
  if(mode==='clear'){bots=[];return}
- const humans=rosterList().length;
- const solo=roomState!=='ok'||humans<=1;
+ const solo=roomState!=='ok'||rosterList().length<=1;
  if(!solo){bots=[];return}
  if(bots.length)return;bots=[];
  const mk=(nm,tm,f)=>({n:nm,x:tm==='blue'?R(200,600):R(W.w-600,W.w-200),y:R(300,W.h-300),
@@ -1403,8 +1461,7 @@ function enterLobby(){if(!account)return;const i=accLv(account.xp);account.level
  $('lockMsg').textContent='';
  updateUnlockBar();buildFighters();netUI();diagUI();appUI();setState('lobby')}
 function updateUnlockBar(){const f=nextLocked();
- if(!f){$('unlockName').textContent='ВСЕ ОТКРЫТЫ';$('unlockFill').style.width='100%';
-  $('unlockLeft').textContent='10 из 10';return}
+ if(!f){$('unlockName').textContent='ВСЕ ОТКРЫТЫ';$('unlockFill').style.width='100%';$('unlockLeft').textContent='10 из 10';return}
  $('unlockName').textContent=f.n.toUpperCase();
  $('unlockFill').style.width=clamp(account.xp/f.req*100,0,100)+'%';
  $('unlockLeft').textContent='ещё '+(f.req-account.xp)}
@@ -1422,11 +1479,19 @@ function buildFighters(){const el=$('fightersEl');el.innerHTML='';
     $('lockMsg').textContent='🔒 «'+f.n+'» откроется на '+f.req+' опыта — осталось '+(f.req-account.xp);return}
    sel=f;buildFighters();SFX.ui();$('lockMsg').textContent=''};
   el.appendChild(c)})}
+async function beginNet(m,room,random){
+ if(!navigator.onLine){showErr('Нет интернета.','Сетевой бой требует сети. Зачистка и боты работают всегда.');return}
+ toast('🔌 ПОДКЛЮЧАЮ ОНЛАЙН…');
+ const ok=await ensureSDK();
+ if(!ok){toast('⚠ ОНЛАЙН НЕДОСТУПЕН · БОЙ С БОТОМ');startGame(m,null,false);return}
+ startGame(m,room,random);
+}
 document.querySelectorAll('.mode').forEach(c=>{c.onclick=()=>{
  if(c.classList.contains('off'))return;audio();SFX.ui();
  const m=c.dataset.mode;
+ if(m==='clear'){startGame('clear',null,false);return}
  const code=($('roomCode').value||'kot1').trim().toLowerCase()||'kot1';
- startGame(m,m==='clear'?null:code,false)}});
+ beginNet(m,code,false)}});
 document.querySelectorAll('.dchip').forEach(b=>{b.onclick=()=>{
  diff=b.dataset.diff;document.querySelectorAll('.dchip').forEach(x=>x.classList.toggle('on',x===b));SFX.ui()}});
 document.querySelectorAll('.fchip').forEach(b=>{b.onclick=()=>{
@@ -1434,7 +1499,6 @@ document.querySelectorAll('.fchip').forEach(b=>{b.onclick=()=>{
  buildFighters();SFX.ui()}});
 
 function startGame(m,room,random){
- if(m!=='clear'&&room&&(!navigator.onLine||!sb)){showErr('Сетевой бой недоступен','Нет интернета или связи с сервером');return}
  audio();if(AC&&AC.state==='suspended')AC.resume();
  closeQueue();
  mode=m;lastRoom=room;lastRandom=!!random;resetStats(sel);upLv={};P.maxHp=sel.hp;
@@ -1476,7 +1540,9 @@ function finish(title,sub,rw){if(matchOver)return;matchOver=true;
   if(newly.length){SFX.unlock();toast('🔓 ОТКРЫТ БОЕЦ: '+newly.map(f=>f.n.toUpperCase()).join(' · '));
    goldFlash=.9;sparks(P.x,P.y,40,'#ffc857',360)}},700)}
 $('againBtn').onclick=()=>{leaveRoom();
- if(lastRandom)startQueue(mode);else startGame(mode,mode==='clear'?null:lastRoom,false)};
+ if(lastRandom)beginQueue(mode);
+ else if(mode!=='clear'&&lastRoom)beginNet(mode,lastRoom,false);
+ else startGame(mode,null,false)};
 $('overLobbyBtn').onclick=()=>{leaveRoom();queueSync();enterLobby()};
 $('resumeBtn').onclick=()=>{SFX.ui();setState('play')};
 $('toLobbyBtn').onclick=()=>{leaveRoom();queueSync();enterLobby()};
@@ -1743,8 +1809,6 @@ let installEvt=null,swState='нет',manifestState='нет',appInstalled=false;
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||
  matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||
  navigator.standalone===true;
-const isSecure=()=>location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const isFile=()=>location.protocol==='file:';
 function drawIcon(size,maskable){
  const c=document.createElement('canvas');c.width=c.height=size;
  const g=c.getContext('2d');const u=size/512;
@@ -1804,8 +1868,8 @@ function buildManifest(mode){
   orientation:'landscape',background_color:APP.bg,theme_color:APP.theme,
   categories:['games','entertainment'],icons};
 }
-const SW_SOURCE=`/* КОТОМАГИЯ · офлайн-кэш */
-const V='kotomagia-v4';
+const SW_SOURCE=`/* КОТОМАГИЯ · офлайн-кэш, сборка ${BUILD} */
+const V='kotomagia-${BUILD}';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();
   e.waitUntil(caches.open(V).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))))});
@@ -1817,7 +1881,8 @@ self.addEventListener('fetch',e=>{
   const req=e.request;if(req.method!=='GET')return;
   const url=new URL(req.url);
   if(url.hostname.endsWith('supabase.co'))return;
-  if(req.mode==='navigate'){e.respondWith((async()=>{
+  const isShell=req.mode==='navigate'||url.pathname.endsWith('/')||url.pathname.endsWith('index.html');
+  if(isShell){e.respondWith((async()=>{
     try{const net=await fetch(req);const c=await caches.open(V);c.put('./index.html',net.clone());return net}
     catch(err){const c=await caches.open(V);
       return (await c.match('./index.html'))||(await c.match('./'))||Response.error()}})());return}
@@ -1827,27 +1892,29 @@ self.addEventListener('fetch',e=>{
     try{const net=await fetch(req);if(net&&net.status===200)c.put(req,net.clone());return net}
     catch(err){return hit||Response.error()}})());
 });`;
-const README=`КОТОМАГИЯ — HTML-версия + приложение + APK
-==========================================
+const README=`КОТОМАГИЯ — HTML + приложение + APK (сборка ${BUILD})
+=====================================================
 
-В архиве: index.html, manifest.webmanifest, sw.js, icon-192.png,
-icon-512.png, icon-maskable-512.png, README.txt
+1) HTML: открой index.html двойным кликом. «БЫСТРЫЙ ВХОД» пускает в игру сразу.
 
-1) HTML: открой index.html двойным кликом — играется офлайн.
-   «БЫСТРЫЙ ВХОД» создаёт локального кота и пускает в игру сразу.
+2) ПРИЛОЖЕНИЕ: github.com → репозиторий → Upload files → все файлы архива → Commit.
+   Settings → Pages → Deploy from a branch → main → / (root) → Save.
+   Ссылка https://НИК.github.io/РЕПО/ → Chrome на телефоне → «Установить».
 
-2) ПРИЛОЖЕНИЕ НА ТЕЛЕФОН:
-   github.com → New repository → kotomagia → Public → Create
-   «uploading an existing file» → все файлы архива → Commit
-   Settings → Pages → Deploy from a branch → main → / (root) → Save
-   Ссылка https://НИК.github.io/kotomagia/ → Chrome на телефоне → «Установить».
-   iPhone: Safari → Поделиться → На экран «Домой».
+3) APK: pwabuilder.com → вставь ссылку → Package For Stores → Android → Generate.
 
-3) APK: https://www.pwabuilder.com → вставь ссылку → Package For Stores →
-   Android → Generate → скачай подписанный .apk и установи на телефон.
+ВАЖНО ЕСЛИ ТЕЛЕФОН ПОКАЗЫВАЕТ СТАРОЕ
+   В лобби игры нажми «СБРОСИТЬ КЭШ И ОБНОВИТЬ».
+   Блок связи показывает: ИНТЕРНЕТ / СЕРВЕР / БОИ ОНЛАЙН / БИБЛИОТЕКА / СБОРКА.
+   Номер сборки на телефоне и на ПК должен совпадать.
 
 СЕТЬ
-   Аккаунты и бои — Supabase. Если таблица не создана, SQL Editor → Run:
+   Аккаунты ходят в Supabase напрямую через fetch — без CDN и библиотек.
+   Библиотека нужна только для онлайн-боёв; не загрузилась — бой идёт с ботами.
+   Если «СЕРВЕР: НЕТ ОТВЕТА» только на телефоне — оператор режет supabase.co,
+   переключись на Wi-Fi. Если «БОИ ОНЛАЙН: НЕДОСТУПНЫ» — режется WebSocket.
+
+   SQL для Supabase (один раз):
      create table if not exists accounts (
        name text primary key, pw text not null,
        xp int default 0, level int default 1,
@@ -1856,11 +1923,6 @@ icon-512.png, icon-maskable-512.png, README.txt
      alter table accounts disable row level security;
      grant usage on schema public to anon, authenticated;
      grant all on public.accounts to anon, authenticated;
-
-УПРАВЛЕНИЕ
-   ПК: WASD/стрелки, мышь — прицел, P — пауза, M — звук, F — весь экран
-   Телефон: левая половина — стик движения, правая — стик прицела
-   Шапка лобби с опытом и кнопкой выхода закреплена сверху и не уезжает.
 `;
 const CRC_TABLE=(()=>{const t=new Uint32Array(256);
  for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[i]=c>>>0}return t})();
@@ -1906,7 +1968,7 @@ async function makePackage(){
    {name:'README.txt',data:encText(README)}
   ]),'kotomagia-app.zip');
   SFX.unlock();toast('📦 ПАКЕТ ГОТОВ · ЗАГРУЗИ НА GITHUB PAGES');
-  $('appMsg').textContent='Архив скачан. GitHub → репозиторий → Upload files → Settings → Pages. Ссылку с Pages вставь на pwabuilder.com — получишь .apk.';
+  $('appMsg').textContent='Архив скачан. GitHub → Upload files → Settings → Pages. Ссылку с Pages вставь на pwabuilder.com — получишь .apk.';
  }catch(e){$('appMsg').textContent='Не удалось собрать архив: '+(e.message||e)}
  finally{btn.disabled=false;btn.textContent=old}
 }
@@ -1945,14 +2007,13 @@ async function doInstall(){
  toast('МЕНЮ ⋮ → УСТАНОВИТЬ ПРИЛОЖЕНИЕ');
 }
 $('installBtn').onclick=doInstall;$('installBtn2').onclick=doInstall;
-function statChip(el,cls,text){el.className='stat'+(cls?' '+cls:'');el.innerHTML='<b></b>'+text}
 function appUI(){
  const standalone=isStandalone()||appInstalled;
- statChip($('stMode'),standalone?'ok':'',standalone?'РЕЖИМ: ПРИЛОЖЕНИЕ':'РЕЖИМ: БРАУЗЕР');
- statChip($('stHttps'),isSecure()?'ok':'',isSecure()?'HTTPS ЕСТЬ':'НУЖЕН HTTPS');
- statChip($('stManifest'),manifestState==='есть'?'ok':manifestState==='встроен'?'warn':'','МАНИФЕСТ: '+(manifestState==='есть'?'ФАЙЛ':manifestState==='встроен'?'ВСТРОЕН':'НЕТ'));
- statChip($('stSw'),swState==='включён'?'ok':'','ОФЛАЙН-КЭШ: '+(swState==='включён'?'ВКЛ':'ВЫКЛ'));
- statChip($('stInstall'),standalone||installEvt?'ok':'',standalone?'УСТАНОВЛЕНО':installEvt?'ГОТОВ К УСТАНОВКЕ':isFile()?'НУЖНА ССЫЛКА':'ЧЕРЕЗ МЕНЮ ⋮');
+ chip($('stMode'),standalone?'ok':'',standalone?'РЕЖИМ: ПРИЛОЖЕНИЕ':'РЕЖИМ: БРАУЗЕР');
+ chip($('stHttps'),isSecure()?'ok':'',isSecure()?'HTTPS ЕСТЬ':'НУЖЕН HTTPS');
+ chip($('stManifest'),manifestState==='есть'?'ok':manifestState==='встроен'?'warn':'','МАНИФЕСТ: '+(manifestState==='есть'?'ФАЙЛ':manifestState==='встроен'?'ВСТРОЕН':'НЕТ'));
+ chip($('stSw'),swState==='включён'?'ok':'','ОФЛАЙН-КЭШ: '+(swState==='включён'?'ВКЛ':'ВЫКЛ'));
+ chip($('stInstall'),standalone||installEvt?'ok':'',standalone?'УСТАНОВЛЕНО':installEvt?'ГОТОВ К УСТАНОВКЕ':isFile()?'НУЖНА ССЫЛКА':'ЧЕРЕЗ МЕНЮ ⋮');
  $('installBtn').textContent=standalone?'✅ ЗАПУЩЕНО КАК ПРИЛОЖЕНИЕ':'📲 УСТАНОВИТЬ';
  $('installBtn').disabled=standalone;
  $('installBtn2').textContent=standalone?'✅ ПРИЛОЖЕНИЕ':'📲 УСТАНОВИТЬ';
@@ -1964,22 +2025,26 @@ function appUI(){
 async function setupApp(){
  let href=null;
  if(!isFile()){try{
-   const r=await withTimeout(fetch('manifest.webmanifest',{cache:'no-store'}),4000);
+   const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),4000);
+   const r=await fetch('manifest.webmanifest',{cache:'no-store',signal:ctl.signal});
+   clearTimeout(t);
    if(r.ok){const j=await r.json();if(j&&j.name){href='manifest.webmanifest';manifestState='есть'}}}catch(e){}}
  if(!href){try{href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(buildManifest('inline')));manifestState='встроен'}catch(e){manifestState='нет'}}
  if(href){const l=document.createElement('link');l.rel='manifest';l.href=href;document.head.appendChild(l)}
  try{const a=document.createElement('link');a.rel='apple-touch-icon';a.href=iconDataURL(192,false);document.head.appendChild(a);
   const b=document.createElement('link');b.rel='icon';b.type='image/png';b.href=iconDataURL(192,false);document.head.appendChild(b)}catch(e){}
  if('serviceWorker'in navigator&&isSecure()&&!isFile()){
-  try{const probe=await withTimeout(fetch('sw.js',{cache:'no-store'}),4000);
+  try{
+   const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),4000);
+   const probe=await fetch('sw.js',{cache:'no-store',signal:ctl.signal});clearTimeout(t);
    if(probe.ok){const reg=await navigator.serviceWorker.register('sw.js',{scope:'./'});swState='включён';
     reg.addEventListener('updatefound',()=>{const nw=reg.installing;
-     if(nw)nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller)toast('🔄 ОБНОВЛЕНИЕ ГОТОВО · ПЕРЕЗАПУСТИ ПРИЛОЖЕНИЕ')})})}
+     if(nw)nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller)toast('🔄 ОБНОВЛЕНИЕ ГОТОВО · НАЖМИ «СБРОСИТЬ КЭШ»')})})}
   }catch(e){swState='нет'}}
  appUI();
 }
 
-/* ═══ СТАРТ ═══ */
+/* ═══ СТАРТ: игра сразу, сеть фоном ═══ */
 (()=>{
  resize();spawnDemo();netUI();authStatus();diagUI();appUI();
  const saved=localStorage.getItem(LSC),accs=loadAcc();
@@ -1989,8 +2054,8 @@ async function setupApp(){
  }else setState('auth');
  requestAnimationFrame(loop);
  setupApp();
- fullCheck(true);
- if(isStandalone())setTimeout(()=>toast('🐾 ЗАПУЩЕНО КАК ПРИЛОЖЕНИЕ'),900);
+ fullCheck();
+ if(isStandalone())setTimeout(()=>toast('🐾 ЗАПУЩЕНО КАК ПРИЛОЖЕНИЕ · СБОРКА '+BUILD),900);
 })();
 })();
 </script></body></html>

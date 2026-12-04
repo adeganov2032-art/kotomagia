@@ -1,24 +1,26 @@
-КОТОМАГИЯ — HTML-версия + приложение + APK
-==========================================
+КОТОМАГИЯ — HTML + приложение + APK (сборка 2026-12-05-direct)
+=====================================================
 
-В архиве: index.html, manifest.webmanifest, sw.js, icon-192.png,
-icon-512.png, icon-maskable-512.png, README.txt
+1) HTML: открой index.html двойным кликом. «БЫСТРЫЙ ВХОД» пускает в игру сразу.
 
-1) HTML: открой index.html двойным кликом — играется офлайн.
-   «БЫСТРЫЙ ВХОД» создаёт локального кота и пускает в игру сразу.
+2) ПРИЛОЖЕНИЕ: github.com → репозиторий → Upload files → все файлы архива → Commit.
+   Settings → Pages → Deploy from a branch → main → / (root) → Save.
+   Ссылка https://НИК.github.io/РЕПО/ → Chrome на телефоне → «Установить».
 
-2) ПРИЛОЖЕНИЕ НА ТЕЛЕФОН:
-   github.com → New repository → kotomagia → Public → Create
-   «uploading an existing file» → все файлы архива → Commit
-   Settings → Pages → Deploy from a branch → main → / (root) → Save
-   Ссылка https://НИК.github.io/kotomagia/ → Chrome на телефоне → «Установить».
-   iPhone: Safari → Поделиться → На экран «Домой».
+3) APK: pwabuilder.com → вставь ссылку → Package For Stores → Android → Generate.
 
-3) APK: https://www.pwabuilder.com → вставь ссылку → Package For Stores →
-   Android → Generate → скачай подписанный .apk и установи на телефон.
+ВАЖНО ЕСЛИ ТЕЛЕФОН ПОКАЗЫВАЕТ СТАРОЕ
+   В лобби игры нажми «СБРОСИТЬ КЭШ И ОБНОВИТЬ».
+   Блок связи показывает: ИНТЕРНЕТ / СЕРВЕР / БОИ ОНЛАЙН / БИБЛИОТЕКА / СБОРКА.
+   Номер сборки на телефоне и на ПК должен совпадать.
 
 СЕТЬ
-   Аккаунты и бои — Supabase. Если таблица не создана, SQL Editor → Run:
+   Аккаунты ходят в Supabase напрямую через fetch — без CDN и библиотек.
+   Библиотека нужна только для онлайн-боёв; не загрузилась — бой идёт с ботами.
+   Если «СЕРВЕР: НЕТ ОТВЕТА» только на телефоне — оператор режет supabase.co,
+   переключись на Wi-Fi. Если «БОИ ОНЛАЙН: НЕДОСТУПНЫ» — режется WebSocket.
+
+   SQL для Supabase (один раз):
      create table if not exists accounts (
        name text primary key, pw text not null,
        xp int default 0, level int default 1,
@@ -27,8 +29,3 @@ icon-512.png, icon-maskable-512.png, README.txt
      alter table accounts disable row level security;
      grant usage on schema public to anon, authenticated;
      grant all on public.accounts to anon, authenticated;
-
-УПРАВЛЕНИЕ
-   ПК: WASD/стрелки, мышь — прицел, P — пауза, M — звук, F — весь экран
-   Телефон: левая половина — стик движения, правая — стик прицела
-   Шапка лобби с опытом и кнопкой выхода закреплена сверху и не уезжает.
