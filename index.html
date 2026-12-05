@@ -610,9 +610,9 @@ function joinRoom(room,m){
  leaveRoom();if(!sb)return;
  roomState='connect';
  chan=sb.channel('cm:'+m+':'+room,{config:{presence:{key:SID},broadcast:{self:false}}});
- chan.on('presence',{event:'sync'},()=>{roster=chan.presenceState();syncBots()});
- chan.on('presence',{event:'join'},()=>{roster=chan.presenceState();syncBots()});
- chan.on('presence',{event:'leave'},()=>{roster=chan.presenceState();syncBots()});
+ chan.on('presence',{event:'sync'},()=>{roster=chan.presenceState();retTeam();syncBots()});
+ chan.on('presence',{event:'join'},()=>{roster=chan.presenceState();retTeam();syncBots()});
+ chan.on('presence',{event:'leave'},()=>{roster=chan.presenceState();retTeam();syncBots()});
  chan.on('broadcast',{event:'m'},ev=>onMsg(ev.payload));
  const guard=setTimeout(()=>{
   if(roomState==='connect'){roomState='fail';diagUI();
@@ -664,7 +664,7 @@ function onMsg(m){
  else if(m.t==='bye'){delete peers[m.id]}
 }
 function killMe(killer){if(P.dead)return;P.dead=true;
- sparks(P.x,P.y,30,sel.c,300);gearFx(P.x,P.y,6);SFX.boom();vib(150);dropGems(P.x,P.y,6);
+ sparks(P.x,P.y,30,sel.c,300);gearFx(P.x,P.y,6);SFX.boom();vib(150);dropGems(P.x,P.y,6,SID);
  send({t:'kill',v:SID,vn:account.name,vt:myTeam,f:killer});
  pushFeed(killer,account.name);score[opposite(myTeam)]++;startRespawn();checkWin()}
 function startRespawn(){P.dead=true;respawnT=3}
@@ -953,9 +953,9 @@ function addText(t){if(texts.length>50)texts.shift();texts.push(t)}
 function bolt(x1,y1,x2,y2){const p=[[x1,y1]];
  for(let i=1;i<7;i++){const t=i/7;p.push([lerp(x1,x2,t)+R(-16,16),lerp(y1,y2,t)+R(-10,10)])}
  p.push([x2,y2]);bolts.push({p,life:.16,max:.16})}
-function dropGems(x,y,v){const n=Math.max(1,Math.min(6,Math.round(v)));
+function dropGems(x,y,v,owner){const n=Math.max(1,Math.min(6,Math.round(v)));
  for(let i=0;i<n;i++){if(gems.length>200)gems.shift();
-  gems.push({x:x+R(-8,8),y:y+R(-8,8),vx:R(-70,70),vy:R(-70,70),v:v/n,t:R(TAU)})}}
+  gems.push({x:x+R(-8,8),y:y+R(-8,8),vx:R(-70,70),vy:R(-70,70),v:v/n,t:R(TAU),ow:owner||null})}}
 function dropGear(x,y){if(gearArr.length>60)gearArr.shift();gearArr.push({x,y,vx:R(-60,60),vy:R(-60,60),t:R(TAU)})}
 function dropPick(x,y,k){pickups.push({k,x,y,t:R(TAU)})}
 
@@ -1123,7 +1123,7 @@ function upGems(dt){for(let i=gems.length-1;i>=0;i--){const g=gems[i];g.t+=dt*4;
  const dd=d2(g.x,g.y,P.x,P.y);
  if(magnetT>0||dd<S.mag*S.mag){const d=Math.sqrt(dd)||1,pull=magnetT>0?1600:(1-d/S.mag)*1400+320;
   g.x+=(P.x-g.x)/d*pull*dt;g.y+=(P.y-g.y)/d*pull*dt}
- if(dd<625&&!P.dead){gems.splice(i,1);sparks(g.x,g.y,3,'#57ffd0',90);
+ if(dd<625&&!P.dead&&g.ow!==SID){gems.splice(i,1);sparks(g.x,g.y,3,'#57ffd0',90);
   xp+=g.v*(1+Math.min(combo,25)*.03);SFX.pick(combo)}}}
 function upGears(dt){for(let i=gearArr.length-1;i>=0;i--){const g=gearArr[i];g.t+=dt*3;
  g.x+=g.vx*dt;g.y+=g.vy*dt;const dr=Math.pow(.001,dt);g.vx*=dr;g.vy*=dr;
