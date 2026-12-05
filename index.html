@@ -5,556 +5,354 @@
 <meta name="theme-color" content="#ffc857">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Котомагия">
-<title>КОТОМАГИЯ — дуэли, арена 2×2, рандом-бой</title>
-<!--
-  SUPABASE (один раз, SQL Editor → Run):
-  create table if not exists accounts (
-    name text primary key, pw text not null,
-    xp int default 0, level int default 1,
-    fighters jsonb default '{}', updated_at timestamptz default now()
-  );
-  alter table accounts disable row level security;
-  grant usage on schema public to anon, authenticated;
-  grant all on public.accounts to anon, authenticated;
--->
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>КОТОМАГИЯ — дуэли и арена 2×2</title>
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;
-  background:#070b12;color:#dfe9f5;font-family:Rubik,system-ui,sans-serif;
-  -webkit-user-select:none;user-select:none;touch-action:none}
-canvas{display:block}
-.display{font-family:'Russo One',Impact,system-ui,sans-serif}
+html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:#070b12;color:#dfe9f5;font-family:Rubik,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas{display:block}.display{font-family:'Russo One',Impact,sans-serif}
 #stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden}
-
-.ov::-webkit-scrollbar{width:10px}
-.ov::-webkit-scrollbar-track{background:#0a111c;border-left:1px solid #1b2b3d}
-.ov::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ffc857,#ff5da2);border-radius:9px;border:2px solid #0a111c}
+.ov::-webkit-scrollbar,textarea::-webkit-scrollbar{width:9px}
+.ov::-webkit-scrollbar-track,textarea::-webkit-scrollbar-track{background:#0a111c}
+.ov::-webkit-scrollbar-thumb,textarea::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ffc857,#ff5da2);border-radius:9px;border:2px solid #0a111c}
 .ov::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#4de3ff,#6a46e0)}
-
-#netBar{position:absolute;top:0;left:0;right:0;z-index:900;height:24px;line-height:24px;
-  background:linear-gradient(90deg,#c72740,#ff4d5e,#ff8fa0);color:#fff;text-align:center;
-  font-family:'Russo One';font-size:11px;letter-spacing:3px;white-space:nowrap;overflow:hidden;
-  transform:translateY(-100%);transition:transform .3s;box-shadow:0 4px 18px rgba(255,77,94,.4)}
+#netBar{position:absolute;top:0;left:0;right:0;z-index:900;height:23px;line-height:23px;background:linear-gradient(90deg,#c72740,#ff4d5e,#ff8fa0);color:#fff;text-align:center;font-family:'Russo One';font-size:11px;letter-spacing:3px;transform:translateY(-100%);transition:.3s}
 #netBar.show{transform:none}
-
-#connErr{position:absolute;inset:0;z-index:960;background:rgba(4,7,12,.93);
-  display:none;align-items:center;justify-content:center;padding:16px}
-#connErr.show{display:flex}
-.connBox{background:linear-gradient(180deg,#22101f,#0d0a12);border:2px solid #ff4d5e;
-  border-radius:18px;padding:24px 26px;max-width:460px;text-align:center;
-  box-shadow:0 0 60px -10px rgba(255,77,94,.6);animation:pop .25s}
-@keyframes pop{from{transform:scale(.85);opacity:0}}
-.connBox .ic{font-size:46px;filter:drop-shadow(0 0 14px rgba(255,77,94,.7))}
-.connBox h2{font-family:'Russo One';color:#ff8fa0;font-size:18px;margin:8px 0;letter-spacing:1px}
-.connBox p{color:#b79aa8;font-size:13px;line-height:1.55;margin-bottom:12px}
-.connBox .code{background:#0a111c;border:1px solid #3a2233;border-radius:8px;padding:8px;
-  font-family:ui-monospace,monospace;font-size:11px;color:#ff8fa0;word-break:break-all;margin-bottom:14px;max-height:120px;overflow:auto}
-.cbtn{font-family:'Russo One';font-size:12px;letter-spacing:2px;color:#2a1200;
-  background:linear-gradient(180deg,#ffd97a,#ff9f4a);border:2px solid #ffedb8;border-radius:10px;
-  padding:10px 18px;cursor:pointer;margin:3px;transition:.15s}
-.cbtn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -6px rgba(255,159,74,.8)}
-.cbtn.alt{background:linear-gradient(180deg,#43607f,#22374d);color:#dbeeff;border-color:#7fa8cc}
-
-#hud{position:absolute;inset:0;pointer-events:none;z-index:5;padding:12px 14px;transition:opacity .3s,padding-top .3s;overflow:hidden}
-body.offline #hud{padding-top:38px}
+#toastEl{position:absolute;left:50%;bottom:60px;transform:translate(-50%,24px);z-index:940;background:linear-gradient(100deg,#2a1a06,#1a0f22);border:2px solid #ffc857;border-radius:14px;padding:10px 18px;font-family:'Russo One';font-size:12px;letter-spacing:1.5px;color:#ffd76a;box-shadow:0 0 40px -8px rgba(255,200,87,.8);opacity:0;pointer-events:none;transition:.35s;max-width:92vw;text-align:center;line-height:1.4}
+#toastEl.show{opacity:1;transform:translate(-50%,0)}
+#hud{position:absolute;inset:0;pointer-events:none;z-index:5;padding:11px 13px;overflow:hidden;transition:opacity .3s,padding-top .3s}
+body.offline #hud{padding-top:36px}
 #hudTop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 #hudTop>*{min-width:0}
-.pb{background:linear-gradient(180deg,rgba(9,15,24,.9),rgba(9,15,24,.55));
-  border:1px solid rgba(120,190,255,.18);border-radius:10px;padding:7px 11px;box-shadow:0 6px 22px -12px #000}
-#fighterTag{font-size:10px;letter-spacing:3px;color:#8fd8ff;margin-bottom:4px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:clamp(120px,22vw,210px)}
-.bar{position:relative;height:15px;background:#0a111c;border:2px solid #27405c;
-  border-radius:5px;overflow:hidden;transform:skewX(-14deg)}
+.pb{background:linear-gradient(180deg,rgba(9,15,24,.9),rgba(9,15,24,.55));border:1px solid rgba(120,190,255,.18);border-radius:10px;padding:6px 10px}
+#fighterTag{font-size:10px;letter-spacing:3px;color:#8fd8ff;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:clamp(110px,22vw,200px)}
+.bar{position:relative;height:14px;background:#0a111c;border:2px solid #27405c;border-radius:5px;overflow:hidden;transform:skewX(-14deg)}
 .bar>i{position:absolute;top:0;bottom:0;left:0;display:block;transition:width .12s linear}
-#hpBar{width:clamp(120px,22vw,210px);margin-bottom:5px}
+#hpBar{width:clamp(110px,22vw,200px);margin-bottom:4px}
 #hpGhost{background:rgba(255,255,255,.45);width:100%}
 #hpFill{background:linear-gradient(180deg,#ff9d8a,#ff4d5e 55%,#c72740);width:100%}
-#xpBar{width:clamp(120px,22vw,210px);height:10px;border-color:#1f4d55}
+#xpBar{width:clamp(110px,22vw,200px);height:9px;border-color:#1f4d55}
 #xpFill{background:linear-gradient(90deg,#57ffd0,#4de3ff);width:0}
-.bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  transform:skewX(14deg);font-family:'Russo One';font-size:10px;color:#fff;text-shadow:0 1px 2px #000}
-#timerBox{flex:0 0 auto;font-size:clamp(16px,2.4vw,24px);letter-spacing:3px;color:#fff;
-  text-shadow:0 0 16px rgba(77,227,255,.6);padding:4px 14px}
-.hudBtn{pointer-events:auto;cursor:pointer;background:#13202f;border:1px solid #33506e;
-  color:#cfe6ff;font-size:14px;border-radius:8px;padding:5px 10px;transition:.15s}
-.hudBtn:hover{background:#1d3348;border-color:#4de3ff}
-.hudBtn.hot{border-color:#ffc857;color:#ffd76a}
-#comboEl{position:absolute;left:16px;top:104px;font-family:'Russo One';font-size:15px;
-  color:#57ffd0;text-shadow:0 0 14px rgba(87,255,208,.8);opacity:0;transition:opacity .2s}
-body.offline #comboEl{top:130px}
+.bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:skewX(14deg);font-family:'Russo One';font-size:9px;color:#fff;text-shadow:0 1px 2px #000}
+#timerBox{flex:0 0 auto;font-size:clamp(15px,2.4vw,23px);letter-spacing:3px;color:#fff;text-shadow:0 0 16px rgba(77,227,255,.6);padding:3px 12px}
+.hudBtn{pointer-events:auto;cursor:pointer;background:#13202f;border:1px solid #33506e;color:#cfe6ff;font-size:14px;border-radius:8px;padding:4px 9px}
+.hudBtn:hover{border-color:#4de3ff;background:#1d3348}
+#linkTag{position:absolute;left:14px;top:98px;font-size:10px;font-family:'Russo One';letter-spacing:1.5px;color:#8effc0;opacity:.9}
+body.offline #linkTag{top:124px}
+#comboEl{position:absolute;left:14px;top:116px;font-family:'Russo One';font-size:15px;color:#57ffd0;text-shadow:0 0 14px rgba(87,255,208,.8);opacity:0}
+body.offline #comboEl{top:142px}
 #comboEl.on{opacity:1}
-#bossBox{position:absolute;top:70px;left:50%;transform:translateX(-50%);
-  width:min(460px,56vw);text-align:center;transition:opacity .3s}
-body.offline #bossBox{top:96px}
+#bossBox{position:absolute;top:68px;left:50%;transform:translateX(-50%);width:min(440px,56vw);text-align:center;transition:opacity .3s}
+body.offline #bossBox{top:94px}
 #bossBox.off{opacity:0}
-#bossName{font-size:12px;letter-spacing:3px;color:#ff8fa0;margin-bottom:3px;text-shadow:0 0 12px rgba(255,51,85,.8)}
-.bossBar{height:12px;border-color:#5c2333}
-#bossFill{background:linear-gradient(90deg,#ff5da2,#ff3355);width:100%}
-#bannerEl{position:absolute;top:26%;left:0;right:0;text-align:center;
-  font-size:clamp(18px,3.6vw,40px);letter-spacing:4px;color:#ffd76a;
-  text-shadow:0 0 26px rgba(255,93,162,.8),0 4px 0 #8a4d0f;opacity:0}
+#bossName{font-size:11px;letter-spacing:3px;color:#ff8fa0;margin-bottom:3px}
+.bossBar{height:11px;border-color:#5c2333}#bossFill{background:linear-gradient(90deg,#ff5da2,#ff3355);width:100%}
+#bannerEl{position:absolute;top:26%;left:0;right:0;text-align:center;font-size:clamp(17px,3.6vw,38px);letter-spacing:4px;color:#ffd76a;text-shadow:0 0 26px rgba(255,93,162,.8),0 4px 0 #8a4d0f;opacity:0}
 #bannerEl.show{animation:bn 2.2s forwards}
-@keyframes bn{0%{opacity:0;transform:scale(1.9)}14%{opacity:1;transform:scale(1)}72%{opacity:1}100%{opacity:0;transform:scale(1.05)}}
-#feedEl{position:absolute;right:14px;top:118px;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
-body.offline #feedEl{top:144px}
-.fe{background:rgba(9,15,24,.85);border:1px solid rgba(120,190,255,.16);border-left:3px solid #ff5da2;
-  border-radius:7px;padding:3px 9px;font-size:11px;color:#cfe6ff;animation:fi .25s}
-@keyframes fi{from{transform:translateX(20px);opacity:0}}
+@keyframes bn{0%{opacity:0;transform:scale(1.9)}14%{opacity:1;transform:scale(1)}72%{opacity:1}100%{opacity:0}}
+#feedEl{position:absolute;right:13px;top:116px;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+body.offline #feedEl{top:142px}
+.fe{background:rgba(9,15,24,.85);border:1px solid rgba(120,190,255,.16);border-left:3px solid #ff5da2;border-radius:7px;padding:3px 8px;font-size:11px;animation:fi .25s}
+@keyframes fi{from{transform:translateX(18px);opacity:0}}
 .fe b{color:#ffd76a}.fe i{color:#ff8fa0;font-style:normal}
-#teamBar{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:none;gap:18px;
-  background:rgba(9,15,24,.9);border:1px solid rgba(120,190,255,.18);border-radius:12px;padding:6px 14px;max-width:94vw}
+#teamBar{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);display:none;gap:16px;background:rgba(9,15,24,.9);border:1px solid rgba(120,190,255,.18);border-radius:12px;padding:5px 13px;max-width:94vw}
 .team{display:flex;gap:6px;align-items:center}
 .team .lb{font-family:'Russo One';font-size:11px;letter-spacing:2px;white-space:nowrap}
 .team.blue .lb{color:#4de3ff}.team.red .lb{color:#ff5d7a}
-.chip{background:#13202f;border:1px solid #33506e;border-radius:8px;padding:3px 8px;
-  font-size:11px;display:flex;gap:5px;align-items:center;white-space:nowrap}
+.chip{background:#13202f;border:1px solid #33506e;border-radius:8px;padding:3px 8px;font-size:11px;display:flex;gap:5px;align-items:center;white-space:nowrap}
 .chip i{width:6px;height:6px;border-radius:50%;background:#57ffd0;display:block;box-shadow:0 0 6px #57ffd0}
 .chip i.dead{background:#ff4d5e;box-shadow:none}
 #hurtEl,#goldEl{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:6}
 #hurtEl{background:radial-gradient(ellipse at center,transparent 38%,rgba(255,30,50,.6))}
 #goldEl{background:radial-gradient(ellipse at center,rgba(255,220,120,.3),transparent 70%)}
-#toastEl{position:absolute;left:50%;bottom:64px;transform:translate(-50%,26px);z-index:940;
-  background:linear-gradient(100deg,#2a1a06,#1a0f22);border:2px solid #ffc857;border-radius:14px;
-  padding:12px 22px;font-family:'Russo One';font-size:13px;letter-spacing:2px;color:#ffd76a;
-  box-shadow:0 0 44px -8px rgba(255,200,87,.8);opacity:0;pointer-events:none;transition:.35s;max-width:92vw;text-align:center;line-height:1.4}
-#toastEl.show{opacity:1;transform:translate(-50%,0)}
-
-.ov{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;
-  justify-content:flex-start;transition:opacity .3s;overflow-y:auto;overflow-x:hidden;scroll-padding-top:110px;
-  background:radial-gradient(ellipse at 50% 0%,rgba(20,32,52,.72),rgba(4,7,12,.94))}
+.ov{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;transition:opacity .3s;background:radial-gradient(ellipse at 50% 0%,rgba(20,32,52,.72),rgba(4,7,12,.94))}
 .ov.hidden{opacity:0;pointer-events:none}
-.in{margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 12px;text-align:center;width:100%}
-.pre{font-size:clamp(9px,1.3vw,13px);letter-spacing:7px;color:#ff8fa0;text-shadow:0 0 14px rgba(255,77,94,.6)}
-#title{font-size:clamp(34px,7vw,80px);color:#ffc857;transform:rotate(-2deg);line-height:1;
-  text-shadow:0 5px 0 #8a4d0f,0 10px 0 rgba(0,0,0,.45),0 0 46px rgba(255,200,87,.4)}
-.authBox{background:rgba(9,15,24,.94);border:1px solid rgba(120,190,255,.2);border-radius:16px;
-  padding:22px 24px;width:min(92vw,368px);display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 60px -24px #000}
-.authBox h2{font-family:'Russo One';font-size:20px;color:#ffd76a;letter-spacing:2px}
+.in{margin:auto;display:flex;flex-direction:column;align-items:center;gap:13px;padding:20px 12px;text-align:center;width:100%}
+.pre{font-size:clamp(9px,1.3vw,12px);letter-spacing:6px;color:#ff8fa0}
+#title{font-size:clamp(32px,7vw,74px);color:#ffc857;transform:rotate(-2deg);line-height:1;text-shadow:0 5px 0 #8a4d0f,0 10px 0 rgba(0,0,0,.45),0 0 44px rgba(255,200,87,.4)}
+.authBox{background:rgba(9,15,24,.94);border:1px solid rgba(120,190,255,.2);border-radius:16px;padding:20px 22px;width:min(92vw,352px);display:flex;flex-direction:column;gap:9px}
+.authBox h2{font-family:'Russo One';font-size:19px;color:#ffd76a;letter-spacing:2px}
 .fld{display:flex;flex-direction:column;gap:3px;text-align:left}
 .fld label{font-size:10px;color:#8fb4d4;letter-spacing:1px}
-.fld input{background:#0c1622;border:1px solid #2b4258;border-radius:8px;padding:9px 11px;
-  color:#eaf3ff;font-size:15px;font-family:Rubik;outline:none;transition:.15s}
-.fld input:focus{border-color:#4de3ff;box-shadow:0 0 0 3px rgba(77,227,255,.15)}
+.fld input{background:#0c1622;border:1px solid #2b4258;border-radius:8px;padding:9px 11px;color:#eaf3ff;font-size:15px;font-family:Rubik;outline:none}
+.fld input:focus{border-color:#4de3ff}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.btn{font-family:'Russo One';font-size:16px;letter-spacing:2px;color:#2a1200;
-  background:linear-gradient(180deg,#ffd97a,#ff9f4a);border:3px solid #ffedb8;border-radius:12px;
-  padding:12px 26px;cursor:pointer;flex:1;transition:.15s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px -10px rgba(255,159,74,.9)}
+.btn{font-family:'Russo One';font-size:15px;letter-spacing:2px;color:#2a1200;background:linear-gradient(180deg,#ffd97a,#ff9f4a);border:3px solid #ffedb8;border-radius:12px;padding:11px 22px;cursor:pointer;flex:1;transition:.15s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px -10px rgba(255,159,74,.9)}
 .btn.alt{background:linear-gradient(180deg,#43607f,#22374d);color:#dbeeff;border-color:#7fa8cc}
 .btn.mag{background:linear-gradient(180deg,#ff8fc4,#ff5da2);color:#2b0716;border-color:#ffc2de}
 .btn.cy{background:linear-gradient(180deg,#8ff0ff,#2aa9d8);color:#04222c;border-color:#c9f6ff}
-.btn.red{background:linear-gradient(180deg,#ff9aa8,#e0344c);color:#2b0710;border-color:#ffc9d2}
-.btn.sm{font-size:12px;padding:9px 15px;flex:none}
-.btn:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
-.btn.pulse{animation:pl 1.1s ease-in-out infinite}
+.btn.gr{background:linear-gradient(180deg,#a8ffc8,#28c46a);color:#04240f;border-color:#d6ffe6}
+.btn.sm{font-size:12px;padding:8px 14px;flex:none}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.btn.pulse{animation:pl 1.1s infinite}
 @keyframes pl{50%{box-shadow:0 0 0 6px rgba(255,93,162,.22)}}
 .msg{font-size:12px;min-height:15px;color:#ff8fa0}
-.srv{font-size:11px;color:#8fb4d4;display:flex;align-items:center;gap:7px;justify-content:center;
-  background:#0c1622;border:1px solid #24384e;border-radius:99px;padding:6px 12px;line-height:1.3}
+.srv{font-size:11px;color:#8fb4d4;display:flex;align-items:center;gap:7px;justify-content:center;background:#0c1622;border:1px solid #24384e;border-radius:99px;padding:6px 12px}
 .dot{width:8px;height:8px;border-radius:50%;background:#ff4d5e;flex:0 0 auto}
 .dot.on{background:#57ffd0;box-shadow:0 0 9px #57ffd0}
-.dot.try{background:#ffc857;box-shadow:0 0 9px #ffc857;animation:bl .8s infinite}
+.dot.try{background:#ffc857;animation:bl .8s infinite}
 @keyframes bl{50%{opacity:.25}}
-
-#lobbyHead{position:sticky;top:0;z-index:6;width:100%;display:flex;justify-content:center;
-  padding:9px 12px;background:linear-gradient(180deg,rgba(6,10,17,.98) 62%,rgba(6,10,17,.82));
-  border-bottom:1px solid rgba(120,190,255,.16);box-shadow:0 10px 26px -18px #000;backdrop-filter:blur(7px)}
-#lobbyEl .in{margin:0 auto;padding-top:16px}
-.accBar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;
-  background:linear-gradient(100deg,rgba(12,22,34,.92),rgba(26,15,34,.92));
-  border:1px solid rgba(255,200,87,.26);border-radius:12px;padding:8px 14px;max-width:960px;width:100%}
-.accBar .whoWrap{text-align:left;min-width:96px}
-.accBar .who{font-family:'Russo One';color:#ffd76a;font-size:15px;line-height:1.2;
-  max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.accBar .lv{font-size:10px;color:#8fb4d4}
-.accBar .xpWrap{display:flex;flex-direction:column;gap:2px;min-width:120px}
-.accBar .xpMini{width:132px}
-.accBar .xpMini .bar{height:9px;transform:none;border-color:#1f4d55}
-.accBar .xpMini i{background:linear-gradient(90deg,#57ffd0,#4de3ff)}
-.accBar .xpCap{font-size:9px;color:#7e93a8;letter-spacing:1px;text-align:left}
-.accBar .nextWrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
-  border-left:1px solid rgba(255,200,87,.2);padding-left:12px}
-.accBar .ul{font-size:9px;letter-spacing:2px;color:#e8c476;font-family:'Russo One'}
-#unlockName{font-family:'Russo One';font-size:12px;color:#ffd76a;white-space:nowrap}
-.accBar .ub{width:120px}
-.accBar .ub .bar{height:8px;transform:none;border-color:#5c4a1f}
-#unlockFill{background:linear-gradient(90deg,#ffc857,#ff5da2)}
-#unlockLeft{font-size:10px;color:#a9bfd4;white-space:nowrap}
-.setRow{display:flex;gap:8px;align-items:center;background:rgba(9,15,24,.7);
-  border:1px solid rgba(120,190,255,.14);border-radius:12px;padding:7px 13px;flex-wrap:wrap;justify-content:center}
-.setRow .lbl{font-size:10px;color:#8fb4d4;letter-spacing:2px;font-family:'Russo One'}
-.setRow input{background:#0c1622;border:1px solid #2b4258;border-radius:8px;padding:6px 10px;
-  color:#ffd76a;font-family:'Russo One';font-size:13px;width:110px;text-align:center;outline:none}
-.setRow input:focus{border-color:#ffc857}
 .hint{font-size:10px;color:#67809a;line-height:1.5}
-.dchip,.fchip{font-family:'Russo One';font-size:11px;letter-spacing:1px;color:#8fb4d4;
-  background:#101c2b;border:1px solid #2b4258;border-radius:99px;padding:5px 12px;cursor:pointer;transition:.15s}
+#lobbyHead{position:sticky;top:0;z-index:6;width:100%;display:flex;justify-content:center;padding:8px 12px;background:linear-gradient(180deg,rgba(6,10,17,.98) 62%,rgba(6,10,17,.82));border-bottom:1px solid rgba(120,190,255,.16);backdrop-filter:blur(6px)}
+#lobbyEl .in{margin:0 auto;padding-top:14px}
+.accBar{display:flex;gap:13px;align-items:center;flex-wrap:wrap;justify-content:center;background:linear-gradient(100deg,rgba(12,22,34,.92),rgba(26,15,34,.92));border:1px solid rgba(255,200,87,.26);border-radius:12px;padding:7px 13px;max-width:960px;width:100%}
+.accBar .who{font-family:'Russo One';color:#ffd76a;font-size:15px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.accBar .lv{font-size:10px;color:#8fb4d4;text-align:left}
+.accBar .xpMini{width:126px}.accBar .xpMini .bar{height:9px;transform:none;border-color:#1f4d55}
+.accBar .xpMini i{background:linear-gradient(90deg,#57ffd0,#4de3ff)}
+.accBar .xpCap{font-size:9px;color:#7e93a8;text-align:left}
+.accBar .nextWrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;border-left:1px solid rgba(255,200,87,.2);padding-left:12px}
+.accBar .ul{font-size:9px;letter-spacing:2px;color:#e8c476;font-family:'Russo One'}
+#unlockName{font-family:'Russo One';font-size:12px;color:#ffd76a}
+.accBar .ub{width:112px}.accBar .ub .bar{height:8px;transform:none;border-color:#5c4a1f}
+#unlockFill{background:linear-gradient(90deg,#ffc857,#ff5da2)}
+#unlockLeft{font-size:10px;color:#a9bfd4}
+#linkBox{width:min(940px,96vw);background:linear-gradient(120deg,rgba(10,26,30,.94),rgba(20,12,30,.94));border:1px solid rgba(87,255,208,.3);border-radius:14px;padding:11px 13px;display:flex;flex-direction:column;gap:8px}
+#linkRow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.stat{font-size:10px;font-family:'Russo One';letter-spacing:1px;padding:4px 10px;border-radius:99px;border:1px solid #2b4258;background:#0e1a28;color:#7e93a8;display:flex;align-items:center;gap:6px}
+.stat b{width:6px;height:6px;border-radius:50%;background:#ff4d5e;display:block}
+.stat.ok{color:#8effc0;border-color:rgba(142,255,192,.35)}.stat.ok b{background:#8effc0;box-shadow:0 0 8px #8effc0}
+.stat.warn{color:#ffc857;border-color:rgba(255,200,87,.35)}.stat.warn b{background:#ffc857;animation:bl .8s infinite}
+.stat.bad{color:#ff8fa0;border-color:rgba(255,77,94,.4)}
+#linkMsg{font-size:11.5px;color:#a9bfd4;line-height:1.6;text-align:left}
+#linkMsg b{color:#ffd76a;font-weight:500}#linkMsg em{color:#8effc0;font-style:normal}
+.setRow{display:flex;gap:8px;align-items:center;background:rgba(9,15,24,.7);border:1px solid rgba(120,190,255,.14);border-radius:12px;padding:6px 12px;flex-wrap:wrap;justify-content:center}
+.setRow .lbl{font-size:10px;color:#8fb4d4;letter-spacing:2px;font-family:'Russo One'}
+.setRow input{background:#0c1622;border:1px solid #2b4258;border-radius:8px;padding:6px 10px;color:#ffd76a;font-family:'Russo One';font-size:13px;width:110px;text-align:center;outline:none}
+.dchip,.fchip{font-family:'Russo One';font-size:11px;letter-spacing:1px;color:#8fb4d4;background:#101c2b;border:1px solid #2b4258;border-radius:99px;padding:5px 12px;cursor:pointer;transition:.15s}
 .dchip:hover,.fchip:hover{border-color:#4de3ff;color:#cfe6ff}
 .dchip.on{background:linear-gradient(180deg,#ffd97a,#ff9f4a);color:#2a1200;border-color:#ffedb8}
 .fchip.on{background:linear-gradient(180deg,#4de3ff,#2aa9d8);color:#04222c;border-color:#a8f0ff}
 .modes{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.mode{width:200px;background:linear-gradient(180deg,#16253a,#0c1521);border:2px solid #2b4258;
-  border-top:6px solid var(--acc);border-radius:14px;padding:15px 12px;cursor:pointer;transition:.16s;position:relative}
+.mode{width:200px;background:linear-gradient(180deg,#16253a,#0c1521);border:2px solid #2b4258;border-top:6px solid var(--acc);border-radius:14px;padding:15px 12px;cursor:pointer;transition:.16s}
 .mode:hover{transform:translateY(-6px);border-color:var(--acc);box-shadow:0 20px 40px -16px var(--acc)}
-.mode.off{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.mode.off{opacity:.4;cursor:not-allowed;transform:none}
 .mode .mi{font-size:30px;filter:drop-shadow(0 0 12px var(--acc))}
 .mode .mn{font-family:'Russo One';font-size:14px;margin:4px 0}
 .mode .md{font-size:11px;color:#a9bfd4;min-height:44px;line-height:1.4}
-.tag{display:inline-block;margin-top:4px;font-size:9px;letter-spacing:2px;padding:3px 9px;
-  border-radius:99px;background:rgba(255,255,255,.06);color:#8fb4d4}
+.tag{display:inline-block;margin-top:4px;font-size:9px;letter-spacing:2px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.06);color:#8fb4d4}
 .tag.live{background:rgba(87,255,208,.14);color:#57ffd0}
 .tag.off{background:rgba(255,159,74,.14);color:#ffb066}
 .tag.duel{background:rgba(255,93,162,.16);color:#ff8fc4}
 .tag.warn{background:rgba(255,200,87,.16);color:#ffc857}
 .fighters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:940px}
-.fc{width:134px;background:linear-gradient(180deg,#16253a,#0c1521);border:2px solid #2b4258;
-  border-top:5px solid var(--acc);border-radius:12px;padding:10px 8px;cursor:pointer;transition:.16s;position:relative;overflow:hidden}
-.fc:hover{transform:translateY(-5px);box-shadow:0 16px 30px -14px var(--acc)}
+.fc{width:134px;background:linear-gradient(180deg,#16253a,#0c1521);border:2px solid #2b4258;border-top:5px solid var(--acc);border-radius:12px;padding:10px 8px;cursor:pointer;transition:.16s;position:relative;overflow:hidden}
+.fc:hover{transform:translateY(-5px)}
 .fc.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc),0 0 26px -6px var(--acc)}
 .fc.lock{cursor:not-allowed;filter:grayscale(.85) brightness(.62)}
-.fc.lock:hover{transform:none;box-shadow:none}
 .fc.shake{animation:sh .35s}
 @keyframes sh{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
-.lockBadge{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:3px;background:rgba(6,10,17,.72);font-family:'Russo One';font-size:10px;color:#ffc857;letter-spacing:1px}
+.lockBadge{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:rgba(6,10,17,.72);font-family:'Russo One';font-size:10px;color:#ffc857}
 .lockBadge .li{font-size:22px}
-.av{width:46px;height:46px;border-radius:50%;margin:0 auto 5px;
-  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.4),rgba(0,0,0,.45)),var(--acc);box-shadow:0 0 18px -4px var(--acc)}
+.av{width:46px;height:46px;border-radius:50%;margin:0 auto 5px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.4),rgba(0,0,0,.45)),var(--acc)}
 .fn{font-family:'Russo One';font-size:13px}
 .fcl{font-size:9px;color:var(--acc);margin:2px 0;letter-spacing:1px}
 .fd{font-size:9px;color:#a9bfd4;font-style:italic;min-height:24px;line-height:1.35}
 .fs{font-size:9px;color:#7e93a8}
 #lockMsg{font-size:11px;color:#ffc857;min-height:14px}
-
-#diagBox{width:min(940px,96vw);background:linear-gradient(120deg,rgba(12,22,34,.92),rgba(18,12,26,.92));
-  border:1px solid rgba(120,190,255,.24);border-radius:14px;padding:11px 14px;display:flex;flex-direction:column;gap:9px}
-#diagRow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}
-.stat{font-size:10px;font-family:'Russo One';letter-spacing:1px;padding:4px 10px;border-radius:99px;
-  border:1px solid #2b4258;background:#0e1a28;color:#7e93a8;display:flex;align-items:center;gap:6px}
-.stat b{width:6px;height:6px;border-radius:50%;background:#ff4d5e;display:block}
-.stat.ok{color:#8effc0;border-color:rgba(142,255,192,.35)}
-.stat.ok b{background:#8effc0;box-shadow:0 0 8px #8effc0}
-.stat.warn{color:#ffc857;border-color:rgba(255,200,87,.35)}
-.stat.warn b{background:#ffc857;box-shadow:0 0 8px #ffc857;animation:bl .8s infinite}
-.stat.bad{color:#ff8fa0;border-color:rgba(255,77,94,.4)}
-#diagMsg{font-size:11.5px;color:#a9bfd4;line-height:1.6;min-height:16px;text-align:left}
-#diagMsg b{color:#ffd76a;font-weight:500}
-#diagMsg em{color:#8effc0;font-style:normal}
-
-#appBox{width:min(940px,96vw);background:linear-gradient(120deg,rgba(12,22,34,.92),rgba(26,15,34,.92));
-  border:1px solid rgba(77,227,255,.28);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;
-  box-shadow:0 20px 50px -28px #000,inset 0 1px 0 rgba(255,255,255,.05)}
-#appHead{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
-#appHead .ttl{font-family:'Russo One';font-size:13px;letter-spacing:3px;color:#8ff0ff}
-#appHead .sub{font-size:11px;color:#8fb4d4}
-#appStats{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-#appSteps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.step{flex:1 1 200px;min-width:180px;background:#0c1622;border:1px solid #24384e;border-left:3px solid #ff5da2;
-  border-radius:10px;padding:8px 10px;text-align:left}
-.step .n{font-family:'Russo One';font-size:10px;color:#ff8fc4;letter-spacing:2px}
-.step .t{font-size:11px;color:#cfe6ff;line-height:1.45;margin-top:3px}
-.step .t b{color:#ffd76a;font-weight:500}
-#appMsg{font-size:11px;color:#8fb4d4;min-height:14px;line-height:1.5}
-
 #queueEl{background:radial-gradient(ellipse at 50% 40%,rgba(26,15,34,.9),rgba(4,7,12,.96))}
-.qRing{width:104px;height:104px;border-radius:50%;position:relative;flex:0 0 auto;
-  background:conic-gradient(from 0deg,#4de3ff,#6a46e0,#ff5da2,#ffc857,#4de3ff);
-  animation:spin 1.5s linear infinite;box-shadow:0 0 44px -8px rgba(77,227,255,.7)}
-.qRing::after{content:'⚔';position:absolute;inset:9px;border-radius:50%;background:#0a111c;
-  display:flex;align-items:center;justify-content:center;font-size:34px;color:#ffd76a;animation:spin 1.5s linear infinite reverse}
+.qRing{width:100px;height:100px;border-radius:50%;position:relative;flex:0 0 auto;background:conic-gradient(from 0deg,#4de3ff,#6a46e0,#ff5da2,#ffc857,#4de3ff);animation:spin 1.5s linear infinite}
+.qRing::after{content:'⚔';position:absolute;inset:9px;border-radius:50%;background:#0a111c;display:flex;align-items:center;justify-content:center;font-size:32px;color:#ffd76a;animation:spin 1.5s linear infinite reverse}
 .qRing.bad{background:conic-gradient(from 0deg,#ff4d5e,#8a2440,#ff8fa0,#ff4d5e);animation-duration:3.4s}
 .qRing.bad::after{content:'!';color:#ff8fa0}
 @keyframes spin{to{transform:rotate(360deg)}}
-#qTitle{font-family:'Russo One';font-size:clamp(20px,3.4vw,32px);color:#ffd76a;letter-spacing:3px}
-#qCount{font-family:'Russo One';font-size:15px;color:#4de3ff;letter-spacing:2px}
+#qTitle{font-family:'Russo One';font-size:clamp(20px,3.4vw,30px);color:#ffd76a;letter-spacing:3px}
+#qCount{font-family:'Russo One';font-size:15px;color:#4de3ff}
 #qTimer{font-size:12px;color:#8fb4d4}
-#qList{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:28px}
+#qList{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:26px}
 #qHint{font-size:11px;color:#8fb4d4;max-width:440px;line-height:1.55}
 #qBar{width:min(360px,80vw);height:6px;background:#0a111c;border:1px solid #2b4258;border-radius:99px;overflow:hidden}
 #qBarFill{height:100%;width:0;background:linear-gradient(90deg,#4de3ff,#ff5da2);transition:width .3s linear}
-
 #lvlEl{background:rgba(4,7,12,.86)}
-.lh{font-size:clamp(24px,4vw,44px);color:#ffc857;letter-spacing:3px;
-  text-shadow:0 4px 0 #8a4d0f,0 0 34px rgba(255,200,87,.5);animation:hi .4s}
+.lh{font-size:clamp(24px,4vw,44px);color:#ffc857;letter-spacing:3px;text-shadow:0 4px 0 #8a4d0f;animation:hi .4s}
 @keyframes hi{from{transform:scale(1.7);opacity:0}}
 .cards{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.card{position:relative;width:190px;background:linear-gradient(180deg,#16253a,#0c1521);
-  border:2px solid #2b4258;border-top:6px solid var(--acc);border-radius:14px;
-  padding:16px 12px;cursor:pointer;transition:.16s;animation:ci .45s backwards}
+.card{position:relative;width:190px;background:linear-gradient(180deg,#16253a,#0c1521);border:2px solid #2b4258;border-top:6px solid var(--acc);border-radius:14px;padding:16px 12px;cursor:pointer;transition:.16s;animation:ci .45s backwards}
 @keyframes ci{from{transform:translateY(26px);opacity:0}}
-.card:hover{transform:translateY(-7px) scale(1.03);border-color:var(--acc);box-shadow:0 22px 44px -16px var(--acc)}
-.ci{width:50px;height:50px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;
-  font-size:24px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.4),rgba(0,0,0,.45)),var(--acc);box-shadow:0 0 20px -4px var(--acc)}
+.card:hover{transform:translateY(-7px) scale(1.03);border-color:var(--acc)}
+.ci{width:50px;height:50px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:24px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.4),rgba(0,0,0,.45)),var(--acc)}
 .cn{font-family:'Russo One';font-size:14px;margin-bottom:4px}
 .cd{font-size:11px;color:#a9bfd4;min-height:30px}
-.kc{position:absolute;top:7px;right:7px;font-family:'Russo One';font-size:9px;color:#7e93a8;
-  border:1px solid #33506e;border-radius:5px;padding:1px 5px}
-.panel{background:linear-gradient(180deg,#1d1020,#0d0a12);border:2px solid #4b2333;
-  border-radius:18px;padding:26px 34px;text-align:center;box-shadow:0 30px 70px -30px #000}
+.kc{position:absolute;top:7px;right:7px;font-family:'Russo One';font-size:9px;color:#7e93a8;border:1px solid #33506e;border-radius:5px;padding:1px 5px}
+.panel{background:linear-gradient(180deg,#1d1020,#0d0a12);border:2px solid #4b2333;border-radius:18px;padding:26px 34px;text-align:center}
 .stats{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
 .stats div{display:flex;flex-direction:column}
 .stats b{font-family:'Russo One';font-size:21px;color:#ffd76a}
-.stats b.plus{color:#7dff9b}.stats b.minus{color:#ff6b7a}
+.stats b.plus{color:#7dff9b}
 .stats span{font-size:9px;letter-spacing:2px;color:#8a7488;text-transform:uppercase}
-#overBreak{font-size:11px;color:#8fb4d4;margin-bottom:16px;letter-spacing:.5px}
+#overBreak{font-size:11px;color:#8fb4d4;margin-bottom:16px}
 #overBreak b{color:#e8c476;font-weight:500}
-@media(max-width:700px){
-  .accBar{gap:10px;padding:7px 10px}
-  .accBar .nextWrap{border-left:none;padding-left:0;border-top:1px solid rgba(255,200,87,.16);padding-top:6px;width:100%}
-  .accBar .xpMini{width:110px}.accBar .ub{width:96px}
-}
-@media(max-width:640px){
-  .mode{width:44vw;min-width:140px}.fc{width:30vw;min-width:104px}.card{width:148px}
-  .panel{padding:20px 18px}.authBox{padding:18px}
-  #hud{padding:10px 10px}#feedEl{top:112px}.step{flex:1 1 100%}
-}
+#appBox{width:min(940px,96vw);background:linear-gradient(120deg,rgba(12,22,34,.92),rgba(26,15,34,.92));border:1px solid rgba(77,227,255,.24);border-radius:16px;padding:13px 15px;display:flex;flex-direction:column;gap:9px}
+#appBox .ttl{font-family:'Russo One';font-size:12.5px;letter-spacing:3px;color:#8ff0ff;text-align:center}
+#appMsg{font-size:11px;color:#8fb4d4;line-height:1.5;text-align:center}
+@media(max-width:700px){.accBar .nextWrap{border-left:none;padding-left:0;border-top:1px solid rgba(255,200,87,.16);padding-top:6px;width:100%}.accBar .xpMini{width:110px}.accBar .ub{width:96px}}
+@media(max-width:640px){.mode{width:44vw;min-width:140px}.fc{width:30vw;min-width:104px}.card{width:148px}.panel{padding:20px 18px}.authBox{padding:18px}#hud{padding:10px 10px}}
 </style>
 </head>
 <body data-state="auth">
 <div id="stage">
-  <canvas id="cv"></canvas>
-  <div id="hurtEl"></div><div id="goldEl"></div>
-  <div id="netBar">⚠ НЕТ ИНТЕРНЕТА — СЕТЕВЫЕ РЕЖИМЫ НЕДОСТУПНЫ</div>
-  <div id="toastEl"></div>
+<canvas id="cv"></canvas>
+<div id="hurtEl"></div><div id="goldEl"></div>
+<div id="netBar">⚠ НЕТ ИНТЕРНЕТА — ОНЛАЙН-БОИ НЕДОСТУПНЫ</div>
+<div id="toastEl"></div>
 
-  <div id="connErr"><div class="connBox">
-    <div class="ic">🔌</div>
-    <h2>СЕРВЕР НЕ ОТВЕЧАЕТ</h2>
-    <p id="connErrText">Причина уточняется.</p>
-    <div class="code" id="connErrCode"></div>
-    <div>
-      <button class="cbtn" id="connRetryBtn">ПРОВЕРИТЬ СНОВА</button>
-      <button class="cbtn alt" id="connResetBtn">СБРОСИТЬ КЭШ</button>
-      <button class="cbtn alt" id="connOfflineBtn">ИГРАТЬ ОФФЛАЙН</button>
+<div id="hud">
+  <div id="hudTop">
+    <div class="pb">
+      <div id="fighterTag">БОЕЦ</div>
+      <div class="bar" id="hpBar"><i id="hpGhost"></i><i id="hpFill"></i><span id="hpText"></span></div>
+      <div class="bar" id="xpBar"><i id="xpFill"></i><span id="lvlTag">УР 1</span></div>
     </div>
-  </div></div>
-
-  <div id="hud">
-    <div id="hudTop">
-      <div class="pb">
-        <div id="fighterTag">БОЕЦ</div>
-        <div class="bar" id="hpBar"><i id="hpGhost"></i><i id="hpFill"></i><span id="hpText"></span></div>
-        <div class="bar" id="xpBar"><i id="xpFill"></i><span id="lvlTag">УР 1</span></div>
+    <div class="pb display" id="timerBox">0:00</div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto">
+      <div class="pb" style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+        <div id="scoreEl" style="font-size:13px;color:#ffd76a;white-space:nowrap">🔩 0</div>
+        <div id="gearEl" style="font-size:11px;color:#e8c476">⚙ 0</div>
       </div>
-      <div class="pb display" id="timerBox">0:00</div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto">
-        <div class="pb" style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">
-          <div id="scoreEl" style="font-size:13px;color:#ffd76a;white-space:nowrap">🔩 0</div>
-          <div id="gearEl" style="font-size:11px;color:#e8c476">⚙ 0</div>
-        </div>
-        <div style="display:flex;gap:6px">
-          <button id="fsBtn" class="hudBtn" title="На весь экран">⛶</button>
-          <button id="muteBtn" class="hudBtn" title="Звук">🔊</button>
-          <button id="pauseBtn" class="hudBtn" title="Пауза">⏸</button>
-        </div>
-      </div>
-    </div>
-    <div id="comboEl" class="display"></div>
-    <div id="bossBox" class="off"><div id="bossName" class="display">МЕГА-ПЫЛЕСОС</div><div class="bar bossBar"><i id="bossFill"></i></div></div>
-    <div id="bannerEl" class="display"></div>
-    <div id="feedEl"></div>
-    <div id="teamBar"></div>
-  </div>
-
-  <div id="authEl" class="ov"><div class="in">
-    <div class="pre display">БОЕВОЙ КОТ-ВОЛШЕБНИК · ДУЭЛИ · АРЕНА 2×2</div>
-    <h1 id="title" class="display">КОТОМАГИЯ</h1>
-    <div class="authBox">
-      <h2>Аккаунт</h2>
-      <div class="fld"><label>ЛОГИН</label><input id="inLogin" maxlength="16" placeholder="kot2323" autocomplete="off"></div>
-      <div class="fld"><label>ПАРОЛЬ</label><input id="inPass" type="password" maxlength="32" placeholder="••••••"></div>
-      <div class="msg" id="authMsg"></div>
-      <div class="row"><button id="loginBtn" class="btn alt display">ВОЙТИ</button><button id="regBtn" class="btn display">РЕГИСТРАЦИЯ</button></div>
-      <button id="guestBtn" class="btn cy sm display" style="width:100%">⚡ БЫСТРЫЙ ВХОД · ИГРАТЬ СРАЗУ</button>
-      <div class="srv"><div class="dot try" id="srvDot"></div><span id="srvStatus">Запускаю игру…</span></div>
-      <div class="row">
-        <button id="authRetry" class="btn alt sm display">ПРОВЕРИТЬ</button>
-        <button id="authReset" class="btn red sm display">СБРОСИТЬ КЭШ</button>
-      </div>
-      <div class="hint" id="authDiag">Диагностика запускается…</div>
-    </div>
-    <div class="row">
-      <button id="fsBtn2" class="btn cy sm display">⛶ НА ВЕСЬ ЭКРАН</button>
-      <button id="installBtn2" class="btn mag sm display">📲 УСТАНОВИТЬ</button>
-    </div>
-    <div class="hint" style="max-width:440px">Аккаунты работают напрямую, без сторонних библиотек. Игра не ждёт сервер: «Быстрый вход» пускает в бой мгновенно.</div>
-  </div></div>
-
-  <div id="lobbyEl" class="ov hidden">
-    <div id="lobbyHead">
-      <div class="accBar">
-        <div class="whoWrap">
-          <div class="who display" id="accName">—</div>
-          <div class="lv" id="accLv">Уровень 1</div>
-        </div>
-        <div class="xpWrap">
-          <div class="xpMini"><div class="bar"><i id="accXpFill"></i></div></div>
-          <div class="xpCap" id="accXpCap">0 / 30 опыта</div>
-        </div>
-        <div class="nextWrap">
-          <span class="ul">ДАЛЬШЕ</span>
-          <span id="unlockName">—</span>
-          <div class="ub"><div class="bar"><i id="unlockFill"></i></div></div>
-          <span id="unlockLeft">—</span>
-        </div>
-        <button id="logoutBtn" class="btn alt sm display">ВЫЙТИ</button>
-      </div>
-    </div>
-
-    <div class="in">
-      <div id="diagBox">
-        <div id="diagRow">
-          <span class="stat" id="dgNet"><b></b>ИНТЕРНЕТ</span>
-          <span class="stat" id="dgRest"><b></b>СЕРВЕР</span>
-          <span class="stat" id="dgWs"><b></b>БОИ ОНЛАЙН</span>
-          <span class="stat" id="dgCdn"><b></b>БИБЛИОТЕКА</span>
-          <span class="stat" id="dgBuild"><b></b>СБОРКА</span>
-        </div>
-        <div id="diagMsg">Проверяю связь…</div>
-        <div class="row">
-          <button id="dgRetry" class="btn alt sm display">ПРОВЕРИТЬ СВЯЗЬ</button>
-          <button id="dgReset" class="btn red sm display">СБРОСИТЬ КЭШ И ОБНОВИТЬ</button>
-        </div>
-      </div>
-
-      <div class="pre display">ВЫБЕРИ РЕЖИМ</div>
-      <div class="modes">
-        <div class="mode" data-mode="clear" style="--acc:#ff9f4a">
-          <div class="mi">🧹</div><div class="mn display">ЗАЧИСТКА</div>
-          <div class="md">Один против орды робопылесосов. Босс каждые 30 секунд.</div>
-          <div class="tag off">ОФФЛАЙН</div>
-        </div>
-        <div class="mode" data-mode="duel" style="--acc:#ff5da2">
-          <div class="mi">🤺</div><div class="mn display">ДУЭЛЬ 1×1</div>
-          <div class="md">Кот против кота. Первый до 5 фрагов забирает победу.</div>
-          <div class="tag duel" id="duelTag">СЕТЕВОЙ</div>
-        </div>
-        <div class="mode" data-mode="team" style="--acc:#4de3ff">
-          <div class="mi">⚔️</div><div class="mn display">КОМАНДНЫЙ БОЙ 2×2</div>
-          <div class="md">Синие против красных. Первая команда с 10 фрагами.</div>
-          <div class="tag live" id="teamTag">СЕТЕВОЙ</div>
-        </div>
-      </div>
-
-      <div class="row">
-        <button class="btn mag sm display" data-quick="duel">🎲 ДУЭЛЬ С РАНДОМОМ</button>
-        <button class="btn mag sm display" data-quick="team">🎲 АРЕНА С РАНДОМАМИ</button>
-      </div>
-      <div class="hint">Клик по режиму — бой по коду комнаты с другом · «С РАНДОМОМ» — поиск игроков, через 20 секунд без соперника начнётся бой с ботом</div>
-
-      <div class="setRow">
-        <span class="lbl">СЛОЖНОСТЬ</span>
-        <button class="dchip" data-diff="easy">ЛЁГКАЯ −15% ОПЫТА</button>
-        <button class="dchip on" data-diff="normal">ОБЫЧНАЯ</button>
-        <button class="dchip" data-diff="hard">ЖЁСТКАЯ +25% ОПЫТА</button>
-      </div>
-      <div class="setRow">
-        <span class="lbl">КОД КОМНАТЫ</span>
-        <input id="roomCode" maxlength="10" value="kot1">
-        <span class="hint">друг вводит тот же код</span>
-      </div>
-
-      <div class="pre display">ВЫБЕРИ БОЙЦА</div>
-      <div class="row" id="clsFilter">
-        <button class="fchip on" data-cls="Все">ВСЕ</button>
-        <button class="fchip" data-cls="Хиллер">ХИЛЛЕР</button>
-        <button class="fchip" data-cls="Баланс">БАЛАНС</button>
-        <button class="fchip" data-cls="Урон">УРОН</button>
-        <button class="fchip" data-cls="Скорость">СКОРОСТЬ</button>
-        <button class="fchip" data-cls="Здоровье">ЗДОРОВЬЕ</button>
-      </div>
-      <div id="lockMsg"></div>
-      <div class="fighters" id="fightersEl"></div>
-      <div class="hint">WASD / стрелки — движение · мышь или правый стик — прицел · P — пауза · M — звук · F — весь экран</div>
-
-      <div id="appBox">
-        <div id="appHead">
-          <span class="ttl">📱 ВЕРСИЯ-ПРИЛОЖЕНИЕ</span>
-          <span class="sub">тот же файл · иконка на рабочем столе · запуск без браузера · работает офлайн</span>
-        </div>
-        <div id="appStats">
-          <span class="stat" id="stMode"><b></b>РЕЖИМ: БРАУЗЕР</span>
-          <span class="stat" id="stHttps"><b></b>HTTPS</span>
-          <span class="stat" id="stManifest"><b></b>МАНИФЕСТ</span>
-          <span class="stat" id="stSw"><b></b>ОФЛАЙН-КЭШ</span>
-          <span class="stat" id="stInstall"><b></b>УСТАНОВКА</span>
-        </div>
-        <div class="row">
-          <button id="installBtn" class="btn mag sm display">📲 УСТАНОВИТЬ</button>
-          <button id="fsBtn3" class="btn cy sm display">⛶ ВЕСЬ ЭКРАН</button>
-          <button id="packBtn" class="btn sm display">📦 ПАКЕТ ДЛЯ APK</button>
-          <button id="htmlBtn" class="btn alt sm display">💾 СКАЧАТЬ HTML</button>
-        </div>
-        <div id="appSteps">
-          <div class="step"><div class="n">ШАГ 1 · ФАЙЛЫ</div><div class="t">Нажми <b>ПАКЕТ ДЛЯ APK</b> — скачается ZIP: index.html, manifest, sw.js, иконки.</div></div>
-          <div class="step"><div class="n">ШАГ 2 · ССЫЛКА</div><div class="t">GitHub → репозиторий → <b>Upload files</b> → всё из ZIP → Settings → <b>Pages</b> → Branch: main.</div></div>
-          <div class="step"><div class="n">ШАГ 3 · APK</div><div class="t">Ссылку с Pages вставь на <b>pwabuilder.com</b> → Package → Android → скачай готовый <b>.apk</b>.</div></div>
-        </div>
-        <div id="appMsg">Если телефон показывает старую версию — нажми «СБРОСИТЬ КЭШ И ОБНОВИТЬ» в блоке связи выше.</div>
+      <div style="display:flex;gap:6px">
+        <button id="fsBtn" class="hudBtn">⛶</button>
+        <button id="muteBtn" class="hudBtn">🔊</button>
+        <button id="pauseBtn" class="hudBtn">⏸</button>
       </div>
     </div>
   </div>
+  <div id="linkTag"></div>
+  <div id="comboEl" class="display"></div>
+  <div id="bossBox" class="off"><div id="bossName" class="display">МЕГА-ПЫЛЕСОС</div><div class="bar bossBar"><i id="bossFill"></i></div></div>
+  <div id="bannerEl" class="display"></div>
+  <div id="feedEl"></div>
+  <div id="teamBar"></div>
+</div>
 
-  <div id="queueEl" class="ov hidden"><div class="in">
-    <div class="qRing" id="qRing"></div>
-    <div id="qTitle">ПОИСК СОПЕРНИКА</div>
-    <div id="qCount">0 / 2</div>
-    <div id="qBar"><div id="qBarFill"></div></div>
-    <div id="qTimer">в поиске 0 с</div>
-    <div id="qList"></div>
-    <div id="qHint">Собираю бойцов в открытой комнате. Если никого нет — через 20 секунд начнётся бой с ботом, опыт тоже засчитается.</div>
-    <div class="row">
-      <button id="qBot" class="btn sm display">⚔ БОЙ С БОТОМ СЕЙЧАС</button>
-      <button id="qRetry" class="btn cy sm display" style="display:none">ПОВТОРИТЬ ПОИСК</button>
-      <button id="qCancel" class="btn alt sm display">В ЛОББИ</button>
+<div id="authEl" class="ov"><div class="in">
+  <div class="pre display">КОТ-ВОЛШЕБНИК · ДУЭЛИ · АРЕНА 2×2</div>
+  <h1 id="title" class="display">КОТОМАГИЯ</h1>
+  <div class="authBox">
+    <h2>Аккаунт</h2>
+    <div class="fld"><label>ЛОГИН</label><input id="inLogin" maxlength="16" placeholder="kot2323" autocomplete="off"></div>
+    <div class="fld"><label>ПАРОЛЬ</label><input id="inPass" type="password" maxlength="32" placeholder="••••••"></div>
+    <div class="msg" id="authMsg"></div>
+    <div class="row"><button id="loginBtn" class="btn alt display">ВОЙТИ</button><button id="regBtn" class="btn display">РЕГИСТРАЦИЯ</button></div>
+    <button id="guestBtn" class="btn cy sm display" style="width:100%">⚡ БЫСТРЫЙ ВХОД · ИГРАТЬ СРАЗУ</button>
+    <div class="srv"><div class="dot try" id="srvDot"></div><span id="srvStatus">Запускаю…</span></div>
+  </div>
+  <div class="hint" style="max-width:440px">Версия с починенным уроном в PvP. Хитбокс игроков увеличен, команды распределяются детерминированно по ID.</div>
+</div></div>
+
+<div id="lobbyEl" class="ov hidden">
+  <div id="lobbyHead"><div class="accBar">
+    <div><div class="who display" id="accName">—</div><div class="lv" id="accLv">Уровень 1</div></div>
+    <div><div class="xpMini"><div class="bar"><i id="accXpFill"></i></div></div><div class="xpCap" id="accXpCap">0 / 30</div></div>
+    <div class="nextWrap"><span class="ul">ДАЛЬШЕ</span><span id="unlockName">—</span><div class="ub"><div class="bar"><i id="unlockFill"></i></div></div><span id="unlockLeft">—</span></div>
+    <button id="logoutBtn" class="btn alt sm display">ВЫЙТИ</button>
+  </div></div>
+
+  <div class="in">
+    <div id="linkBox">
+      <div id="linkRow">
+        <span class="stat" id="chSup"><b></b>СЕРВЕР</span>
+        <span class="stat" id="chAcc"><b></b>АККАУНТЫ</span>
+        <span class="stat" id="chNet"><b></b>ИНТЕРНЕТ</span>
+      </div>
+      <div id="linkMsg">Проверяю связь…</div>
+      <div class="row">
+        <button id="probeBtn" class="btn alt sm display">ПРОВЕРИТЬ СВЯЗЬ</button>
+        <button id="resetBtn" class="btn mag sm display">СБРОСИТЬ КЭШ</button>
+      </div>
     </div>
-  </div></div>
 
-  <div id="lvlEl" class="ov hidden"><div class="in">
-    <div class="lh display" id="lvlHead">НОВЫЙ УРОВЕНЬ!</div>
-    <div style="color:#a9bfd4;font-size:13px">Кот чувствует прилив магии — выбери заклинание (клик или 1–3)</div>
-    <div class="cards" id="cardsEl"></div>
-  </div></div>
+    <div class="pre display">ВЫБЕРИ РЕЖИМ</div>
+    <div class="modes">
+      <div class="mode" data-mode="clear" style="--acc:#ff9f4a"><div class="mi">🧹</div><div class="mn display">ЗАЧИСТКА</div><div class="md">Один против орды робопылесосов. Босс каждые 30 секунд.</div><div class="tag off">ОФФЛАЙН</div></div>
+      <div class="mode" data-mode="duel" style="--acc:#ff5da2"><div class="mi">🤺</div><div class="mn display">ДУЭЛЬ 1×1</div><div class="md">Кот против кота. Первый до 5 фрагов забирает победу.</div><div class="tag duel" id="duelTag">ОНЛАЙН</div></div>
+      <div class="mode" data-mode="team" style="--acc:#4de3ff"><div class="mi">⚔️</div><div class="mn display">АРЕНА 2×2</div><div class="md">Синие против красных. Первая команда с 10 фрагами.</div><div class="tag live" id="teamTag">ОНЛАЙН</div></div>
+    </div>
+    <div class="row">
+      <button class="btn mag sm display" data-quick="duel">🎲 ДУЭЛЬ С РАНДОМОМ</button>
+      <button class="btn mag sm display" data-quick="team">🎲 АРЕНА С РАНДОМАМИ</button>
+    </div>
+    <div class="hint">Клик по режиму — бой по коду комнаты · «С РАНДОМОМ» — поиск игроков, через 20 секунд без соперника начнётся бой с ботом</div>
 
-  <div id="pauseEl" class="ov hidden"><div class="in">
-    <div class="display" style="font-size:38px;color:#cfe6ff;letter-spacing:6px">ПАУЗА</div>
-    <div id="pauseInfo" style="font-size:13px;color:#8fb4d4"></div>
-    <div class="row"><button id="resumeBtn" class="btn display">ПРОДОЛЖИТЬ</button><button id="toLobbyBtn" class="btn alt display">В ЛОББИ</button></div>
-  </div></div>
+    <div class="setRow"><span class="lbl">СЛОЖНОСТЬ</span>
+      <button class="dchip" data-diff="easy">ЛЁГКАЯ</button>
+      <button class="dchip on" data-diff="normal">ОБЫЧНАЯ</button>
+      <button class="dchip" data-diff="hard">ЖЁСТКАЯ +25% ОПЫТА</button>
+    </div>
+    <div class="setRow"><span class="lbl">КОД КОМНАТЫ</span><input id="roomCode" maxlength="10" value="kot1"><span class="hint">друг вводит тот же код</span></div>
 
-  <div id="overEl" class="ov hidden"><div class="in"><div class="panel">
-    <div class="display" id="overTitle" style="font-size:clamp(24px,4vw,42px);color:#ff8fa0;letter-spacing:2px">ИТОГ</div>
-    <div id="overSub" style="color:#a58fa0;font-size:13px;margin:8px 0 16px"></div>
-    <div class="stats" id="overStats"></div>
-    <div id="overBreak"></div>
-    <div class="row"><button id="againBtn" class="btn display">ЕЩЁ РАЗ</button><button id="overLobbyBtn" class="btn alt display">В ЛОББИ</button></div>
-  </div></div></div>
+    <div class="pre display">ВЫБЕРИ БОЙЦА</div>
+    <div class="row" id="clsFilter">
+      <button class="fchip on" data-cls="Все">ВСЕ</button>
+      <button class="fchip" data-cls="Хиллер">ХИЛЛЕР</button>
+      <button class="fchip" data-cls="Баланс">БАЛАНС</button>
+      <button class="fchip" data-cls="Урон">УРОН</button>
+      <button class="fchip" data-cls="Скорость">СКОРОСТЬ</button>
+      <button class="fchip" data-cls="Здоровье">ЗДОРОВЬЕ</button>
+    </div>
+    <div id="lockMsg"></div>
+    <div class="fighters" id="fightersEl"></div>
+    <div class="hint">WASD / стрелки — движение · мышь или правый стик — прицел · P — пауза · M — звук · F — весь экран</div>
+
+    <div id="appBox">
+      <div class="ttl">📱 ВЕРСИЯ-ПРИЛОЖЕНИЕ</div>
+      <div class="row">
+        <button id="installBtn" class="btn mag sm display">📲 УСТАНОВИТЬ</button>
+        <button id="fsBtn3" class="btn cy sm display">⛶ ВЕСЬ ЭКРАН</button>
+        <button id="packBtn" class="btn sm display">📦 ПАКЕТ ДЛЯ APK</button>
+        <button id="htmlBtn" class="btn alt sm display">💾 СКАЧАТЬ HTML</button>
+      </div>
+      <div id="appMsg">Тот же файл ставится на телефон как приложение и работает офлайн.</div>
+    </div>
+  </div>
+</div>
+
+<div id="queueEl" class="ov hidden"><div class="in">
+  <div class="qRing" id="qRing"></div>
+  <div id="qTitle">ПОИСК СОПЕРНИКА</div>
+  <div id="qCount">0 / 2</div>
+  <div id="qBar"><div id="qBarFill"></div></div>
+  <div id="qTimer">в поиске 0 с</div>
+  <div id="qList"></div>
+  <div id="qHint">Собираю бойцов. Если никого нет — через 20 секунд начнётся бой с ботом, опыт засчитается.</div>
+  <div class="row">
+    <button id="qBot" class="btn sm display">⚔ БОЙ С БОТОМ СЕЙЧАС</button>
+    <button id="qCancel" class="btn alt sm display">В ЛОББИ</button>
+  </div>
+</div></div>
+
+<div id="lvlEl" class="ov hidden"><div class="in">
+  <div class="lh display" id="lvlHead">НОВЫЙ УРОВЕНЬ!</div>
+  <div style="color:#a9bfd4;font-size:13px">Кот чувствует прилив магии — выбери заклинание (клик или 1–3)</div>
+  <div class="cards" id="cardsEl"></div>
+</div></div>
+
+<div id="pauseEl" class="ov hidden"><div class="in">
+  <div class="display" style="font-size:38px;color:#cfe6ff;letter-spacing:6px">ПАУЗА</div>
+  <div id="pauseInfo" style="font-size:13px;color:#8fb4d4"></div>
+  <div class="row"><button id="resumeBtn" class="btn display">ПРОДОЛЖИТЬ</button><button id="toLobbyBtn" class="btn alt display">В ЛОББИ</button></div>
+</div></div>
+
+<div id="overEl" class="ov hidden"><div class="in"><div class="panel">
+  <div class="display" id="overTitle" style="font-size:clamp(24px,4vw,42px);color:#ff8fa0;letter-spacing:2px">ИТОГ</div>
+  <div id="overSub" style="color:#a58fa0;font-size:13px;margin:8px 0 16px"></div>
+  <div class="stats" id="overStats"></div>
+  <div id="overBreak"></div>
+  <div class="row"><button id="againBtn" class="btn display">ЕЩЁ РАЗ</button><button id="overLobbyBtn" class="btn alt display">В ЛОББИ</button></div>
+</div></div></div>
 </div>
 
 <script>
 (()=>{'use strict';
+const log=(...a)=>console.log('🐾 КОТОМАГИЯ:',...a);
 const SOURCE_HTML='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-
-/* ═══ КОНФИГ ═══ */
-const BUILD='2026-12-05-direct';
+const BUILD='2026-12-05-pvp-fix';
 const SB_URL='https://eholoqcvdtzqifgkmzyk.supabase.co';
 const SB_KEY='sb_publishable_5dVvdIKy5I6bzm4AYaSr-w_ocjPxv32';
-const SDK_URLS=[
- 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js',
- 'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js',
- 'https://esm.sh/@supabase/supabase-js@2/dist/umd/supabase.js'
-];
-
-/* ═══ УТИЛИТЫ ═══ */
 const TAU=Math.PI*2,$=i=>document.getElementById(i);
 const R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const RI=(a,b)=>Math.floor(R(a,b+1));
-const clamp=(v,a,b)=>v<a?a:v>b?b:v;
-const lerp=(a,b,t)=>a+(b-a)*t;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
 const d2=(ax,ay,bx,by)=>{const x=ax-bx,y=ay-by;return x*x+y*y};
 const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const isTouch=matchMedia('(pointer:coarse)').matches||'ontouchstart'in window;
@@ -564,8 +362,8 @@ const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h
 const SID='s'+Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3);
 const isFile=()=>location.protocol==='file:';
 const isSecure=()=>location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
+log('SESSION',SID,'BUILD',BUILD);
 
-/* ═══ БОЙЦЫ ═══ */
 const FIGHTERS=[
  {id:'ryzhik', n:'Рыжик',  cls:'Баланс',  c:'#ffcf5a',hp:100,dmg:13,spd:1.00,cd:.50,ab:'shots',    req:0,   d:'Двойной залп'},
  {id:'murzik', n:'Мурзик', cls:'Хиллер',  c:'#ff9f4a',hp:95, dmg:11,spd:1.00,cd:.55,ab:'heal',     req:0,   d:'Лечит союзников в ауре'},
@@ -580,7 +378,6 @@ const FIGHTERS=[
 ];
 const fighterById=id=>FIGHTERS.find(f=>f.id===id)||FIGHTERS[0];
 
-/* ═══ ЛОКАЛЬНЫЕ АККАУНТЫ ═══ */
 const LSA='cm_acc',LSC='cm_cur',LSP='cm_pending',LSB='cm_build';
 const loadAcc=()=>{try{return JSON.parse(localStorage.getItem(LSA)||'{}')}catch(e){return{}}};
 const saveAcc=a=>{try{localStorage.setItem(LSA,JSON.stringify(a))}catch(e){}};
@@ -598,8 +395,7 @@ function grantXp(n,fid){if(!account)return;account.xp=Math.max(0,account.xp+n);a
  const f=account.f[fid]||(account.f[fid]={xp:0,level:1});f.xp=Math.max(0,f.xp+Math.max(0,n));
  while(f.xp>=xpFor(f.level)){f.xp-=xpFor(f.level);f.level++}queueSync()}
 
-/* ═══ ПРЯМОЙ REST — БЕЗ БИБЛИОТЕК И CDN ═══ */
-const NET={rest:'try',code:0,ms:0,err:'',ws:'try',cdn:'load',origin:location.protocol};
+const NET={rest:'try',code:0,ms:0,err:''};
 function rest(path,opts,ms){
  opts=opts||{};ms=ms||7000;
  const ctl=new AbortController();
@@ -609,9 +405,9 @@ function rest(path,opts,ms){
   .finally(()=>clearTimeout(timer));
 }
 function httpReason(code){
- if(code===401)return 'Ключ отклонён (401). В коде должен быть Publishable key.';
- if(code===403)return 'Доступ запрещён (403). На таблице включён RLS без политик.';
- if(code===404)return 'Таблица accounts не найдена (404). Выполни SQL в Supabase.';
+ if(code===401)return 'Ключ отклонён (401).';
+ if(code===403)return 'Доступ запрещён (403).';
+ if(code===404)return 'Таблица accounts не найдена (404).';
  return 'Сервер ответил HTTP '+code;
 }
 async function restPing(){
@@ -625,8 +421,8 @@ async function restPing(){
  }catch(e){
   NET.ms=0;NET.rest='bad';
   NET.err=(e&&e.name==='AbortError')
-   ?'Нет ответа за 7 секунд. Сеть или оператор не пускает к supabase.co.'
-   :'Соединение не установлено: DNS, блокировка оператора или нет интернета.';
+   ?'Нет ответа за 7 секунд.'
+   :'Соединение не установлено.';
   diagUI();authStatus();return false;
  }
 }
@@ -653,40 +449,19 @@ async function flushSync(){
  try{localStorage.setItem(LSP,JSON.stringify(p))}catch(e){}
 }
 
-/* ═══ ПРОВЕРКА WEBSOCKET НАПРЯМУЮ ═══ */
-function wsProbe(ms){
- ms=ms||7000;
- return new Promise(resolve=>{
-  if(!navigator.onLine){resolve(false);return}
-  let done=false,ws=null;
-  const url=SB_URL.replace(/^https:/,'wss:')+'/realtime/v1/websocket?apikey='+encodeURIComponent(SB_KEY)+'&vsn=1.0.0';
-  try{ws=new WebSocket(url)}catch(e){resolve(false);return}
-  const t=setTimeout(()=>{if(done)return;done=true;try{ws.close()}catch(e){}resolve(false)},ms);
-  ws.onopen=()=>{if(done)return;done=true;clearTimeout(t);try{ws.close()}catch(e){}resolve(true)};
-  ws.onerror=()=>{if(done)return;done=true;clearTimeout(t);resolve(false)};
- });
-}
-
-/* ═══ БИБЛИОТЕКА ТОЛЬКО ДЛЯ ОНЛАЙН-БОЁВ ═══ */
 let sb=null,sdkPromise=null;
 function loadSDK(){
  if(window.supabase&&window.supabase.createClient)return Promise.resolve(true);
  if(sdkPromise)return sdkPromise;
- NET.cdn='load';diagUI();
  sdkPromise=new Promise(resolve=>{
-  let i=0,done=false;
-  const next=()=>{
-   if(done)return;
-   if(i>=SDK_URLS.length){done=true;NET.cdn='bad';diagUI();resolve(false);return}
-   const s=document.createElement('script');
-   s.src=SDK_URLS[i++];s.async=true;s.crossOrigin='anonymous';
-   const t=setTimeout(()=>{try{s.remove()}catch(e){}next()},5500);
-   s.onload=()=>{clearTimeout(t);
-    if(window.supabase&&window.supabase.createClient){done=true;NET.cdn='ok';diagUI();resolve(true)}else next()};
-   s.onerror=()=>{clearTimeout(t);next()};
-   document.head.appendChild(s);
-  };
-  next();
+  const url='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+  let done=false;
+  const s=document.createElement('script');
+  s.src=url;s.async=true;s.crossOrigin='anonymous';
+  const t=setTimeout(()=>{if(!done){done=true;resolve(false)}},7000);
+  s.onload=()=>{if(!done){done=true;clearTimeout(t);resolve(!!(window.supabase&&window.supabase.createClient))}};
+  s.onerror=()=>{if(!done){done=true;clearTimeout(t);resolve(false)}};
+  document.head.appendChild(s);
  });
  return sdkPromise;
 }
@@ -697,13 +472,12 @@ async function ensureSDK(){
  return !!sb;
 }
 
-/* ═══ КЭШ: СБРОС СТАРЫХ СБОРОК ═══ */
 async function purgeCaches(){
  try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}}catch(e){}
  try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
 }
 function hardReload(){
- toast('🔄 СБРАСЫВАЮ КЭШ И ПЕРЕЗАПУСКАЮ…');
+ toast('🔄 СБРАСЫВАЮ КЭШ…');
  purgeCaches().then(()=>{
   if(isFile())location.reload();
   else location.replace(location.pathname+'?b='+Date.now());
@@ -717,56 +491,36 @@ function hardReload(){
  }
 })();
 
-/* ═══ ДИАГНОСТИКА ═══ */
-function chip(el,cls,txt){el.className='stat'+(cls?' '+cls:'');el.innerHTML='<b></b>'+txt}
-function verdict(){
- if(!navigator.onLine)return 'Интернета нет. <em>Зачистка и бои с ботами работают</em>, прогресс уйдёт на сервер при подключении.';
- if(NET.rest==='try'||NET.ws==='try')return 'Проверяю связь. Игра уже запущена — можно играть, не дожидаясь результата.';
- if(NET.rest==='ok'&&NET.ws==='ok')return 'Всё готово: аккаунты и онлайн-бои работают. Друг вводит <b>тот же код комнаты</b> — и вы в одном матче.';
- if(NET.rest==='ok'&&NET.ws==='bad')return 'Аккаунты работают, но канал боёв (WebSocket) не открылся. Такое бывает у мобильных операторов — <b>переключись на Wi-Fi</b> и нажми «ПРОВЕРИТЬ СВЯЗЬ». Бои с ботами доступны прямо сейчас.';
- if(NET.rest==='bad'&&NET.code)return 'Сервер ответил, но отказал: <b>'+NET.err+'</b> Это настройка Supabase, а не телефона.';
- if(NET.rest==='bad')return '<b>'+NET.err+'</b> Если на ПК работает, а здесь нет — оператор режет supabase.co. Помогает Wi-Fi или другой интернет. <em>Игра и боты работают офлайн.</em>';
- return 'Состояние связи уточняется.';
-}
+function chip(el,cls,txt){if(!el)return;el.className='stat'+(cls?' '+cls:'');el.innerHTML='<b></b>'+txt}
 function diagUI(){
- chip($('dgNet'),navigator.onLine?'ok':'bad',navigator.onLine?'ИНТЕРНЕТ ЕСТЬ':'ИНТЕРНЕТА НЕТ');
- chip($('dgRest'),NET.rest==='ok'?'ok':NET.rest==='try'?'warn':'bad',
-  'СЕРВЕР: '+(NET.rest==='ok'?('OK '+(NET.ms?NET.ms+'МС':'')):NET.rest==='try'?'ПРОВЕРКА':(NET.code?'HTTP '+NET.code:'НЕТ ОТВЕТА')));
- chip($('dgWs'),NET.ws==='ok'?'ok':NET.ws==='try'?'warn':'bad',
-  'БОИ ОНЛАЙН: '+(NET.ws==='ok'?'ГОТОВЫ':NET.ws==='try'?'ПРОВЕРКА':'НЕДОСТУПНЫ'));
- chip($('dgCdn'),NET.cdn==='ok'?'ok':NET.cdn==='load'?'warn':'bad',
-  'БИБЛИОТЕКА: '+(NET.cdn==='ok'?'ЗАГРУЖЕНА':NET.cdn==='load'?'ГРУЗИТСЯ':'НЕ ПРИШЛА'));
- chip($('dgBuild'),'','СБОРКА '+BUILD+' · '+SID.toUpperCase());
- $('diagMsg').innerHTML=verdict();
- $('authDiag').innerHTML=verdict();
+ chip($('chNet'),navigator.onLine?'ok':'bad',navigator.onLine?'ИНТЕРНЕТ ЕСТЬ':'НЕТ ИНТЕРНЕТА');
+ chip($('chSup'),NET.rest==='ok'?'ok':NET.rest==='try'?'warn':'bad',
+  'СЕРВЕР: '+(NET.rest==='ok'?('OK '+(NET.ms?NET.ms+'МС':'')):NET.rest==='try'?'ПРОВЕРКА':'НЕТ ОТВЕТА'));
+ chip($('chAcc'),NET.rest==='ok'?'ok':'','АККАУНТЫ: '+(NET.rest==='ok'?'РАБОТАЮТ':'ОФФЛАЙН'));
+ const m=!navigator.onLine?'Нет интернета — играй в зачистку или с ботами.'
+  :NET.rest==='try'?'Проверяю связь…'
+  :NET.rest==='ok'?'Всё готово. Для PvP введи <b>одинаковый код комнаты</b> у себя и у друга.'
+  :'Сервер недоступен: <b>'+(NET.err||'нет ответа')+'</b>. Попробуй Wi-Fi вместо мобильного интернета.';
+ $('linkMsg').innerHTML=m;
 }
 function authStatus(){
  const d=$('srvDot'),t=$('srvStatus');
  if(!navigator.onLine){d.className='dot';t.textContent='Офлайн · игра и боты доступны';return}
- if(NET.rest==='try'){d.className='dot try';t.textContent='Проверяю сервер… игра уже готова';return}
+ if(NET.rest==='try'){d.className='dot try';t.textContent='Проверяю сервер…';return}
  if(NET.rest==='ok'){d.className='dot on';t.textContent='Сервер подключён · '+NET.ms+' мс';return}
- d.className='dot';t.textContent=NET.code?('Отказ сервера: HTTP '+NET.code):'Сервер не отвечает · играй офлайн';
+ d.className='dot';t.textContent=NET.code?('Отказ сервера: HTTP '+NET.code):'Сервер не отвечает';
 }
 async function fullCheck(){
- NET.ws='try';diagUI();
  const restOk=await restPing();
  if(restOk)flushSync();
- NET.ws=(await wsProbe())?'ok':'bad';
  diagUI();authStatus();netUI();
- loadSDK().then(ok=>{if(ok)ensureSDK();diagUI();netUI()});
  return restOk;
 }
-$('dgRetry').onclick=()=>{SFX.ui();fullCheck()};
-$('authRetry').onclick=()=>{SFX.ui();fullCheck()};
-$('dgReset').onclick=hardReload;
-$('authReset').onclick=hardReload;
-$('connResetBtn').onclick=hardReload;
-function showErr(t,c){$('connErrText').innerHTML=t;$('connErrCode').textContent=c||'';$('connErr').classList.add('show')}
-function hideErr(){$('connErr').classList.remove('show')}
-$('connRetryBtn').onclick=()=>{hideErr();fullCheck()};
-$('connOfflineBtn').onclick=()=>{hideErr();if(account)enterLobby();else guestLogin()};
+$('probeBtn').onclick=()=>{SFX.ui();fullCheck()};
+$('resetBtn').onclick=hardReload;
+function showErr(t,c){log('ERROR',t,c)}
+function hideErr(){}
 
-/* ═══ ВХОД ═══ */
 function setMsg(t,ok){$('authMsg').textContent=t;$('authMsg').style.color=ok?'#7dff9b':'#ff8fa0'}
 function busy(on,txt){$('loginBtn').disabled=on;$('regBtn').disabled=on;$('guestBtn').disabled=on;if(on)setMsg(txt,true)}
 async function register(l,p){
@@ -824,38 +578,59 @@ $('guestBtn').onclick=guestLogin;
 $('inPass').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});
 $('logoutBtn').onclick=()=>{queueSync();leaveRoom();closeQueue();account=null;try{localStorage.removeItem(LSC)}catch(e){}setState('auth');authStatus()};
 
-/* ═══ КОМНАТА БОЯ ═══ */
+/* ═══ БОЙ — ПОЧИНЕНО: детерминированные команды и увеличенный хитбокс ═══ */
 let chan=null,myTeam='blue',roster={},roomState='idle';
 const peers={};
 const WIN_FOR=m=>m==='duel'?5:10;
 let score={blue:0,red:0},matchOver=false,lastRoom=null,lastRandom=false;
+
+/* ДЕТЕРМИНИРОВАННОЕ РАСПРЕДЕЛЕНИЕ КОМАНД: сортируем всех по SID,
+   первый — blue, второй — red, третий — blue и т.д.
+   Все клиенты придут к одному результату независимо от порядка подключения. */
+function assignTeams(){
+ const all=[];
+ for(const k in roster){const arr=roster[k];const meta=arr&&arr[0]?arr[0]:{};
+  if(meta.sid)all.push({sid:meta.sid,name:meta.name||'боец'})}
+ const uniq=new Map();for(const p of all)uniq.set(p.sid,p);
+ const sorted=[...uniq.values()].sort((a,b)=>a.sid<b.sid?-1:a.sid>b.sid?1:0);
+ const teams={};
+ sorted.forEach((p,i)=>{teams[p.sid]=i%2===0?'blue':'red'});
+ log('TEAMS',teams,'I_AM',SID,'→',teams[SID]);
+ return teams;
+}
 function rosterList(){
+ const teams=assignTeams();
  const out=[];
- for(const key in roster){const arr=roster[key];const meta=arr&&arr[0]?arr[0]:{};
-  out.push({sid:meta.sid||key,name:meta.name||'боец',team:meta.team||'blue'})}
- const u=new Map();for(const p of out)u.set(p.sid,p);return[...u.values()];
+ for(const k in roster){const arr=roster[k];const meta=arr&&arr[0]?arr[0]:{};
+  const sid=meta.sid||k;
+  out.push({sid,name:meta.name||'боец',team:teams[sid]||'blue',color:meta.color||'#ffcf5a'})}
+ return out;
 }
 function joinRoom(room,m){
  leaveRoom();if(!sb)return;
  roomState='connect';
  chan=sb.channel('cm:'+m+':'+room,{config:{presence:{key:SID},broadcast:{self:false}}});
  chan.on('presence',{event:'sync'},()=>{roster=chan.presenceState();syncBots()});
+ chan.on('presence',{event:'join'},()=>{roster=chan.presenceState();syncBots()});
+ chan.on('presence',{event:'leave'},()=>{roster=chan.presenceState();syncBots()});
  chan.on('broadcast',{event:'m'},ev=>onMsg(ev.payload));
  const guard=setTimeout(()=>{
-  if(roomState==='connect'){roomState='fail';NET.ws='bad';diagUI();
+  if(roomState==='connect'){roomState='fail';diagUI();
    toast('⚠ ОНЛАЙН-КАНАЛ НЕ ОТКРЫЛСЯ · БОЙ С БОТАМИ');roster={};syncBots()}
  },10000);
  chan.subscribe(st=>{
+  log('CHAN',st);
   if(st==='SUBSCRIBED'){
-   clearTimeout(guard);roomState='ok';NET.ws='ok';diagUI();
-   const list=rosterList().filter(p=>p.sid!==SID);
-   let b=0,r=0;for(const p of list){if(p.team==='blue')b++;else r++}
-   myTeam=b<=r?'blue':'red';
+   clearTimeout(guard);roomState='ok';diagUI();
+   // команда назначается детерминированно
+   const teams=assignTeams();
+   myTeam=teams[SID]||'blue';
    chan.track({sid:SID,name:account.name,team:myTeam,color:sel.c});
    roster=chan.presenceState();syncBots();
    banner(m==='duel'?'ДУЭЛЬ · ДО 5 ФРАГОВ':(myTeam==='blue'?'ТЫ В СИНЕЙ КОМАНДЕ':'ТЫ В КРАСНОЙ КОМАНДЕ'));
+   log('JOINED as',myTeam);
   }else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED'){
-   clearTimeout(guard);roomState='fail';NET.ws='bad';diagUI();
+   clearTimeout(guard);roomState='fail';diagUI();
    toast('⚠ ОНЛАЙН-КАНАЛ НЕ ОТКРЫЛСЯ · БОЙ С БОТАМИ');roster={};syncBots();
   }
  });
@@ -865,15 +640,25 @@ function leaveRoom(){
   try{chan.untrack();chan.unsubscribe()}catch(e){}chan=null}
  roomState='idle';roster={};for(const k in peers)delete peers[k];bots=[];
 }
-function send(m){if(!chan||roomState!=='ok')return;try{chan.send({type:'broadcast',event:'m',payload:m})}catch(e){}}
+function send(m){
+ if(!chan||roomState!=='ok'){log('SEND skipped (room not ok)',m);return}
+ try{chan.send({type:'broadcast',event:'m',payload:m});log('SEND',m)}catch(e){log('SEND FAIL',e)}
+}
 function pushFeed(a,b){feed.push({a,b,t:nowS});if(feed.length>4)feed.shift();feedT=0}
 function onMsg(m){
  if(!m||!account)return;
+ log('RECV',m);
  if(m.t==='s'){if(m.id===SID)return;
   peers[m.id]={id:m.id,n:m.nm,x:m.x,y:m.y,hp:m.hp,mh:m.mh,a:m.a,c:m.c,team:m.tm,alive:m.al,last:performance.now()}}
- else if(m.t==='hit'){if(m.to===SID&&!P.dead&&P.inv<=0){P.hp-=m.d;redFlash=.45;shake=7;SFX.hurt();vib(45);
-  addText({x:P.x,y:P.y-30,txt:'-'+Math.round(m.d),col:'#ff6b7a',life:.7,vy:-40,s:15});
-  sparks(P.x,P.y,5,'#ff6b7a',150);if(P.hp<=0){P.hp=0;killMe(m.f)}}}
+ else if(m.t==='hit'){
+  log('HIT received',m,'my SID',SID,'match?',m.to===SID,'inv?',P.inv,'dead?',P.dead);
+  if(m.to===SID&&!P.dead&&P.inv<=0){
+   P.hp-=m.d;redFlash=.45;shake=7;SFX.hurt();vib(45);
+   addText({x:P.x,y:P.y-30,txt:'-'+Math.round(m.d),col:'#ff6b7a',life:.7,vy:-40,s:15});
+   sparks(P.x,P.y,5,'#ff6b7a',150);
+   if(P.hp<=0){P.hp=0;killMe(m.f)}
+  }
+ }
  else if(m.t==='heal'){if(m.to===SID&&!P.dead)heal(m.d)}
  else if(m.t==='kill'){score[opposite(m.vt)]++;pushFeed(m.f,m.vn);if(m.v===SID)startRespawn();checkWin()}
  else if(m.t==='bye'){delete peers[m.id]}
@@ -885,11 +670,10 @@ function killMe(killer){if(P.dead)return;P.dead=true;
 function startRespawn(){P.dead=true;respawnT=3}
 function checkWin(){if(!matchOver&&(score.blue>=WIN_FOR(mode)||score.red>=WIN_FOR(mode)))endMatch()}
 
-/* ═══ МАТЧМЕЙКИНГ ═══ */
 const Q_LIMIT=20;
 let queue=null,qT=0;
 async function beginQueue(m){
- if(!navigator.onLine){showErr('Нет интернета.','Матчмейкинг требует сети. Зачистка и бои с ботами работают всегда.');return}
+ if(!navigator.onLine){toast('НЕТ ИНТЕРНЕТА');return}
  toast('🔌 ПОДКЛЮЧАЮ ОНЛАЙН…');
  const ok=await ensureSDK();
  if(!ok){toast('⚠ ОНЛАЙН НЕДОСТУПЕН · БОЙ С БОТОМ');startGame(m,null,false);return}
@@ -900,8 +684,8 @@ function startQueue(m){
  const ch=sb.channel('cm:q:'+m,{config:{presence:{key:SID},broadcast:{self:false}}});
  queue={mode:m,ch,t0:performance.now(),done:false,roster:{},status:'connect'};qT=0;
  $('qTitle').textContent=m==='duel'?'ПОИСК СОПЕРНИКА':'ПОИСК АРЕНЫ 2×2';
- $('qRing').className='qRing';$('qRetry').style.display='none';$('qBot').classList.remove('pulse');
- $('qHint').textContent='Собираю бойцов в открытой комнате. Если никого нет — через '+Q_LIMIT+' секунд начнётся бой с ботом.';
+ $('qRing').className='qRing';$('qBot').classList.remove('pulse');
+ $('qHint').textContent='Собираю бойцов. Через '+Q_LIMIT+' секунд без соперника начнётся бой с ботом.';
  ch.on('presence',{event:'sync'},()=>{if(!queue||queue.done)return;queue.roster=ch.presenceState();updateQueueUI();tryLaunch()});
  ch.on('broadcast',{event:'q'},ev=>{
   const p=ev.payload;if(!queue||queue.done||!p||p.t!=='go')return;
@@ -909,11 +693,11 @@ function startQueue(m){
   launchQueue(queue.mode,p.room)});
  ch.subscribe(st=>{
   if(!queue)return;
-  if(st==='SUBSCRIBED'){queue.status='search';NET.ws='ok';diagUI();
+  if(st==='SUBSCRIBED'){queue.status='search';
    ch.track({sid:SID,name:account.name,ts:Date.now()});
    queue.roster=ch.presenceState();updateQueueUI()}
   else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED'){
-   queue.status='fail';NET.ws='bad';diagUI();updateQueueUI()}
+   queue.status='fail';updateQueueUI()}
  });
  setState('queue');updateQueueUI();
 }
@@ -952,19 +736,17 @@ function updateQueueUI(){
  if(queue.status==='connect')$('qHint').textContent='Открываю канал поиска…';
  else if(queue.status==='fail'){
   $('qRing').className='qRing bad';$('qTitle').textContent='ПОИСК НЕДОСТУПЕН';
-  $('qHint').innerHTML='Онлайн-канал не открылся. Мобильная сеть часто режет WebSocket — попробуй Wi-Fi. Бой с ботом начнётся автоматически.';
-  $('qRetry').style.display='';$('qBot').classList.add('pulse');
- }else if(waited>8&&list.length<2){
-  $('qHint').innerHTML='Пока никого в очереди. Позови друга — <b>одинаковый код комнаты</b> в лобби соединяет сразу.';
+  $('qHint').innerHTML='Онлайн-канал не открылся. Попробуй Wi-Fi. Бой с ботом начнётся автоматически.';
   $('qBot').classList.add('pulse');
- }else if(list.length>=2&&list.length<need)$('qHint').textContent='Бойцы найдены. Ждём остальных, через 9 секунд стартуем текущим составом.';
+ }else if(waited>8&&list.length<2){
+  $('qHint').innerHTML='Пока никого. Позови друга — <b>одинаковый код комнаты</b> в лобби соединяет сразу.';
+  $('qBot').classList.add('pulse');
+ }else if(list.length>=2&&list.length<need)$('qHint').textContent='Бойцы найдены. Через 9 секунд стартуем текущим составом.';
 }
 $('qCancel').onclick=()=>{SFX.ui();closeQueue();enterLobby()};
 $('qBot').onclick=()=>{SFX.ui();queueToBots('⚔ ТРЕНИРОВКА · БОЙ С БОТОМ')};
-$('qRetry').onclick=()=>{if(!queue)return;const m=queue.mode;SFX.ui();closeQueue();beginQueue(m)};
 document.querySelectorAll('[data-quick]').forEach(b=>{b.onclick=()=>beginQueue(b.dataset.quick)});
 
-/* ═══ ЭКРАН ═══ */
 const cv=$('cv'),ctx=cv.getContext('2d');
 let VW=0,VH=0,DPR=1,portrait=false,VP={w:1,h:1,ox:0,oy:0};
 function readViewport(){
@@ -993,20 +775,19 @@ function netUI(){
  const off=!navigator.onLine;
  $('netBar').classList.toggle('show',off);
  document.body.classList.toggle('offline',off);
- const gone=off||NET.ws!=='ok';
+ const gone=off||roomState!=='ok';
  const dc=document.querySelector('[data-mode="duel"]'),tc=document.querySelector('[data-mode="team"]');
  if(dc){dc.classList.toggle('off',off);
-  $('duelTag').textContent=off?'НЕТ СЕТИ':gone?'ТОЛЬКО БОТЫ':'СЕТЕВОЙ';
+  $('duelTag').textContent=off?'НЕТ СЕТИ':gone?'ТОЛЬКО БОТЫ':'ОНЛАЙН';
   $('duelTag').className='tag '+(off?'off':gone?'warn':'duel')}
  if(tc){tc.classList.toggle('off',off);
-  $('teamTag').textContent=off?'НЕТ СЕТИ':gone?'ТОЛЬКО БОТЫ':'СЕТЕВОЙ';
+  $('teamTag').textContent=off?'НЕТ СЕТИ':gone?'ТОЛЬКО БОТЫ':'ОНЛАЙН';
   $('teamTag').className='tag '+(off?'off':gone?'warn':'live')}
  document.querySelectorAll('[data-quick]').forEach(b=>{b.disabled=off});
 }
 addEventListener('online',()=>{netUI();fullCheck()});
 addEventListener('offline',()=>{netUI();diagUI();authStatus();if(queue){closeQueue();enterLobby()}toast('⚠ ИНТЕРНЕТ ПРОПАЛ · ПРОГРЕСС СОХРАНЯЕТСЯ ЛОКАЛЬНО')});
 
-/* ═══ МИР ═══ */
 const W={w:2200,h:1500};
 const floor=document.createElement('canvas');floor.width=W.w;floor.height=W.h;
 (()=>{const g=floor.getContext('2d');
@@ -1022,11 +803,9 @@ const floor=document.createElement('canvas');floor.width=W.w;floor.height=W.h;
  g.beginPath();g.moveTo(W.w/2,0);g.lineTo(W.w/2,W.h);g.stroke();g.setLineDash([]);
  g.strokeStyle='rgba(77,227,255,.35)';g.lineWidth=3;g.beginPath();g.arc(300,W.h/2,150,0,TAU);g.stroke();
  g.strokeStyle='rgba(255,93,122,.35)';g.beginPath();g.arc(W.w-300,W.h/2,150,0,TAU);g.stroke();
- g.strokeStyle='rgba(255,200,87,.14)';g.lineWidth=2;g.beginPath();g.arc(W.w/2,W.h/2,260,0,TAU);g.stroke();
  g.strokeStyle='rgba(77,227,255,.45)';g.lineWidth=4;g.strokeRect(6,6,W.w-12,W.h-12)})();
 const stars=[];for(let i=0;i<110;i++)stars.push({x:R(1),y:R(1),s:R(.6,2),p:R(.12,.35),t:R(TAU)});
 
-/* ═══ ЗВУК ═══ */
 let AC=null,MG=null,NB=null,muted=false;
 function audio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();
  MG=AC.createGain();MG.gain.value=muted?0:.45;MG.connect(AC.destination);
@@ -1058,7 +837,6 @@ const SFX={
  ui(){tone({w:'square',f:660,f2:880,d:.06,v:.08})}};
 $('muteBtn').onclick=()=>{audio();muted=!muted;if(MG)MG.gain.value=muted?0:.45;$('muteBtn').textContent=muted?'🔇':'🔊'};
 
-/* ═══ ВВОД ═══ */
 const keys={};
 const PV=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyP','KeyM'];
 addEventListener('keydown',e=>{
@@ -1088,7 +866,6 @@ addEventListener('pointermove',e=>{if(e.pointerType==='mouse')return;const p=s2g
 const ptrUp=e=>{for(const s of[sm,sa])if(s.on&&e.pointerId===s.id){s.on=false;s.dx=0;s.dy=0}};
 addEventListener('pointerup',ptrUp);addEventListener('pointercancel',ptrUp);
 
-/* ═══ СОСТОЯНИЕ ═══ */
 let state='auth',mode='clear',sel=FIGHTERS[0],cardEls=[],clsFilter='Все',diff='normal';
 let time=0,kills=0,level=1,xp=0,need=0,shake=0,redFlash=0,goldFlash=0,ghost=100,nowS=0;
 let spawnT=1,bossT=30,bossN=0,gears=0,magnetT=0,combo=0,comboT=0,orbA=0,lgtT=2,fishT=1,novaT=2,healT=1,netT=0,respawnT=0,feedT=0,vpT=0;
@@ -1124,7 +901,6 @@ function rewardFor(){
  return{base,frags,loot,total:Math.max(1,Math.round((base+frags+loot)*diffXp())),label};
 }
 
-/* ═══ УЛУЧШЕНИЯ ═══ */
 const UPG=[
  {id:'shots', i:'✨',n:'Веер чар',      d:'+1 снаряд',              max:4,c:'#4de3ff',f:()=>S.shots++},
  {id:'haste', i:'🐾',n:'Рефлекс',       d:'Скорость атаки +22%',    max:6,c:'#ffc857',f:()=>S.cd*=.78},
@@ -1143,7 +919,6 @@ const UPG=[
  {id:'heal',  i:'💚',n:'Целитель',      d:'Сильнее лечит союзников',max:3,c:'#8effc0',f:()=>S.heal++}];
 const SNACK={id:'snack',i:'🐟',n:'Перекус',d:'+40% HP',max:99,c:'#8ecbff',f:()=>heal(P.maxHp*.4)};
 
-/* ═══ ВРАГИ ═══ */
 const ED={scout:{r:14,hp:14,sp:95,dmg:8,xp:1,b:'#aab6c6',a:'#ff5d5d'},
           norm:{r:20,hp:34,sp:62,dmg:12,xp:2,b:'#8794a8',a:'#ffb020'}};
 function pickType(){const t=time,w=[['scout',10],['norm',t>12?6+t/30:0]];
@@ -1169,7 +944,6 @@ function spawnDemo(){enemies=[];
 function upDemo(dt){for(const e of enemies){e.wa+=R(-1.2,1.2)*dt;e.dir=e.wa;e.spin+=dt*4;
  e.x=clamp(e.x+Math.cos(e.wa)*e.sp*dt,120,W.w-120);e.y=clamp(e.y+Math.sin(e.wa)*e.sp*dt,120,W.h-120)}}
 
-/* ═══ ЭФФЕКТЫ ═══ */
 function sparks(x,y,n,c,s){s=s||180;for(let i=0;i<n;i++){if(parts.length>400)parts.shift();
  parts.push({x,y,vx:R(-s,s),vy:R(-s,s),life:R(.25,.55),max:.55,sz:R(1.5,3.5),c,sh:'d',dr:3,g:0,rot:0,vr:0})}}
 function gearFx(x,y,n){for(let i=0;i<n;i++){if(parts.length>400)parts.shift();
@@ -1185,15 +959,16 @@ function dropGems(x,y,v){const n=Math.max(1,Math.min(6,Math.round(v)));
 function dropGear(x,y){if(gearArr.length>60)gearArr.shift();gearArr.push({x,y,vx:R(-60,60),vy:R(-60,60),t:R(TAU)})}
 function dropPick(x,y,k){pickups.push({k,x,y,t:R(TAU)})}
 
-/* ═══ ЦЕЛИ ═══ */
+/* ═══ ЦЕЛИ — УВЕЛИЧЕН ХИТБОКС PEER с 15 до 30 ═══ */
+const PEER_HITBOX=30;  // было 15, увеличено для компенсации сетевой задержки
 function hostiles(){const t=[];
  if(mode==='clear'){for(const e of enemies)if(!e.dead&&!e.demo)t.push({kind:'vac',ref:e,x:e.x,y:e.y,r:e.r})}
- else{for(const k in peers){const p=peers[k];if(p.team!==myTeam&&p.alive)t.push({kind:'peer',ref:p,x:p.x,y:p.y,r:15})}
+ else{for(const k in peers){const p=peers[k];if(p.team!==myTeam&&p.alive)t.push({kind:'peer',ref:p,x:p.x,y:p.y,r:PEER_HITBOX})}
   for(const b of bots)if(!b.dead&&b.team!==myTeam)t.push({kind:'bot',ref:b,x:b.x,y:b.y,r:15})}
  return t}
 function allies(){const a=[];
- for(const k in peers){const p=peers[k];if(p.team===myTeam&&p.alive)a.push({kind:'peer',id:p.id,x:p.x,y:p.y})}
- for(const b of bots)if(!b.dead&&b.team===myTeam)a.push({kind:'bot',ref:b,x:b.x,y:b.y});
+ for(const k in peers){const p=peers[k];if(p.team===myTeam&&p.alive)a.push({kind:'peer',id:p.id,n:p.n,x:p.x,y:p.y})}
+ for(const b of bots)if(!b.dead&&b.team===myTeam)a.push({kind:'bot',ref:b,n:b.n,x:b.x,y:b.y});
  return a}
 function nearestHostile(){let best=null,bd=1e9;
  for(const t of hostiles()){const d=d2(P.x,P.y,t.x,t.y);if(d<bd){bd=d;best=t}}return best}
@@ -1202,13 +977,22 @@ function damage(t,dmg,fx,fy){
   const a=Math.atan2(e.y-fy,e.x-fx),k=e.boss?26:90;e.kx+=Math.cos(a)*k;e.ky+=Math.sin(a)*k;
   addText({x:e.x,y:e.y-e.r-6,txt:Math.round(dmg),col:'#ffe9a8',life:.5,vy:-46,s:13});
   sparks(e.x,e.y,3,'#ffd76a',120);SFX.hit();if(e.hp<=0)killVac(e)}
+ else if(t.kind==='peer'){
+  // ЛОКАЛЬНАЯ ВИЗУАЛИЗАЦИЯ: сразу показываем стрелку, что он попал
+  const p=t.ref;
+  addText({x:p.x+R(-8,8),y:p.y-34,txt:Math.round(dmg),col:'#ffe9a8',life:.6,vy:-50,s:14});
+  sparks(p.x,p.y,5,'#ffd76a',140);SFX.hit();
+  // ОТПРАВКА СЕРВЕРУ
+  send({t:'hit',to:p.id,f:account.name,d:dmg});
+  log('HIT sent to',p.id,'dmg',dmg);
+ }
  else if(t.kind==='bot'){const b=t.ref;if(b.dead)return;b.hp-=dmg;
   sparks(b.x,b.y,3,b.c,120);SFX.hit();
   addText({x:b.x,y:b.y-24,txt:Math.round(dmg),col:'#ffe9a8',life:.5,vy:-46,s:13});
   if(b.hp<=0){b.dead=true;b.rt=4;kills++;score[myTeam]++;combo++;comboT=2.5;xp+=6;
    pushFeed(account?account.name:'ТЫ',b.n);
    sparks(b.x,b.y,18,b.c,260);gearFx(b.x,b.y,4);SFX.kill();dropGems(b.x,b.y,5);checkWin()}}
- else{const p=t.ref;send({t:'hit',to:p.id,f:account.name,d:dmg});sparks(p.x,p.y,4,'#ffd76a',140);SFX.hit()}}
+}
 function killVac(e){if(e.dead)return;e.dead=true;kills++;combo++;comboT=2.5;
  sparks(e.x,e.y,e.boss?36:12,'#ffb020',e.boss?300:180);gearFx(e.x,e.y,e.boss?12:5);
  rings.push({x:e.x,y:e.y,r:e.r*.5,vr:e.boss?340:180,life:.35,max:.35,c:e.boss?'#ff5da2':'#ffb020',w:3});SFX.kill();
@@ -1223,7 +1007,6 @@ function hurtP(d){if(P.inv>0||P.dead||state!=='play')return;
  sparks(P.x,P.y,8,'#ff6b7a',160);
  if(P.hp<=0){P.hp=0;if(mode==='clear')gameOver();else killMe('враг')}}
 
-/* ═══ СТРЕЛЬБА ═══ */
 function fire(dt){P.ft-=dt;let aim=P.aim,has=false;
  const manual=(sa.on&&Math.hypot(sa.dx,sa.dy)>10)||(mouse.on&&!isTouch&&mode!=='clear');
  if(manual){aim=sa.on?Math.atan2(sa.dy,sa.dx):Math.atan2(mouse.y-VH/2,mouse.x-VW/2);has=true}
@@ -1235,7 +1018,6 @@ function fire(dt){P.ft-=dt;let aim=P.aim,has=false;
     d:S.dmg*(cr?2:1),cr,life:1.2,pi:S.pierce,r:cr?8:6,a,c:sel.c,hs:new Set()})}
   SFX.shoot()}}
 
-/* ═══ БОТЫ ═══ */
 function syncBots(){
  if(mode==='clear'){bots=[];return}
  const solo=roomState!=='ok'||rosterList().length<=1;
@@ -1267,7 +1049,6 @@ function updateBots(dt){for(const b of bots){
   b.x=clamp(b.x+Math.cos(b.wa)*b.sp*.4*dt,30,W.w-30);
   b.y=clamp(b.y+Math.sin(b.wa)*b.sp*.4*dt,30,W.h-30)}}}
 
-/* ═══ АПДЕЙТЫ ═══ */
 function upBullets(dt){const ts=hostiles();
  for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];
   b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;
@@ -1423,7 +1204,6 @@ function respawn(){P.dead=false;P.hp=P.maxHp;P.inv=1.6;
  P.x=myTeam==='blue'?R(180,420):R(W.w-420,W.w-180);P.y=W.h/2+R(-150,150);
  cam.x=P.x;cam.y=P.y;sparks(P.x,P.y,16,sel.c,200)}
 
-/* ═══ LEVEL UP ═══ */
 function openLvl(free){if(state!=='play')return;setState('levelup');
  if(!free){level++;xp-=need;need=xpNeed(level)}
  $('lvlHead').textContent=free?'ТРОФЕЙНЫЙ СУНДУК!':'НОВЫЙ УРОВЕНЬ!';
@@ -1439,7 +1219,6 @@ function openLvl(free){if(state!=='play')return;setState('levelup');
   c.onclick=()=>{SFX.ui();u.f();upLv[u.id]=(upLv[u.id]||0)+1;setState('play');if(xp>=need)openLvl(false)};
   el.appendChild(c);cardEls.push(c)})}
 
-/* ═══ ЭКРАНЫ ═══ */
 function setState(s){state=s;document.body.dataset.state=s;
  $('authEl').classList.toggle('hidden',s!=='auth');
  $('lobbyEl').classList.toggle('hidden',s!=='lobby');
@@ -1480,7 +1259,7 @@ function buildFighters(){const el=$('fightersEl');el.innerHTML='';
    sel=f;buildFighters();SFX.ui();$('lockMsg').textContent=''};
   el.appendChild(c)})}
 async function beginNet(m,room,random){
- if(!navigator.onLine){showErr('Нет интернета.','Сетевой бой требует сети. Зачистка и боты работают всегда.');return}
+ if(!navigator.onLine){toast('Нет интернета.');return}
  toast('🔌 ПОДКЛЮЧАЮ ОНЛАЙН…');
  const ok=await ensureSDK();
  if(!ok){toast('⚠ ОНЛАЙН НЕДОСТУПЕН · БОЙ С БОТОМ');startGame(m,null,false);return}
@@ -1548,7 +1327,6 @@ $('resumeBtn').onclick=()=>{SFX.ui();setState('play')};
 $('toLobbyBtn').onclick=()=>{leaveRoom();queueSync();enterLobby()};
 $('pauseBtn').onclick=()=>{if(state==='play')setState('pause');else if(state==='pause')setState('play')};
 
-/* ═══ ОТРИСОВКА ═══ */
 function lighten(h){const n=parseInt(h.slice(1),16);
  return'rgb('+Math.min(255,(n>>16)+46)+','+Math.min(255,((n>>8)&255)+46)+','+Math.min(255,(n&255)+46)+')'}
 function starP(c,x,y,r,n){c.beginPath();
@@ -1767,6 +1545,7 @@ function hud(dt){
   const live=feed.filter(f=>nowS-f.t<5);
   $('feedEl').innerHTML=live.map(f=>'<div class="fe"><b>'+f.a+'</b> ⚔ <i>'+f.b+'</i></div>').join('');
   if(mode!=='clear'){
+   const teams=assignTeams();
    const mine=[{n:'ТЫ',dead:P.dead}],theirs=[];
    for(const k in peers){const p=peers[k];(p.team===myTeam?mine:theirs).push({n:p.n,dead:!p.alive})}
    for(const x of bots)(x.team===myTeam?mine:theirs).push({n:x.n,dead:x.dead});
@@ -1801,7 +1580,6 @@ function loop(now){requestAnimationFrame(loop);
  camera(dt);render();
  if(state==='play'||state==='pause'||state==='levelup')hud(dt)}
 
-/* ═══ ПРИЛОЖЕНИЕ / APK ═══ */
 const APP={name:'КОТОМАГИЯ — арена кота-волшебника',short:'Котомагия',
  desc:'Дуэли 1×1, командная арена 2×2 и зачистка робопылесосов. 10 бойцов, прокачка, онлайн и офлайн.',
  bg:'#070b12',theme:'#ffc857'};
@@ -1892,38 +1670,6 @@ self.addEventListener('fetch',e=>{
     try{const net=await fetch(req);if(net&&net.status===200)c.put(req,net.clone());return net}
     catch(err){return hit||Response.error()}})());
 });`;
-const README=`КОТОМАГИЯ — HTML + приложение + APK (сборка ${BUILD})
-=====================================================
-
-1) HTML: открой index.html двойным кликом. «БЫСТРЫЙ ВХОД» пускает в игру сразу.
-
-2) ПРИЛОЖЕНИЕ: github.com → репозиторий → Upload files → все файлы архива → Commit.
-   Settings → Pages → Deploy from a branch → main → / (root) → Save.
-   Ссылка https://НИК.github.io/РЕПО/ → Chrome на телефоне → «Установить».
-
-3) APK: pwabuilder.com → вставь ссылку → Package For Stores → Android → Generate.
-
-ВАЖНО ЕСЛИ ТЕЛЕФОН ПОКАЗЫВАЕТ СТАРОЕ
-   В лобби игры нажми «СБРОСИТЬ КЭШ И ОБНОВИТЬ».
-   Блок связи показывает: ИНТЕРНЕТ / СЕРВЕР / БОИ ОНЛАЙН / БИБЛИОТЕКА / СБОРКА.
-   Номер сборки на телефоне и на ПК должен совпадать.
-
-СЕТЬ
-   Аккаунты ходят в Supabase напрямую через fetch — без CDN и библиотек.
-   Библиотека нужна только для онлайн-боёв; не загрузилась — бой идёт с ботами.
-   Если «СЕРВЕР: НЕТ ОТВЕТА» только на телефоне — оператор режет supabase.co,
-   переключись на Wi-Fi. Если «БОИ ОНЛАЙН: НЕДОСТУПНЫ» — режется WebSocket.
-
-   SQL для Supabase (один раз):
-     create table if not exists accounts (
-       name text primary key, pw text not null,
-       xp int default 0, level int default 1,
-       fighters jsonb default '{}', updated_at timestamptz default now()
-     );
-     alter table accounts disable row level security;
-     grant usage on schema public to anon, authenticated;
-     grant all on public.accounts to anon, authenticated;
-`;
 const CRC_TABLE=(()=>{const t=new Uint32Array(256);
  for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[i]=c>>>0}return t})();
 function crc32(bytes){let c=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&0xFF]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
@@ -1964,8 +1710,7 @@ async function makePackage(){
    {name:'sw.js',data:encText(SW_SOURCE)},
    {name:'icon-192.png',data:i192},
    {name:'icon-512.png',data:i512},
-   {name:'icon-maskable-512.png',data:i512m},
-   {name:'README.txt',data:encText(README)}
+   {name:'icon-maskable-512.png',data:i512m}
   ]),'kotomagia-app.zip');
   SFX.unlock();toast('📦 ПАКЕТ ГОТОВ · ЗАГРУЗИ НА GITHUB PAGES');
   $('appMsg').textContent='Архив скачан. GitHub → Upload files → Settings → Pages. Ссылку с Pages вставь на pwabuilder.com — получишь .apk.';
@@ -1987,10 +1732,10 @@ async function toggleFullscreen(){
    if(exit)await exit.call(document);
    if(screen.orientation&&screen.orientation.unlock){try{screen.orientation.unlock()}catch(e){}}
   }
- }catch(e){$('appMsg').textContent='Полный экран недоступен в этом браузере — в установленном приложении его нет по умолчанию.'}
+ }catch(e){$('appMsg').textContent='Полный экран недоступен в этом браузере.'}
  setTimeout(()=>{resize();appUI()},120);
 }
-$('fsBtn').onclick=toggleFullscreen;$('fsBtn2').onclick=toggleFullscreen;$('fsBtn3').onclick=toggleFullscreen;
+$('fsBtn').onclick=toggleFullscreen;$('fsBtn3').onclick=toggleFullscreen;
 document.addEventListener('fullscreenchange',()=>{setTimeout(resize,80);appUI()});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;appUI()});
 addEventListener('appinstalled',()=>{appInstalled=true;installEvt=null;appUI();SFX.unlock();toast('📲 ПРИЛОЖЕНИЕ УСТАНОВЛЕНО')});
@@ -2006,20 +1751,16 @@ async function doInstall(){
  $('appMsg').textContent='Меню браузера ⋮ → «Установить приложение» / «Добавить на главный экран».';
  toast('МЕНЮ ⋮ → УСТАНОВИТЬ ПРИЛОЖЕНИЕ');
 }
-$('installBtn').onclick=doInstall;$('installBtn2').onclick=doInstall;
+$('installBtn').onclick=doInstall;
 function appUI(){
  const standalone=isStandalone()||appInstalled;
  chip($('stMode'),standalone?'ok':'',standalone?'РЕЖИМ: ПРИЛОЖЕНИЕ':'РЕЖИМ: БРАУЗЕР');
  chip($('stHttps'),isSecure()?'ok':'',isSecure()?'HTTPS ЕСТЬ':'НУЖЕН HTTPS');
- chip($('stManifest'),manifestState==='есть'?'ok':manifestState==='встроен'?'warn':'','МАНИФЕСТ: '+(manifestState==='есть'?'ФАЙЛ':manifestState==='встроен'?'ВСТРОЕН':'НЕТ'));
  chip($('stSw'),swState==='включён'?'ok':'','ОФЛАЙН-КЭШ: '+(swState==='включён'?'ВКЛ':'ВЫКЛ'));
- chip($('stInstall'),standalone||installEvt?'ok':'',standalone?'УСТАНОВЛЕНО':installEvt?'ГОТОВ К УСТАНОВКЕ':isFile()?'НУЖНА ССЫЛКА':'ЧЕРЕЗ МЕНЮ ⋮');
  $('installBtn').textContent=standalone?'✅ ЗАПУЩЕНО КАК ПРИЛОЖЕНИЕ':'📲 УСТАНОВИТЬ';
  $('installBtn').disabled=standalone;
- $('installBtn2').textContent=standalone?'✅ ПРИЛОЖЕНИЕ':'📲 УСТАНОВИТЬ';
- $('installBtn2').disabled=standalone;
  const fsOn=!!(document.fullscreenElement||document.webkitFullscreenElement);
- $('fsBtn').textContent=fsOn?'⤢':'⛶';$('fsBtn').classList.toggle('hot',!fsOn);
+ $('fsBtn').textContent=fsOn?'⤢':'⛶';
  $('fsBtn3').textContent=fsOn?'⤢ ВЫЙТИ ИЗ ПОЛНОГО ЭКРАНА':'⛶ ВЕСЬ ЭКРАН';
 }
 async function setupApp(){
@@ -2044,7 +1785,6 @@ async function setupApp(){
  appUI();
 }
 
-/* ═══ СТАРТ: игра сразу, сеть фоном ═══ */
 (()=>{
  resize();spawnDemo();netUI();authStatus();diagUI();appUI();
  const saved=localStorage.getItem(LSC),accs=loadAcc();

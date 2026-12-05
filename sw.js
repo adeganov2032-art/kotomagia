@@ -1,5 +1,5 @@
-/* КОТОМАГИЯ · офлайн-кэш, сборка 2026-12-05-direct */
-const V='kotomagia-2026-12-05-direct';
+/* КОТОМАГИЯ · офлайн-кэш, сборка 2026-12-05-pvp-fix */
+const V='kotomagia-2026-12-05-pvp-fix';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();
   e.waitUntil(caches.open(V).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))))});
