@@ -1,37 +1,28 @@
 {
   "name": "КОТОМАГИЯ — арена кота-волшебника",
   "short_name": "Котомагия",
-  "description": "Дуэли 1×1, командная арена 2×2 и зачистка робопылесосов. 10 бойцов, прокачка, онлайн и офлайн.",
   "lang": "ru",
   "dir": "ltr",
   "start_url": "./index.html",
   "scope": "./",
   "id": "kotomagia-arena",
   "display": "fullscreen",
-  "display_override": [
-    "fullscreen",
-    "standalone",
-    "minimal-ui"
-  ],
   "orientation": "landscape",
   "background_color": "#070b12",
   "theme_color": "#ffc857",
   "categories": [
-    "games",
-    "entertainment"
+    "games"
   ],
   "icons": [
     {
       "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
       "src": "icon-maskable-512.png",
