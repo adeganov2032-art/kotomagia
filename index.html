@@ -10,6 +10,7 @@
 html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:#070b12;color:#dfe9f5;font-family:Rubik,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
 canvas{display:block}.display{font-family:'Russo One',Impact,sans-serif}
 #stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden}
+#fsFloat{position:fixed;right:10px;bottom:10px;z-index:998;width:46px;height:46px;border-radius:12px;border:2px solid #7fa8cc;background:linear-gradient(180deg,#43607f,#22374d);color:#dbeeff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 8px 20px -8px #000}
 .ov::-webkit-scrollbar{width:9px}.ov::-webkit-scrollbar-track{background:#0a111c}
 .ov::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ffc857,#ff5da2);border-radius:9px;border:2px solid #0a111c}
 #netBar{position:absolute;top:0;left:0;right:0;z-index:900;height:23px;line-height:23px;background:linear-gradient(90deg,#c72740,#ff4d5e,#ff8fa0);color:#fff;text-align:center;font-family:'Russo One';font-size:11px;letter-spacing:3px;transform:translateY(-100%);transition:.3s}
@@ -219,7 +220,7 @@ body.offline #feedEl{top:142px}
     <button id="guestBtn" class="btn cy sm display" style="width:100%">⚡ БЫСТРЫЙ ВХОД · ИГРАТЬ СРАЗУ</button>
     <div class="srv"><div class="dot try" id="srvDot"></div><span id="srvStatus">Запускаю…</span></div>
   </div>
-  <div class="hint" style="max-width:440px">Цельная сборка: команды по ID, чужие кристаллы, кнопки APK в лобби.</div>
+  <div class="hint" style="max-width:440px">Цельная сборка: команды по ID, чужие кристаллы, кнопки APK и полный экран во всех меню.</div>
 </div></div>
 <div id="lobbyEl" class="ov hidden">
   <div id="lobbyHead"><div class="accBar">
@@ -308,11 +309,12 @@ body.offline #feedEl{top:142px}
   <div class="row"><button id="againBtn" class="btn display">ЕЩЁ РАЗ</button><button id="overLobbyBtn" class="btn alt display">В ЛОББИ</button></div>
 </div></div></div>
 </div>
+<button id="fsFloat" title="На весь экран">⛶</button>
 <script>
 (()=>{'use strict';
 const log=(...a)=>console.log('🐾 КОТОМАГИЯ:',...a);
 const SOURCE_HTML='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-const BUILD='2026-12-07-full';
+const BUILD='2026-12-07-fs';
 const SB_URL='https://eholoqcvdtzqifgkmzyk.supabase.co';
 const SB_KEY='sb_publishable_5dVvdIKy5I6bzm4AYaSr-w_ocjPxv32';
 const TAU=Math.PI*2,$=i=>document.getElementById(i);
@@ -913,7 +915,7 @@ function upEnemies(dt){const slow=1-Math.min(.55,.12*S.frost);
 function update(dt){time+=dt;
  if(P.dead&&mode!=='clear'){respawnT-=dt;if(respawnT<=0)respawn()}
  let dx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
- let dy=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.KeyW?0:0)-(keys.KeyW||keys.ArrowUp?1:0);
+ let dy=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);
  if(sm.on&&Math.hypot(sm.dx,sm.dy)>8){dx+=sm.dx/46;dy+=sm.dy/46}
  const mv=!!(dx||dy)&&!P.dead;if(mv){const l=Math.hypot(dx,dy);dx/=l;dy/=l;P.walk+=dt*10}
  P.mv=mv;
@@ -959,6 +961,7 @@ function setState(s){state=s;document.body.dataset.state=s;
  $('overEl').classList.toggle('hidden',s!=='over');
  $('hud').style.opacity=(s==='auth'||s==='lobby'||s==='queue')?0:1;
  $('teamBar').style.display=(mode!=='clear'&&(s==='play'||s==='pause'||s==='levelup'))?'flex':'none';
+ $('fsFloat').style.display=(s==='play')?'none':'block';
  if((s==='auth'||s==='lobby'||s==='queue')&&!enemies.length)spawnDemo();
  if(s==='lobby')$('lobbyEl').scrollTop=0;
  if(s==='pause')$('pauseInfo').textContent='⏱ '+fmt(time)+' · УР '+level+' · 🔩 '+kills}
@@ -1247,6 +1250,27 @@ function loop(now){requestAnimationFrame(loop);
     else if(waited>Q_LIMIT)queueToBots('СОПЕРНИК НЕ НАШЁЛСЯ · БОЙ С БОТОМ')}}}
  camera(dt);render();
  if(state==='play'||state==='pause'||state==='levelup')hud(dt)}
+/* ═══ ПОЛНЫЙ ЭКРАН ═══ */
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+function fsGlyph(){const on=!!fsEl();
+ $('fsFloat').textContent=on?'⤢':'⛶';
+ $('fsBtn').textContent=on?'⤢':'⛶'}
+async function toggleFullscreen(){audio();SFX.ui();
+ try{
+  if(fsEl()){const x=document.exitFullscreen||document.webkitExitFullscreen;if(x)await x.call(document)}
+  else{
+   const el=document.documentElement;
+   const r=el.requestFullscreen||el.webkitRequestFullscreen||el.mozRequestFullScreen||el.msRequestFullscreen;
+   if(!r){toast('БРАУЗЕР НЕ ДАЁТ ПОЛНЫЙ ЭКРАН · НА IPHONE УСТАНОВИ ПРИЛОЖЕНИЕ');return}
+   await r.call(el,{navigationUI:'hide'});
+  }
+  if(screen.orientation&&screen.orientation.lock){try{await screen.orientation.lock('landscape')}catch(e){}}
+ }catch(e){toast('ПОЛНЫЙ ЭКРАН НЕДОСТУПЕН В ЭТОМ БРАУЗЕРЕ')}
+ fsGlyph();setTimeout(resize,120)}
+$('fsBtn').onclick=toggleFullscreen;
+$('fsFloat').onclick=toggleFullscreen;
+document.addEventListener('fullscreenchange',()=>{fsGlyph();setTimeout(resize,80)});
+document.addEventListener('webkitfullscreenchange',()=>{fsGlyph();setTimeout(resize,80)});
 /* ═══ ПРИЛОЖЕНИЕ: ZIP, ИКОНКИ, МАНИФЕСТ, SW, УСТАНОВКА ═══ */
 const APP={name:'КОТОМАГИЯ — арена кота-волшебника',short:'Котомагия',bg:'#070b12',theme:'#ffc857'};
 let installEvt=null,swState='нет',manifestState='нет',appInstalled=false;
@@ -1346,19 +1370,7 @@ async function setupApp(){
    const probe=await fetch('sw.js',{cache:'no-store',signal:ctl.signal});clearTimeout(t);
    if(probe.ok){await navigator.serviceWorker.register('sw.js',{scope:'./'});swState='включён'}}catch(e){swState='нет'}}
 }
-async function toggleFullscreen(){audio();SFX.ui();
- try{if(!document.fullscreenElement&&!document.webkitFullscreenElement){
-   const el=document.documentElement;const req=el.requestFullscreen||el.webkitRequestFullscreen;
-   if(req)await req.call(el,{navigationUI:'hide'});
-   if(screen.orientation&&screen.orientation.lock){try{await screen.orientation.lock('landscape')}catch(e){}}
-  }else{const exit=document.exitFullscreen||document.webkitExitFullscreen;
-   if(exit)await exit.call(document);
-   if(screen.orientation&&screen.orientation.unlock){try{screen.orientation.unlock()}catch(e){}}}
- }catch(e){}
- setTimeout(resize,120)}
-$('fsBtn').onclick=toggleFullscreen;
-document.addEventListener('fullscreenchange',()=>setTimeout(resize,80));
-(()=>{resize();spawnDemo();netUI();authStatus();diagUI();
+(()=>{resize();spawnDemo();netUI();authStatus();diagUI();fsGlyph();
  const saved=localStorage.getItem(LSC),accs=loadAcc();
  if(saved&&accs[saved]){account={name:saved,pw:accs[saved].pw,xp:accs[saved].xp||0,level:accs[saved].level||1,f:accs[saved].f||{}};enterLobby()}
  else setState('auth');
