@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
+<html lang="ru"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#ffc857">
-<title>КОТОМАГИЯ — дуэли и арена 2×2</title>
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<title>КОТОМАГИЯ — дуэли, арена 2×2, магазин</title>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:#070b12;color:#dfe9f5;font-family:Rubik,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
@@ -77,6 +76,7 @@ body.offline #feedEl{top:142px}
 .btn.alt{background:linear-gradient(180deg,#43607f,#22374d);color:#dbeeff;border-color:#7fa8cc}
 .btn.mag{background:linear-gradient(180deg,#ff8fc4,#ff5da2);color:#2b0716;border-color:#ffc2de}
 .btn.cy{background:linear-gradient(180deg,#8ff0ff,#2aa9d8);color:#04222c;border-color:#c9f6ff}
+.btn.gr{background:linear-gradient(180deg,#a8ffc8,#28c46a);color:#04240f;border-color:#d6ffe6}
 .btn.sm{font-size:12px;padding:8px 14px;flex:none}
 .btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
 .msg{font-size:12px;min-height:15px;color:#ff8fa0}
@@ -87,17 +87,18 @@ body.offline #feedEl{top:142px}
 @keyframes bl{50%{opacity:.25}}
 .hint{font-size:10px;color:#67809a;line-height:1.5}
 #lobbyHead{position:sticky;top:0;z-index:6;width:100%;display:flex;justify-content:center;padding:8px 12px;background:linear-gradient(180deg,rgba(6,10,17,.98) 62%,rgba(6,10,17,.82));border-bottom:1px solid rgba(120,190,255,.16)}
-#lobbyEl .in{margin:0 auto;padding-top:14px}
-.accBar{display:flex;gap:13px;align-items:center;flex-wrap:wrap;justify-content:center;background:linear-gradient(100deg,rgba(12,22,34,.92),rgba(26,15,34,.92));border:1px solid rgba(255,200,87,.26);border-radius:12px;padding:7px 13px;max-width:960px;width:100%}
+#lobbyEl .in,#shopEl .in{margin:0 auto;padding-top:14px}
+.accBar{display:flex;gap:13px;align-items:center;flex-wrap:wrap;justify-content:center;background:linear-gradient(100deg,rgba(12,22,34,.92),rgba(26,15,34,.92));border:1px solid rgba(255,200,87,.26);border-radius:12px;padding:7px 13px;max-width:980px;width:100%}
 .accBar .who{font-family:'Russo One';color:#ffd76a;font-size:15px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .accBar .lv{font-size:10px;color:#8fb4d4;text-align:left}
-.accBar .xpMini{width:126px}.accBar .xpMini .bar{height:9px;transform:none;border-color:#1f4d55}
+.accBar .xpMini{width:120px}.accBar .xpMini .bar{height:9px;transform:none;border-color:#1f4d55}
 .accBar .xpMini i{background:linear-gradient(90deg,#57ffd0,#4de3ff)}
 .accBar .xpCap{font-size:9px;color:#7e93a8;text-align:left}
+#gearBank{font-family:'Russo One';font-size:14px;color:#e8c476;background:#13202f;border:1px solid #5c4a1f;border-radius:99px;padding:5px 12px;white-space:nowrap}
 .accBar .nextWrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;border-left:1px solid rgba(255,200,87,.2);padding-left:12px}
 .accBar .ul{font-size:9px;letter-spacing:2px;color:#e8c476;font-family:'Russo One'}
 #unlockName{font-family:'Russo One';font-size:12px;color:#ffd76a}
-.accBar .ub{width:112px}.accBar .ub .bar{height:8px;transform:none;border-color:#5c4a1f}
+.accBar .ub{width:110px}.accBar .ub .bar{height:8px;transform:none;border-color:#5c4a1f}
 #unlockFill{background:linear-gradient(90deg,#ffc857,#ff5da2)}
 #unlockLeft{font-size:10px;color:#a9bfd4}
 #linkBox{width:min(940px,96vw);background:linear-gradient(120deg,rgba(10,26,30,.94),rgba(20,12,30,.94));border:1px solid rgba(87,255,208,.3);border-radius:14px;padding:11px 13px;display:flex;flex-direction:column;gap:8px}
@@ -139,9 +140,24 @@ body.offline #feedEl{top:142px}
 .fcl{font-size:9px;color:var(--acc);margin:2px 0;letter-spacing:1px}
 .fd{font-size:9px;color:#a9bfd4;font-style:italic;min-height:24px;line-height:1.35}
 .fs{font-size:9px;color:#7e93a8}
-#lockMsg{font-size:11px;color:#ffc857;min-height:14px}
 #appBox{width:min(940px,96vw);background:rgba(12,22,34,.85);border:1px solid rgba(77,227,255,.24);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
 #appMsg{font-size:11px;color:#8fb4d4;line-height:1.5;text-align:center}
+/* МАГАЗИН */
+#shopHead{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+#shopGear{font-family:'Russo One';font-size:18px;color:#e8c476;background:linear-gradient(100deg,#2a1a06,#1a0f22);border:2px solid #ffc857;border-radius:12px;padding:8px 16px}
+.shopSec{width:min(960px,96vw);text-align:left}
+.shopSec h3{font-family:'Russo One';font-size:13px;letter-spacing:3px;color:#8ff0ff;margin:4px 0 8px}
+.shopGrid{display:flex;gap:10px;flex-wrap:wrap}
+.si{width:172px;background:linear-gradient(180deg,#16253a,#0c1521);border:2px solid #2b4258;border-top:5px solid var(--acc);border-radius:12px;padding:10px 9px;display:flex;flex-direction:column;gap:6px;align-items:center;position:relative}
+.si.owned{border-color:rgba(142,255,192,.5)}
+.si.equipped{box-shadow:0 0 0 2px #8effc0,0 0 24px -6px #8effc0}
+.si .sn{font-family:'Russo One';font-size:12px;text-align:center}
+.si .sd{font-size:10px;color:#a9bfd4;text-align:center;min-height:26px;line-height:1.35}
+.si .pips{display:flex;gap:4px}
+.si .pips i{width:10px;height:10px;border-radius:3px;background:#1b2b3d;border:1px solid #33506e}
+.si .pips i.on{background:linear-gradient(180deg,#ffd97a,#ff9f4a);border-color:#ffedb8}
+.si .btn{width:100%;flex:none;font-size:11px;padding:7px 8px;letter-spacing:1px}
+.si .ownTag{font-family:'Russo One';font-size:10px;color:#8effc0;letter-spacing:1px}
 #queueEl{background:radial-gradient(ellipse at 50% 40%,rgba(26,15,34,.9),rgba(4,7,12,.96))}
 .qRing{width:100px;height:100px;border-radius:50%;position:relative;flex:0 0 auto;background:conic-gradient(from 0deg,#4de3ff,#6a46e0,#ff5da2,#ffc857,#4de3ff);animation:spin 1.5s linear infinite}
 .qRing::after{content:'⚔';position:absolute;inset:9px;border-radius:50%;background:#0a111c;display:flex;align-items:center;justify-content:center;font-size:32px;color:#ffd76a;animation:spin 1.5s linear infinite reverse}
@@ -172,7 +188,7 @@ body.offline #feedEl{top:142px}
 .stats span{font-size:9px;letter-spacing:2px;color:#8a7488;text-transform:uppercase}
 #overBreak{font-size:11px;color:#8fb4d4;margin-bottom:16px}
 #overBreak b{color:#e8c476;font-weight:500}
-@media(max-width:700px){.accBar .nextWrap{border-left:none;padding-left:0;border-top:1px solid rgba(255,200,87,.16);padding-top:6px;width:100%}}
+@media(max-width:700px){.accBar .nextWrap{border-left:none;padding-left:0;border-top:1px solid rgba(255,200,87,.16);padding-top:6px;width:100%}.si{width:46vw;min-width:150px}}
 @media(max-width:640px){.mode{width:44vw;min-width:140px}.fc{width:30vw;min-width:104px}.card{width:148px}.panel{padding:20px 18px}.authBox{padding:18px}#hud{padding:10px 10px}}
 </style>
 </head>
@@ -221,12 +237,14 @@ body.offline #feedEl{top:142px}
     <button id="guestBtn" class="btn cy sm display" style="width:100%">⚡ БЫСТРЫЙ ВХОД · ИГРАТЬ СРАЗУ</button>
     <div class="srv"><div class="dot try" id="srvDot"></div><span id="srvStatus">Запускаю…</span></div>
   </div>
-  <div class="hint" style="max-width:440px">Цельная сборка: команды по ID, чужие кристаллы, кнопки APK и полный экран во всех меню.</div>
+  <div class="hint" style="max-width:440px">Цельная сборка: магазин за шестерёнки, скины, команды по ID, чужие кристаллы, кнопки APK и полный экран.</div>
 </div></div>
 <div id="lobbyEl" class="ov hidden">
   <div id="lobbyHead"><div class="accBar">
     <div><div class="who display" id="accName">—</div><div class="lv" id="accLv">Уровень 1</div></div>
     <div><div class="xpMini"><div class="bar"><i id="accXpFill"></i></div></div><div class="xpCap" id="accXpCap">0 / 30</div></div>
+    <span id="gearBank">⚙ 0</span>
+    <button id="shopBtn" class="btn gr sm display">🛒 МАГАЗИН</button>
     <div class="nextWrap"><span class="ul">ДАЛЬШЕ</span><span id="unlockName">—</span><div class="ub"><div class="bar"><i id="unlockFill"></i></div></div><span id="unlockLeft">—</span></div>
     <button id="logoutBtn" class="btn alt sm display">ВЫЙТИ</button>
   </div></div>
@@ -279,6 +297,16 @@ body.offline #feedEl{top:142px}
     </div>
   </div>
 </div>
+<div id="shopEl" class="ov hidden"><div class="in">
+  <div id="shopHead">
+    <div class="pre display">МАСТЕРСКАЯ КОТА</div>
+    <div id="shopGear">⚙ 0</div>
+    <button id="shopBack" class="btn alt sm display">← В ЛОББИ</button>
+  </div>
+  <div class="hint">Шестерёнки собираются в бою и остаются на аккаунте навсегда. Скины видят все соперники.</div>
+  <div class="shopSec"><h3>🎨 СКИНЫ КОТА</h3><div class="shopGrid" id="skinGrid"></div></div>
+  <div class="shopSec"><h3>🔧 ПОСТОЯННЫЕ УЛУЧШЕНИЯ</h3><div class="shopGrid" id="perkGrid"></div></div>
+</div></div>
 <div id="queueEl" class="ov hidden"><div class="in">
   <div class="qRing" id="qRing"></div>
   <div id="qTitle">ПОИСК СОПЕРНИКА</div>
@@ -315,7 +343,7 @@ body.offline #feedEl{top:142px}
 (()=>{'use strict';
 const log=(...a)=>console.log('🐾 КОТОМАГИЯ:',...a);
 const SOURCE_HTML='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-const BUILD='2026-12-07-fs';
+const BUILD='2026-12-07-shop';
 const SB_URL='https://eholoqcvdtzqifgkmzyk.supabase.co';
 const SB_KEY='sb_publishable_5dVvdIKy5I6bzm4AYaSr-w_ocjPxv32';
 const TAU=Math.PI*2,$=i=>document.getElementById(i);
@@ -344,6 +372,31 @@ const FIGHTERS=[
  {id:'tank',n:'Танк',cls:'Здоровье',c:'#c08a4a',hp:180,dmg:10,spd:0.78,cd:.70,ab:'shots',req:720,d:'Толстый, 2 снаряда'},
  {id:'skala',n:'Скала',cls:'Здоровье',c:'#8fa3b8',hp:210,dmg:9,spd:0.72,cd:.75,ab:'orbit',req:900,d:'Крепость со щитом'}];
 const fighterById=id=>FIGHTERS.find(f=>f.id===id)||FIGHTERS[0];
+/* ═══ МАГАЗИН: СКИНЫ И ПЕРКИ ═══ */
+const SKINS=[
+ {id:'neon',n:'Неоновый кот',c:'#4de3ff',price:40,d:'Холодное голубое свечение'},
+ {id:'fire',n:'Огненный кот',c:'#ff6a2a',price:60,d:'Пламенный окрас шерсти'},
+ {id:'ghost',n:'Призрачный кот',c:'#e8f1ff',price:90,d:'Бледный, как лунный свет'},
+ {id:'gold',n:'Золотой кот',c:'#ffd76a',price:150,d:'Блестит, как шестерёнки'}];
+const PERKS=[
+ {id:'mag',i:'🧲',n:'Магнит+',d:'+20% радиус сбора кристаллов за уровень',max:3,cost:[30,60,100],c:'#57ffd0'},
+ {id:'hp',i:'❤️',n:'Аптечка+',d:'+15 макс. HP в начале каждого боя',max:4,cost:[25,50,85,120],c:'#ff6b7a'},
+ {id:'xpm',i:'📈',n:'Обучение+',d:'+10% опыта за бой за уровень',max:3,cost:[50,110,180],c:'#4de3ff'},
+ {id:'grd',i:'⚙️',n:'Жадность+',d:'+15% шанс двойной шестерёнки за уровень',max:3,cost:[40,90,150],c:'#ffc857'}];
+function shopData(){if(!account)return{g:0,skins:[],skin:'',perks:{}};
+ const f=account.f||(account.f={});
+ if(!f._shop||typeof f._shop!=='object')f._shop={g:0,skins:[],skin:'',perks:{}};
+ if(!Array.isArray(f._shop.skins))f._shop.skins=[];
+ if(!f._shop.perks||typeof f._shop.perks!=='object')f._shop.perks={};
+ return f._shop}
+const perkLvl=id=>shopData().perks[id]||0;
+function addGears(n){if(!account||n<=0)return;shopData().g=(shopData().g||0)+n;queueSync();
+ if(state==='lobby'||state==='shop')paintGearBank()}
+function paintGearBank(){const g=shopData().g||0;
+ $('gearBank').textContent='⚙ '+g;
+ $('shopGear').textContent='⚙ '+g}
+function skinColor(){const s=SKINS.find(x=>x.id===shopData().skin);return s?s.c:sel.c}
+/* ═══ АККАУНТЫ ═══ */
 const LSA='cm_acc',LSC='cm_cur',LSP='cm_pending';
 const loadAcc=()=>{try{return JSON.parse(localStorage.getItem(LSA)||'{}')}catch(e){return{}}};
 const saveAcc=a=>{try{localStorage.setItem(LSA,JSON.stringify(a))}catch(e){}};
@@ -479,7 +532,7 @@ function assignTeams(){
 }
 function retTeam(){const t=assignTeams()[SID];
  if(t&&t!==myTeam){myTeam=t;
-  if(chan&&roomState==='ok'){try{chan.track({sid:SID,name:account.name,team:myTeam,color:sel.c})}catch(e){}}
+  if(chan&&roomState==='ok'){try{chan.track({sid:SID,name:account.name,team:myTeam,color:skinColor()})}catch(e){}}
   log('TEAM FIX →',myTeam)}}
 function rosterList(){
  const teams=assignTeams();const out=[];
@@ -501,7 +554,7 @@ function joinRoom(room,m){
   log('CHAN',st);
   if(st==='SUBSCRIBED'){clearTimeout(guard);roomState='ok';diagUI();
    myTeam=assignTeams()[SID]||'blue';
-   chan.track({sid:SID,name:account.name,team:myTeam,color:sel.c});
+   chan.track({sid:SID,name:account.name,team:myTeam,color:skinColor()});
    roster=chan.presenceState();retTeam();syncBots();
    banner(m==='duel'?'ДУЭЛЬ · ДО 5 ФРАГОВ':(myTeam==='blue'?'ТЫ В СИНЕЙ КОМАНДЕ':'ТЫ В КРАСНОЙ КОМАНДЕ'));
    log('JOINED as',myTeam)}
@@ -527,7 +580,7 @@ function onMsg(m){
  else if(m.t==='bye'){delete peers[m.id]}
 }
 function killMe(killer){if(P.dead)return;P.dead=true;
- sparks(P.x,P.y,30,sel.c,300);gearFx(P.x,P.y,6);SFX.boom();vib(150);dropGems(P.x,P.y,6,SID);
+ sparks(P.x,P.y,30,skinColor(),300);gearFx(P.x,P.y,6);SFX.boom();vib(150);dropGems(P.x,P.y,6,SID);
  send({t:'kill',v:SID,vn:account.name,vt:myTeam,f:killer});
  pushFeed(killer,account.name);score[opposite(myTeam)]++;startRespawn();checkWin()}
 function startRespawn(){P.dead=true;respawnT=3}
@@ -649,19 +702,21 @@ const SFX={shoot(){tone({w:'triangle',f:R(880,980),f2:210,d:.08,v:.05})},
  zap(){nz({f:3200,f2:300,d:.22,v:.12,ft:'highpass'})},
  found(){[784,1047,1319].forEach((f,i)=>tone({w:'triangle',f,d:.16,v:.12,at:i*.07}))},
  unlock(){[523,659,784,1047,1319].forEach((f,i)=>tone({w:'square',f,d:.2,v:.11,at:i*.1}))},
+ coin(){tone({w:'square',f:1047,d:.07,v:.09});tone({w:'square',f:1568,d:.12,v:.09,at:.06})},
  deny(){tone({w:'square',f:220,f2:110,d:.16,v:.12})},
  ui(){tone({w:'square',f:660,f2:880,d:.06,v:.08})}};
 $('muteBtn').onclick=()=>{audio();muted=!muted;if(MG)MG.gain.value=muted?0:.45;$('muteBtn').textContent=muted?'🔇':'🔊'};
 const keys={};
 const PV=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyP','KeyM'];
 addEventListener('keydown',e=>{
- if(PV.includes(e.code)&&state!=='auth'&&state!=='lobby')e.preventDefault();
+ if(PV.includes(e.code)&&state!=='auth'&&state!=='lobby'&&state!=='shop')e.preventDefault();
  keys[e.code]=true;if(e.repeat)return;
  if(e.code==='KeyM')$('muteBtn').click();
  if(e.code==='KeyF'&&state!=='auth')toggleFullscreen();
  if(state==='play'&&(e.code==='KeyP'||e.code==='Escape'))setState('pause');
  else if(state==='pause'&&(e.code==='KeyP'||e.code==='Escape'))setState('play');
  if(state==='queue'&&e.code==='Escape')$('qCancel').click();
+ if(state==='shop'&&e.code==='Escape')enterLobby();
  if(state==='levelup'&&/^Digit[1-3]$/.test(e.code)){const c=cardEls[+e.code.slice(5)-1];if(c)c.click()}});
 addEventListener('keyup',e=>{keys[e.code]=false});
 const mouse={x:0,y:0,on:false};
@@ -689,7 +744,8 @@ const S={};
 const xpNeed=l=>Math.floor(9+(l-1)*6+Math.pow(l-1,1.75)*1.15);
 function resetStats(f){Object.assign(S,{shots:1,cd:f.cd,dmg:f.dmg,spd:f.spd,mag:95,regen:0,pierce:0,orbit:0,lgt:0,fish:0,nova:0,frost:0,crit:0,heal:0});
  if(f.ab==='shots')S.shots=2;if(f.ab==='orbit')S.orbit=1;if(f.ab==='lgt')S.lgt=1;if(f.ab==='nova')S.nova=1;
- if(f.ab==='crit')S.crit=2;if(f.ab==='heal'){S.heal=1;S.regen=.8}if(f.ab==='frostheal'){S.heal=1;S.frost=1}}
+ if(f.ab==='crit')S.crit=2;if(f.ab==='heal'){S.heal=1;S.regen=.8}if(f.ab==='frostheal'){S.heal=1;S.frost=1}
+ S.mag*=1+.2*perkLvl('mag')}
 function heal(n){if(n<=0||P.dead)return;const b=P.hp;P.hp=Math.min(P.maxHp,P.hp+n);
  if(P.hp-b>.5){addText({x:P.x,y:P.y-28,txt:'+'+Math.round(P.hp-b),col:'#7dff9b',life:.8,vy:-36,s:14});SFX.heal()}}
 function banner(t){const b=$('bannerEl');b.textContent=t;b.classList.remove('show');void b.offsetWidth;b.classList.add('show')}
@@ -702,7 +758,8 @@ const diffXp=()=>diff==='easy'?.85:diff==='hard'?1.25:1;
 function rewardFor(){let base=0,frags=0,loot=0,label='';
  if(mode==='clear'){base=Math.floor(time/20);frags=Math.floor(kills/4);loot=Math.floor(gears/3);label='выживание'}
  else{const win=score[myTeam]>=WIN_FOR(mode);base=mode==='duel'?(win?12:5):(win?15:6);frags=kills*2;label=win?'победа':'участие'}
- return{base,frags,loot,total:Math.max(1,Math.round((base+frags+loot)*diffXp())),label}}
+ const total=Math.max(1,Math.round((base+frags+loot)*diffXp()*(1+.1*perkLvl('xpm'))));
+ return{base,frags,loot,total,label}}
 const UPG=[
  {id:'shots',i:'✨',n:'Веер чар',d:'+1 снаряд',max:4,c:'#4de3ff',f:()=>S.shots++},
  {id:'haste',i:'🐾',n:'Рефлекс',d:'Скорость атаки +22%',max:6,c:'#ffc857',f:()=>S.cd*=.78},
@@ -880,7 +937,11 @@ function upGears(dt){for(let i=gearArr.length-1;i>=0;i--){const g=gearArr[i];g.t
  g.x+=g.vx*dt;g.y+=g.vy*dt;const dr=Math.pow(.001,dt);g.vx*=dr;g.vy*=dr;
  const dd=d2(g.x,g.y,P.x,P.y);
  if(magnetT>0||dd<(S.mag*1.1)*(S.mag*1.1)){const d=Math.sqrt(dd)||1;g.x+=(P.x-g.x)/d*1300*dt;g.y+=(P.y-g.y)/d*1300*dt}
- if(dd<784&&!P.dead){gearArr.splice(i,1);gears++;sparks(g.x,g.y,3,'#ffd76a',80)}}}
+ if(dd<784&&!P.dead){gearArr.splice(i,1);
+  let gain=1;if(Math.random()<.15*perkLvl('grd'))gain=2;
+  gears+=gain;addGears(gain);
+  addText({x:g.x,y:g.y-14,txt:'⚙+'+gain,col:'#e8c476',life:.7,vy:-40,s:12});
+  sparks(g.x,g.y,3,'#ffd76a',80);SFX.coin()}}}
 function upPicks(dt){for(let i=pickups.length-1;i>=0;i--){const p=pickups[i];p.t+=dt;
  if(!P.dead&&d2(p.x,p.y,P.x,P.y)<(P.r+18)*(P.r+18)){pickups.splice(i,1);
   if(p.k==='heart')heal(30);
@@ -889,7 +950,7 @@ function upPicks(dt){for(let i=pickups.length-1;i>=0;i--){const p=pickups[i];p.t
    rings.push({x:P.x,y:P.y,r:20,vr:900,life:.45,max:.45,c:'#ffd76a',w:6});sparks(P.x,P.y,34,'#ffd76a',400);
    for(const e of enemies)if(!e.dead&&!e.demo)damage({kind:'vac',ref:e,x:e.x,y:e.y,r:e.r},e.boss?350:300,P.x,P.y);
    ebul.length=0}
-  else if(p.k==='chest'){gears+=3;goldFlash=.7;openLvl(true)}}}}
+  else if(p.k==='chest'){gears+=3;addGears(3);goldFlash=.7;openLvl(true)}}}}
 function upFx(dt){
  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.life-=dt;if(p.life<=0){parts.splice(i,1);continue}
   p.x+=p.vx*dt;p.y+=p.vy*dt;const dr=Math.pow(.1,p.dr*dt);p.vx*=dr;p.vy*=dr;p.vy+=p.g*dt;p.rot+=p.vr*dt}
@@ -931,7 +992,7 @@ function update(dt){time+=dt;
   upEnemies(dt);upGears(dt);upPicks(dt)}
  else{updateBots(dt);
   netT-=dt;if(netT<=0){netT=.2;
-   send({t:'s',id:SID,nm:account.name,x:Math.round(P.x),y:Math.round(P.y),hp:Math.round(P.hp),mh:P.maxHp,a:+P.aim.toFixed(2),c:sel.c,tm:myTeam,al:!P.dead})}
+   send({t:'s',id:SID,nm:account.name,x:Math.round(P.x),y:Math.round(P.y),hp:Math.round(P.hp),mh:P.maxHp,a:+P.aim.toFixed(2),c:skinColor(),tm:myTeam,al:!P.dead})}
   const now=performance.now();for(const k in peers)if(now-peers[k].last>5000)delete peers[k]}
  upOrbs(dt);upLgt(dt);upNova(dt);upFish(dt);upHeal(dt);upFrost();
  upBullets(dt);upEBul(dt);upGems(dt);upFx(dt);
@@ -939,7 +1000,7 @@ function update(dt){time+=dt;
  if(xp>=need)openLvl(false)}
 function respawn(){P.dead=false;P.hp=P.maxHp;P.inv=1.6;
  P.x=myTeam==='blue'?R(180,420):R(W.w-420,W.w-180);P.y=W.h/2+R(-150,150);
- cam.x=P.x;cam.y=P.y;sparks(P.x,P.y,16,sel.c,200)}
+ cam.x=P.x;cam.y=P.y;sparks(P.x,P.y,16,skinColor(),200)}
 function openLvl(free){if(state!=='play')return;setState('levelup');
  if(!free){level++;xp-=need;need=xpNeed(level)}
  $('lvlHead').textContent=free?'ТРОФЕЙНЫЙ СУНДУК!':'НОВЫЙ УРОВЕНЬ!';
@@ -953,18 +1014,66 @@ function openLvl(free){if(state!=='play')return;setState('levelup');
   c.innerHTML='<div class="kc">'+(i+1)+'</div><div class="ci">'+u.i+'</div><div class="cn display">'+u.n+'</div><div class="cd">'+u.d+'</div>';
   c.onclick=()=>{SFX.ui();u.f();upLv[u.id]=(upLv[u.id]||0)+1;setState('play');if(xp>=need)openLvl(false)};
   el.appendChild(c);cardEls.push(c)})}
+/* ═══ МАГАЗИН: ИНТЕРФЕЙС ═══ */
+function openShop(){setState('shop');renderShop()}
+function renderShop(){
+ paintGearBank();
+ const d=shopData(),bank=d.g||0;
+ const sg=$('skinGrid');sg.innerHTML='';
+ SKINS.forEach(sk=>{
+  const owned=d.skins.includes(sk.id),eq=d.skin===sk.id;
+  const c=document.createElement('div');
+  c.className='si'+(owned?' owned':'')+(eq?' equipped':'');c.style.setProperty('--acc',sk.c);
+  c.innerHTML='<div class="av" style="--acc:'+sk.c+'"></div><div class="sn">'+sk.n+'</div><div class="sd">'+sk.d+'</div>'+
+   (owned?(eq?'<div class="ownTag">✓ НАДЕТ</div>':'<button class="btn cy sm" data-eq="'+sk.id+'">НАДЕТЬ</button>')+
+     (eq?'<button class="btn alt sm" data-eq="">СНЯТЬ</button>':'')
+    :'<button class="btn sm" data-buy-skin="'+sk.id+'" '+(bank<sk.price?'disabled':'')+'>КУПИТЬ ⚙'+sk.price+'</button>');
+  sg.appendChild(c)});
+ const pg=$('perkGrid');pg.innerHTML='';
+ PERKS.forEach(pk=>{
+  const lv=perkLvl(pk.id),maxed=lv>=pk.max;
+  const cost=maxed?0:pk.cost[lv];
+  let pips='';for(let i=0;i<pk.max;i++)pips+='<i class="'+(i<lv?'on':'')+'"></i>';
+  const c=document.createElement('div');
+  c.className='si';c.style.setProperty('--acc',pk.c);
+  c.innerHTML='<div class="ci" style="--acc:'+pk.c+';width:42px;height:42px;font-size:20px;margin:0 auto 4px">'+pk.i+'</div>'+
+   '<div class="sn">'+pk.n+'</div><div class="pips">'+pips+'</div><div class="sd">'+pk.d+'</div>'+
+   (maxed?'<div class="ownTag">МАКСИМУМ</div>':'<button class="btn sm" data-buy-perk="'+pk.id+'" '+(bank<cost?'disabled':'')+'>УР '+(lv+1)+' · ⚙'+cost+'</button>');
+  pg.appendChild(c)});
+}
+$('skinGrid').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;audio();
+ const d=shopData();
+ if(b.dataset.eq!==undefined){d.skin=b.dataset.eq;queueSync();SFX.ui();renderShop();return}
+ const id=b.dataset.buySkin;const sk=SKINS.find(x=>x.id===id);if(!sk)return;
+ if((d.g||0)<sk.price){SFX.deny();toast('НЕ ХВАТАЕТ ШЕСТЕРЁНОК');return}
+ d.g-=sk.price;d.skins.push(sk.id);d.skin=sk.id;queueSync();
+ SFX.coin();toast('🎨 КУПЛЕН СКИН: '+sk.n.toUpperCase());renderShop()});
+$('perkGrid').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||!b.dataset.buyPerk)return;audio();
+ const pk=PERKS.find(x=>x.id===b.dataset.buyPerk);if(!pk)return;
+ const d=shopData(),lv=perkLvl(pk.id);
+ if(lv>=pk.max)return;
+ const cost=pk.cost[lv];
+ if((d.g||0)<cost){SFX.deny();toast('НЕ ХВАТАЕТ ШЕСТЕРЁНОК');return}
+ d.g-=cost;d.perks[pk.id]=lv+1;queueSync();
+ SFX.coin();toast('🔧 '+pk.n+' → УРОВЕНЬ '+(lv+1));renderShop()});
+$('shopBtn').onclick=()=>{audio();SFX.ui();openShop()};
+$('shopBack').onclick=()=>{SFX.ui();enterLobby()};
 function setState(s){state=s;document.body.dataset.state=s;
  $('authEl').classList.toggle('hidden',s!=='auth');
  $('lobbyEl').classList.toggle('hidden',s!=='lobby');
+ $('shopEl').classList.toggle('hidden',s!=='shop');
  $('queueEl').classList.toggle('hidden',s!=='queue');
  $('lvlEl').classList.toggle('hidden',s!=='levelup');
  $('pauseEl').classList.toggle('hidden',s!=='pause');
  $('overEl').classList.toggle('hidden',s!=='over');
- $('hud').style.opacity=(s==='auth'||s==='lobby'||s==='queue')?0:1;
+ $('hud').style.opacity=(s==='auth'||s==='lobby'||s==='queue'||s==='shop')?0:1;
  $('teamBar').style.display=(mode!=='clear'&&(s==='play'||s==='pause'||s==='levelup'))?'flex':'none';
  $('fsFloat').style.display=(s==='play')?'none':'block';
- if((s==='auth'||s==='lobby'||s==='queue')&&!enemies.length)spawnDemo();
+ if((s==='auth'||s==='lobby'||s==='queue'||s==='shop')&&!enemies.length)spawnDemo();
  if(s==='lobby')$('lobbyEl').scrollTop=0;
+ if(s==='shop')$('shopEl').scrollTop=0;
  if(s==='pause')$('pauseInfo').textContent='⏱ '+fmt(time)+' · УР '+level+' · 🔩 '+kills}
 function enterLobby(){if(!account)return;const i=accLv(account.xp);account.level=i.level;
  if(!unlocked(sel))sel=FIGHTERS.find(f=>unlocked(f))||FIGHTERS[0];
@@ -973,6 +1082,7 @@ function enterLobby(){if(!account)return;const i=accLv(account.xp);account.level
  $('accXpFill').style.width=(i.have/i.need*100)+'%';
  $('accXpCap').textContent=i.have+' / '+i.need+' до уровня '+(i.level+1);
  $('lockMsg').textContent='';
+ paintGearBank();
  updateUnlockBar();buildFighters();netUI();diagUI();setState('lobby')}
 function updateUnlockBar(){const f=nextLocked();
  if(!f){$('unlockName').textContent='ВСЕ ОТКРЫТЫ';$('unlockFill').style.width='100%';$('unlockLeft').textContent='10 из 10';return}
@@ -1008,6 +1118,7 @@ function startGame(m,room,random){
  audio();if(AC&&AC.state==='suspended')AC.resume();
  closeQueue();
  mode=m;lastRoom=room;lastRandom=!!random;resetStats(sel);upLv={};P.maxHp=sel.hp;
+ const hpl=perkLvl('hp');if(hpl)P.maxHp+=15*hpl;
  enemies=[];bullets=[];ebul=[];gems=[];gearArr=[];pickups=[];fish=[];novas=[];parts=[];rings=[];texts=[];bolts=[];bots=[];feed=[];
  time=0;kills=0;level=1;xp=0;need=xpNeed(1);spawnT=1.5;bossT=30;bossN=0;
  shake=0;redFlash=0;goldFlash=0;ghost=100;gears=0;magnetT=0;combo=0;comboT=0;
@@ -1021,7 +1132,7 @@ function startGame(m,room,random){
  $('bossBox').classList.add('off');setState('play')}
 function endMatch(){const win=score[myTeam]>=WIN_FOR(mode);
  finish(win?'🏆 ПОБЕДА!':'💀 ПОРАЖЕНИЕ','Счёт '+score.blue+' : '+score.red,rewardFor())}
-function gameOver(){P.dead=true;sparks(P.x,P.y,34,sel.c,300);gearFx(P.x,P.y,8);SFX.boom();vib(200);
+function gameOver(){P.dead=true;sparks(P.x,P.y,34,skinColor(),300);gearFx(P.x,P.y,8);SFX.boom();vib(200);
  finish('КОТ РАЗРЯЖЕН…','Робопылесосы празднуют. Но у кота девять жизней!',rewardFor())}
 function finish(title,sub,rw){if(matchOver)return;matchOver=true;
  const before=account?account.xp:0;
@@ -1033,6 +1144,7 @@ function finish(title,sub,rw){if(matchOver)return;matchOver=true;
   const bits=['<b>'+rw.base+'</b> '+rw.label];
   if(rw.frags)bits.push('<b>'+rw.frags+'</b> фраги');
   if(rw.loot)bits.push('<b>'+rw.loot+'</b> шестерёнки');
+  bits.push('<b>⚙ '+gears+'</b> в копилку');
   if(diff!=='normal')bits.push(diff==='hard'?'×1.25 жёсткая':'×0.85 лёгкая');
   $('overBreak').innerHTML='НАГРАДА: '+bits.join(' · ');
   setState('over');
@@ -1077,11 +1189,15 @@ function wand(x,y,a,c){const tx=x+Math.cos(a)*26,ty=y+Math.sin(a)*26;
  g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.35,c);g.addColorStop(1,'rgba(60,170,255,0)');
  ctx.fillStyle=g;ctx.beginPath();ctx.arc(tx,ty,10*pu,0,TAU);ctx.fill();ctx.restore()}
 function drawP(){const bob=P.mv?Math.sin(P.walk*2)*1.7:Math.sin(nowS*2.4)*.8;
+ const col=skinColor();
  ctx.save();ctx.translate(P.x,P.y);
  if(P.inv>0&&Math.sin(P.inv*42)>0)ctx.globalAlpha=.4;
+ if(shopData().skin){ctx.save();ctx.globalCompositeOperation='lighter';
+  const g=ctx.createRadialGradient(0,4,0,0,4,34);g.addColorStop(0,col+'55');g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,4,34,0,TAU);ctx.fill();ctx.restore()}
  if(mode!=='clear'){ctx.strokeStyle=myTeam==='blue'?'rgba(77,227,255,.6)':'rgba(255,93,122,.6)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,4,24,0,TAU);ctx.stroke()}
- catBody(sel.c,P.face,bob,Math.sin(nowS*5+P.walk)*4,P.walk,P.mv);ctx.restore();
- wand(P.x,P.y,P.aim,sel.c)}
+ catBody(col,P.face,bob,Math.sin(nowS*5+P.walk)*4,P.walk,P.mv);ctx.restore();
+ wand(P.x,P.y,P.aim,col)}
 function drawOther(x,y,c,a,name,hp,mh,team,alive){
  ctx.save();ctx.translate(x,y);ctx.globalAlpha=alive?1:.28;
  ctx.strokeStyle=team==='blue'?'rgba(77,227,255,.55)':'rgba(255,93,122,.55)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,4,24,0,TAU);ctx.stroke();
@@ -1232,7 +1348,7 @@ function hud(dt){
    const myCls=myTeam==='blue'?'blue':'red',opCls=opposite(myTeam)==='blue'?'blue':'red';
    $('teamBar').innerHTML='<div class="team '+myCls+'"><div class="lb">'+myLab+' '+score[myTeam]+'</div>'+mk(mine)+'</div><div class="team '+opCls+'"><div class="lb">'+opLab+' '+score[opposite(myTeam)]+'</div>'+mk(theirs)+'</div>'}}}
 function camera(dt){let tx=P.x,ty=P.y;
- if(state==='auth'||state==='lobby'||state==='queue'){const a=nowS*.09;tx=W.w/2+Math.cos(a)*400;ty=W.h/2+Math.sin(a*.72)*250}
+ if(state==='auth'||state==='lobby'||state==='queue'||state==='shop'){const a=nowS*.09;tx=W.w/2+Math.cos(a)*400;ty=W.h/2+Math.sin(a*.72)*250}
  const k=1-Math.pow(state==='play'?.0005:.02,dt);
  cam.x=lerp(cam.x,tx,k);cam.y=lerp(cam.y,ty,k);
  cam.x=VW>=W.w?W.w/2:clamp(cam.x,VW/2,W.w-VW/2);
@@ -1243,7 +1359,7 @@ function loop(now){requestAnimationFrame(loop);
  vpT-=dt;if(vpT<=0){vpT=.4;const v=readViewport();
   if(v.w!==VP.w||v.h!==VP.h||v.ox!==VP.ox||v.oy!==VP.oy)resize()}
  if(state==='play')update(dt);
- else{upFx(dt);if(state==='auth'||state==='lobby'||state==='queue')upDemo(dt)}
+ else{upFx(dt);if(state==='auth'||state==='lobby'||state==='queue'||state==='shop')upDemo(dt)}
  if(queue&&!queue.done){qT-=dt;const waited=(performance.now()-queue.t0)/1000;
   if(qT<=0){qT=.35;updateQueueUI();tryLaunch();
    if(queue&&!queue.done){
@@ -1272,7 +1388,7 @@ $('fsBtn').onclick=toggleFullscreen;
 $('fsFloat').onclick=toggleFullscreen;
 document.addEventListener('fullscreenchange',()=>{fsGlyph();setTimeout(resize,80)});
 document.addEventListener('webkitfullscreenchange',()=>{fsGlyph();setTimeout(resize,80)});
-/* ═══ ПРИЛОЖЕНИЕ: ZIP, ИКОНКИ, МАНИФЕСТ, SW, УСТАНОВКА ═══ */
+/* ═══ ПРИЛОЖЕНИЕ ═══ */
 const APP={name:'КОТОМАГИЯ — арена кота-волшебника',short:'Котомагия',bg:'#070b12',theme:'#ffc857'};
 let installEvt=null,swState='нет',manifestState='нет',appInstalled=false;
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
@@ -1379,6 +1495,4 @@ async function setupApp(){
  setupApp();
  fullCheck()})();
 })();
-</script>
-</body>
-</html>
+</script></body></html>

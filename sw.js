@@ -1,4 +1,4 @@
-const V="kotomagia-2026-12-07-fs";
+const V="kotomagia-2026-12-07-shop";
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable-512.png"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))))});
 self.addEventListener("activate",e=>{e.waitUntil((async()=>{const k=await caches.keys();await Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)));await self.clients.claim()})())});
